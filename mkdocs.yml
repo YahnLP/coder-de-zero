@@ -13,9 +13,17 @@ markdown_extensions:
   - tables
   - pymdownx.details
   - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
 nav:
   - Accueil: index.md
   - Démarrer: demarrer.md
+  - Avant tout langage:
+    - "M1. La machine et l'ordre": machine/m1.md
+    - "M2. Les boîtes (mémoire)": machine/m2.md
+    - "M3. Choisir et répéter": machine/m3.md
+    - "M4. Composer ses propres cartes": machine/m4.md
+    - Passerelle vers le code: machine/passerelle.md
   - Phases 0 et 1:
     - "S01. Instructions et affichage": semaines/s01.md
     - "S02. Variables, saisie et types": semaines/s02.md

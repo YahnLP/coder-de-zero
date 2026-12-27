@@ -2,6 +2,9 @@
 
 Un parcours en ligne pour débutant complet : apprendre à construire des programmes, puis à passer d'un langage à un autre. Il se suffit à lui-même : cours, exercices, corrigés et correcteur sont dans ce dépôt.
 
+!!! tip "Commencer ici"
+    Avant tout langage, quatre semaines avec la [machine de papier](machine/m1.md) : aucun logiciel à installer.
+
 <figure class="graphe diagramme">
 <svg viewBox="0 0 720 70" role="img" aria-label="Cycle d'une semaine : prévoir, comprendre, s'entraîner, créer, se noter">
 <rect x="2" y="14" width="128" height="42" rx="8"/><text x="66" y="40">Prévoir</text>
