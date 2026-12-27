@@ -2,3 +2,4 @@
 .diagramme rect { fill: none; stroke: var(--md-primary-fg-color); stroke-width: 2; }
 .diagramme text { fill: var(--md-default-fg-color); font-size: 15px; text-anchor: middle; }
 .diagramme path { fill: none; stroke: var(--md-default-fg-color); stroke-width: 2; }
+.diagramme text.petit { font-size: 12px; opacity: .75; }
