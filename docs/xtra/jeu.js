@@ -119,7 +119,7 @@
     poo.href = racine + suiteObjets(); z.append(poo);
     var du = aRevoir().length;
     if (du) { var rv = el("a", "jeu-cta", "Réviser : " + du + " question(s)"); rv.href = racine + "reviser/"; z.append(rv); }
-    var pro = el("a", "jeu-cta", "Prêt pour l'entreprise : " + ["pro1", "pro2", "pro3", "pro4"].filter(function (m) { return etat.sem[m] >= 14; }).length + " / 4"); pro.href = racine + "metiers/"; z.append(pro);
+    var pro = el("a", "jeu-cta", "Pratiques d'équipe : Git, relecture, tickets"); pro.href = racine + "modules/pro1/"; z.append(pro);
     var att = el("a", "jeu-cta", "Mon attestation"); att.href = racine + "attestation/"; z.append(att);
     z.append(el("h2", "", "Tes badges"));
     var g = el("div", "jeu-badges");
@@ -368,7 +368,7 @@
       exPro += k;
       return b.total[id] && k === b.total[id] && b.notes[id] >= 14;
     }).length;
-    res.push(["Prêt pour l'entreprise", faitsPro, pro.length, exPro]);
+    res.push(["Pratiques d'équipe", faitsPro, pro.length, exPro]);
     function s31(w) { return w[2] >= 31; }
     return res;
   }

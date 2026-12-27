@@ -43,8 +43,7 @@ window.SEMAINES = [
 window.PRO = {
   pro1: ["En entreprise, on code à plusieurs sur les mêmes fichiers.","Comme un document partagé, mais chacun prépare ses changements à part avant de les proposer.","Lis les étapes, puis résous de vrais conflits."],
   pro2: ["On reçoit souvent du code écrit par d'autres, humains ou machines.","Relire, c'est chercher le cas qui fait échouer.","Essaie les limites : vide, zéro, valeur du seuil."],
-  pro3: ["La plupart du travail consiste à modifier un programme qui existe déjà.","Comme un réparateur : comprendre avant de démonter.","Reproduis, change peu, vérifie."],
-  pro4: ["Savoir faire ne suffit pas : il faut pouvoir le montrer.","Une preuve vaut mieux qu'une promesse.","Prépare tes projets et entraîne-toi à voix haute."]
+  pro3: ["La plupart du travail consiste à modifier un programme qui existe déjà.","Comme un réparateur : comprendre avant de démonter.","Reproduis, change peu, vérifie."]
 };
 window.OBJETS = ["Les grandes applications manipulent des milliers de choses : des clients, des livres, des véhicules. Les objets permettent de ne pas s'y perdre.","Une télécommande : un seul bouton, et chaque appareil réagit à sa façon.","Joue la mission, lis les étapes, puis écris les mêmes objets dans trois langages."];
 window.MISSIONS = {
