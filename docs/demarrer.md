@@ -4,20 +4,42 @@ Les missions du génie se jouent dans le navigateur. L'installation ci-dessous s
 
 Il suffit d'un ordinateur (Windows, macOS ou Linux). Aucune connaissance préalable.
 
-1. Installer Python 3 depuis [python.org](https://www.python.org/downloads/). Sous Windows, cocher la case qui ajoute Python au `PATH`. L'éditeur IDLE, fourni avec Python, suffit pour commencer.
-2. Sur la page GitHub du dépôt, choisir **Code**, puis **Download ZIP**, et décompresser.
-3. Ouvrir un terminal dans le dossier décompressé (celui qui contient `verifier.py`).
-4. Taper :
+**Il faut un ordinateur pour coder.** Les missions et les leçons se lisent sur téléphone, pas les exercices.
+
+### 1. Installer Python
+
+Télécharge Python 3 sur [python.org](https://www.python.org/downloads/). Sous Windows, coche la case qui ajoute Python au `PATH`. L'éditeur IDLE, fourni avec Python, suffit pour commencer.
+
+### 2. Récupérer les exercices
+
+Sur la [page GitHub du parcours](https://github.com/YahnLP/coder-de-zero), choisis **Code** puis **Download ZIP**. **Décompresse** l'archive (sous Windows : clic droit, « Extraire tout ») : on ne peut pas travailler à l'intérieur du ZIP.
+
+### 3. Ouvrir un terminal dans le bon dossier
+
+Le terminal est une fenêtre où l'on tape des commandes. Ouvre d'abord le dossier qui **contient** `verifier.py`, puis :
+
+| Système | Comment faire |
+|---|---|
+| Windows 11 | clic droit dans le dossier, « Ouvrir dans le Terminal » |
+| Windows 10 | clique dans la barre d'adresse du dossier, écris `cmd`, puis Entrée |
+| macOS | ouvre l'application Terminal, écris `cd ` (avec l'espace), glisse le dossier dans la fenêtre, puis Entrée |
+| Linux | clic droit dans le dossier, « Ouvrir un terminal ici » (selon la distribution) |
+
+### 4. Vérifier que tout marche
 
 ```
 python verifier.py s01
 ```
 
-Sur macOS et Linux, la commande s'appelle souvent `python3`.
+| Message | Que faire |
+|---|---|
+| `python` introuvable | essaie `py verifier.py s01` (Windows) ou `python3 verifier.py s01` (macOS, Linux) |
+| `can't open file ... verifier.py` | le terminal n'est pas dans le bon dossier : reprends l'étape 3 |
+| `A REVOIR` partout | normal au premier lancement |
+
+Les exercices sont dans `exercices/s01/` : l'exercice 1 est le fichier `ex1.py`, l'exercice 2 `ex2.py`, et ainsi de suite. Modifie, **enregistre**, relance.
 
 Quand des exercices réussissent, le correcteur affiche un code `CDZ-...`. Colle-le sur la page de la semaine : il alimente ton [attestation](attestation.md).
-
-Au premier lancement, les exercices sont « A REVOIR » : c'est normal. Modifie `exercices/s01/ex1.py`, enregistre, relance.
 
 ## À partir de la semaine 11
 

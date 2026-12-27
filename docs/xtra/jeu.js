@@ -86,7 +86,9 @@
     var suite = null, label = "";
     var m = CLES.find(function (c) { return lire(c[0] + "-reussi") !== "oui"; });
     if (m) { suite = "genie/" + m[1] + ".html"; label = (fm ? "Continuer : " : "Jouer : ") + m[2]; }
-    else {
+    else if (!etat.passerelle && !validee(1) && !Object.keys(etat.ex).some(function (x) { return x[0] === "s"; })) {
+      suite = "passerelle/"; label = "Continuer : la passerelle vers le code";
+    } else {
       for (var s = 1; s <= 38; s++) {
         if (s === 20 && !objetsFait()) { suite = suiteObjets(); label = "Continuer : semaine 19 bis, les objets"; break; }
         if (!validee(s)) { suite = "semaines/" + num(s) + "/"; label = "Continuer : semaine " + s; break; }
@@ -136,6 +138,9 @@
     liste.forEach(function (e, i) {
       e.prepend(el("small", "jeu-num", "Étape " + (i + 1) + " sur " + liste.length));
       var q = e.querySelector(".jeu-quiz"), retour = q.querySelector(".jeu-retour");
+      var choix = Array.from(q.querySelectorAll("button[data-choix]"));
+      for (var k = choix.length - 1; k > 0; k--) { var h = Math.floor(Math.random() * (k + 1)), x = choix[k]; choix[k] = choix[h]; choix[h] = x; }
+      choix.forEach(function (c) { q.insertBefore(c, retour); });
       q.querySelectorAll("button[data-choix]").forEach(function (b) {
         if (etat.quiz[q.dataset.id] && b.dataset.choix === q.dataset.bonne) b.classList.add("juste");
         b.onclick = function () {
@@ -170,7 +175,7 @@
       var zone = el("div", "jeu-valider"), champ = el("input"), ok = el("button", "jeu-bouton", "Valider mon code"), msg = el("p");
       var dossier = module || cle;
       champ.type = "text"; champ.placeholder = "CDZ-..."; champ.setAttribute("aria-label", "Code du correcteur"); ok.type = "button";
-      msg.textContent = "Lance python verifier.py " + dossier + ", puis colle ici le code affiché.";
+      msg.textContent = n === 38 ? "Vérifie ton sujet avec la commande indiquée, puis colle ici le code affiché." : "Lance python verifier.py " + dossier + ", puis colle ici le code affiché.";
       var statuts = function () {
         art.querySelectorAll(".jeu-statut").forEach(function (s) {
           var fait = !!etat.ex[s.dataset.ex]; s.classList.toggle("fait", fait);
@@ -180,7 +185,8 @@
       ok.onclick = function () {
         var c = window.Sceau.lireCode(champ.value);
         if (!c) { msg.textContent = "Code illisible : copie-le en entier, à partir de CDZ-."; return; }
-        if (c.dossier !== dossier) { msg.textContent = "Ce code est celui de " + c.dossier + ", pas de cette page."; return; }
+        if (n === 38 && c.dossier.indexOf("final_") === 0) dossier = "s38";
+        else if (c.dossier !== dossier) { msg.textContent = "Ce code est celui de " + c.dossier + ", pas de cette page."; return; }
         var nouveaux = [];
         for (var i = 0; i < c.total; i++) if ((c.masque >> i & 1) && !etat.ex[dossier + "/ex" + (i + 1)]) nouveaux.push(dossier + "/ex" + (i + 1));
         if (!nouveaux.length) { msg.textContent = "Ces exercices sont déjà enregistrés."; return; }
@@ -249,12 +255,42 @@
     if (r && window.MISSIONS[cle]) { var d = el("div", "jeu-appris"); d.append(el("strong", "", "Ce que tu viens d'apprendre"), el("p", "", window.MISSIONS[cle][2])); r.append(d); }
     var i = CLES.findIndex(function (c) { return c[0] === cle; });
     if (r && i < 0) { var suite = el("a", "jeu-cta", "Continuer : la leçon sur les objets"); suite.href = racine + "modules/objets/"; r.append(suite); }
+    if (r && i === CLES.length - 1) { var pa = el("a", "jeu-cta", "Continuer : la passerelle vers le code"); pa.href = racine + "passerelle/"; r.append(pa); }
     if (r && i >= 0 && CLES[i + 1]) { var a = el("a", "jeu-cta", "Mission suivante : " + CLES[i + 1][2]); a.href = CLES[i + 1][1] + ".html"; r.append(a); }
     if (deja) return;
     var avant = lire(cle + "-reussi");
     ecrire(cle + "-reussi", "non");
     gagner(function () { ecrire(cle + "-reussi", "oui"); etat.attaques[cle + "-vu"] = 1; if ((etat.attaques[cle] || 0) >= 5) etat.tenace = true; });
     if (avant !== "oui") confettis();
+  }
+  function passerelle() {
+    var art = document.querySelector(".md-content__inner");
+    var b = el("button", "jeu-bouton"), a = el("a", "jeu-cta", "Continuer : semaine 1"); b.type = "button"; a.href = racine + "semaines/s01/";
+    function maj() { b.textContent = etat.passerelle ? "Passerelle terminée" : "J'ai terminé la passerelle"; b.classList.toggle("fait", !!etat.passerelle); a.hidden = !etat.passerelle; }
+    b.onclick = function () { etat.passerelle = true; jour(); sauver(); maj(); };
+    maj(); art.append(b, a);
+  }
+  // Épreuve finale : tirer un sujet dans un langage pas encore connu
+  function tirage() {
+    var z = document.getElementById("tirage"), sujets = Array.from(document.querySelectorAll(".jeu-sujet"));
+    if (!z) return;
+    var cases = sujets.map(function (s) {
+      var l = el("label"), c = el("input"); c.type = "checkbox"; l.append(c, document.createTextNode(" Je connais déjà " + s.dataset.langage)); l.style.display = "block"; return {c: c, l: l, s: s};
+    });
+    var b = el("button", "jeu-bouton", "Tirer mon sujet"), msg = el("p"); b.type = "button";
+    function montrer() {
+      sujets.forEach(function (s) { s.hidden = s.dataset.sujet !== etat.sujet; });
+      cases.forEach(function (x) { x.l.hidden = !!etat.sujet; });
+      b.hidden = !!etat.sujet;
+      var s = sujets.find(function (x) { return x.dataset.sujet === etat.sujet; });
+      msg.textContent = s ? "Ton sujet : " + s.dataset.langage + ", tiré le " + jourFr(etat.tire) + "." : "";
+    }
+    b.onclick = function () {
+      var choix = cases.filter(function (x) { return !x.c.checked; });
+      if (!choix.length) { msg.textContent = "Tu connais les quatre : décoche celui que tu maîtrises le moins."; return; }
+      etat.sujet = choix[Math.floor(Math.random() * choix.length)].s.dataset.sujet; etat.tire = new Date().toISOString(); sauver(); montrer();
+    };
+    z.replaceChildren(); cases.forEach(function (x) { z.append(x.l); }); z.append(b, msg); montrer();
   }
   // Attestation, carnet et vérification
   var NOMS_MONDES = [["Le génie", null]].concat(MONDES.map(function (m) { return [m[0], m]; }));
@@ -269,7 +305,7 @@
         var k = Object.keys(b.ex).filter(function (x) { return x.split("/")[0] === id; }).length;
         exos += k;
         var s = id === "objets" ? 19 : Number(id.slice(1));
-        var complets = s >= 31 || (b.total[id] && k === b.total[id]);
+        var complets = (s >= 31 && s <= 37) || (b.total[id] && k === b.total[id]);
         if (complets && b.notes[id] >= seuil(s)) ok++;
       });
       res.push([w[0], ok, ids.length, s31(w) ? null : exos]);
@@ -312,11 +348,11 @@
     f.onchange = function () {
       charger(f.files[0], msg, function (d) {
         if (window.Sceau.controler(d.chaine) >= 0) { msg.textContent = "Carnet refusé : il a été modifié."; return; }
-        if (d.chaine.length < etat.chaine.length && !confirm("Ce carnet contient moins de réussites que celui-ci. Le remplacer ?")) return;
+        d.chaine = window.Sceau.fusionner(etat.chaine, d.chaine); d.nom = d.nom || etat.nom;
         restaurer(d); attestation(); peindre();
       });
     };
-    actions.append(el("p", "", "Reprendre un carnet enregistré :"), f, msg); z.append(actions);
+    actions.append(el("p", "", "Ajouter un carnet enregistré (ses réussites s'ajoutent à celles d'ici) :"), f, msg); z.append(actions);
   }
   function charger(fichier, msg, suite) {
     if (!fichier) return;
@@ -381,10 +417,12 @@
         var haut = el("div", "jeu-haut"), r = el("a", "", "Carte du parcours"), pu = el("span", "jeu-puce"); r.href = racine; haut.append(r, pu); document.body.prepend(haut);
       }
     }
+    if (/\/passerelle(\/|\.html)/.test(location.pathname)) passerelle();
     var s = location.pathname.match(/semaines\/s(\d\d)(\/|\.html)/);
     if (s) semaine(Number(s[1]));
     if (/modules\/objets(\/|\.html)/.test(location.pathname)) semaine(19, "objets");
     peindre();
+    tirage();
     attestation();
     verification();
   }

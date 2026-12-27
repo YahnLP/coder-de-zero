@@ -1,5 +1,5 @@
 """Correcteur : python verifier.py s01 [--dossier corriges]"""
-import argparse, json, os, shlex, subprocess, sys, tempfile
+import argparse, json, os, re, shlex, subprocess, sys, tempfile
 from pathlib import Path
 
 p = argparse.ArgumentParser()
@@ -13,7 +13,8 @@ if bool(a.commande) != bool(a.extension):
 racine = Path(__file__).resolve().parent
 tests = racine / "exercices" / a.semaine / "tests.json"
 if not tests.is_file():
-    sys.exit("Semaine inconnue : " + a.semaine)
+    connues = sorted(x.parent.name for x in (racine / "exercices").glob("*/tests.json"))
+    sys.exit("Dossier inconnu : " + a.semaine + ". Écris-le comme ceci : python verifier.py s01\nDossiers : " + " ".join(connues))
 
 # Pour le SQL : la saisie crée les tables, le fichier contient une requête.
 SQL = """
@@ -24,6 +25,58 @@ requete = open(sys.argv[1], encoding='utf-8').read()
 for ligne in base.execute(requete):
     print('|'.join(map(str, ligne)))
 """
+
+# Messages courants des langages, expliqués en français
+AIDES = [
+    ("IndentationError", "le décalage en début de ligne est incorrect"),
+    ("TabError", "des tabulations et des espaces sont mélangés en début de ligne"),
+    ("Non-UTF-8", "enregistre ton fichier en UTF-8 (réglage de ton éditeur)"),
+    ("SyntaxError", "écriture non comprise : parenthèse, guillemet ou deux-points oublié ?"),
+    ("NameError", "nom inconnu : faute de frappe, majuscule, ou guillemets oubliés autour d'un texte ?"),
+    ("TypeError", "types incompatibles, par exemple un texte additionné à un nombre"),
+    ("ValueError", "valeur impossible à convertir : la saisie est-elle bien un nombre ?"),
+    ("IndexError", "place hors de la liste : on compte à partir de 0"),
+    ("KeyError", "clé absente du dictionnaire"),
+    ("ZeroDivisionError", "division par zéro : liste vide ?"),
+    ("AttributeError", "cette valeur n'a pas cette méthode (ou elle vaut None)"),
+    ("UnboundLocalError", "variable utilisée avant d'avoir reçu une valeur dans la fonction"),
+    ("RecursionError", "la fonction s'appelle sans jamais s'arrêter"),
+    ("ReferenceError", "nom inconnu : faute de frappe ou variable non déclarée ?"),
+    ("cannot find symbol", "nom inconnu : faute de frappe ou variable non déclarée ?"),
+    ("';' expected", "point-virgule oublié"),
+    ("incompatible types", "le type de la valeur ne correspond pas à celui de la variable"),
+]
+
+
+def expliquer(erreur, sortie_erreur, programme):
+    """Ajoute le numéro de ligne et une explication au message du langage."""
+    trouve = re.findall(re.escape(programme.name) + r'(?:", line |:)(\d+)', sortie_erreur)
+    ligne = f"ligne {trouve[-1]} : " if trouve else ""
+    aide = next((f" -> {texte}" for mot, texte in AIDES if mot in erreur), "")
+    erreur = erreur.replace(str(programme), programme.name)
+    return ligne + erreur.strip() + aide
+
+
+def comparer(entree, attendu, obtenu, source):
+    """Présente l'écart entre le résultat attendu et le résultat obtenu."""
+    def bloc(texte):
+        return "\n".join("      |" + x + "|" for x in texte.split("\n")) if texte else "      (rien)"
+    indice = ""
+    if not obtenu:
+        indice = "ton programme n'affiche rien : print oublié ?"
+    elif obtenu.lower() == attendu.lower():
+        indice = "seules les majuscules diffèrent."
+    elif "".join(obtenu.split()) == "".join(attendu.split()):
+        indice = "des espaces ou des retours à la ligne sont en trop ou manquent."
+    elif re.search(r"input\(\s*[\"']", source):
+        indice = "tu as mis un message dans input() : il s'affiche aussi. Écris input() sans rien dedans."
+    elif re.sub(r"\.0\b", "", obtenu) == attendu:
+        indice = "tu obtiens 4.0 au lieu de 4 : / donne un nombre à virgule, // un entier."
+    saisie = "\n    saisie :\n" + bloc(entree) if entree else ""
+    return (f"résultat différent (les barres | montrent le début et la fin de chaque ligne){saisie}"
+            f"\n    attendu :\n{bloc(attendu)}\n    obtenu :\n{bloc(obtenu)}"
+            + (f"\n    indice : {indice}" if indice else ""))
+
 
 reussis = 0
 reussites = []
@@ -39,10 +92,27 @@ for nom, cas in tous.items():
     if (dossier / (nom + ".sql")).is_file():
         commande = [sys.executable, "-c", SQL, str(dossier / (nom + ".sql"))]
     message = ""
+    for extension, debut in (("go", ["go", "run"]), ("rb", ["ruby"]), ("php", ["php"])):
+        if (dossier / (nom + "." + extension)).is_file():
+            programme = dossier / (nom + "." + extension)
+            commande = debut + [str(programme)]
+    for extension in ("js", "java", "sql", "c", "rs"):
+        if (dossier / (nom + "." + extension)).is_file():
+            programme = dossier / (nom + "." + extension)
     if a.commande:
         programme = dossier / (nom + "." + a.extension)
         commande = [m.replace("{}", str(programme)) for m in shlex.split(a.commande, posix=os.name != "nt")]
     compile_dir = tempfile.TemporaryDirectory()
+    if not a.commande and (dossier / (nom + ".rs")).is_file():
+        binaire = str(Path(compile_dir.name) / "programme.exe")
+        try:
+            r = subprocess.run(["rustc", "--edition", "2021", str(programme), "-o", binaire],
+                               capture_output=True, text=True, encoding="utf-8")
+            commande = [binaire]
+            if r.returncode != 0:
+                message = next((x for x in r.stderr.splitlines() if x.startswith("error")), "erreur de compilation")
+        except FileNotFoundError:
+            message = "rustc est introuvable : installe Rust"
     if not a.commande and (dossier / (nom + ".c")).is_file():
         binaire = str(Path(compile_dir.name) / "programme.exe")
         try:
@@ -59,7 +129,7 @@ for nom, cas in tous.items():
                 r = subprocess.run(
                     commande, cwd=temp,
                     input=c["entree"] + "\n", capture_output=True,
-                    text=True, encoding="utf-8", timeout=30,
+                    text=True, encoding="utf-8", timeout=90 if commande[0] == "go" else 30,
                     env={**__import__("os").environ, "PYTHONIOENCODING": "utf-8"})
             except FileNotFoundError:
                 message = commande[0] + " est introuvable : voir la page Démarrer"
@@ -72,9 +142,13 @@ for nom, cas in tous.items():
             lignes = r.stderr.strip().splitlines() or ["erreur"]
             # Java place le message utile avant la dernière ligne.
             utiles = [x for x in lignes if "error:" in x or "Exception" in x]
-            message = utiles[0] if commande[0] == "java" and utiles else lignes[-1]
+            brut = utiles[0] if commande[0] == "java" and utiles else lignes[-1]
+            if commande[0] == "node":
+                brut = next((x for x in lignes if re.match(r"\w*Error", x)), brut)
+            message = expliquer(brut, r.stderr, programme)
         elif obtenu != c["sortie"]:
-            message = f"saisie {c['entree']!r} : attendu {c['sortie']!r}, obtenu {obtenu!r}"
+            source = programme.read_text(encoding="utf-8", errors="replace") if programme.is_file() else ""
+            message = comparer(c["entree"], c["sortie"], obtenu, source)
         if message:
             break
     compile_dir.cleanup()
@@ -100,7 +174,7 @@ def _sceau(texte):
     return "CDZ-" + base64.b32encode(corps).decode().rstrip("=")
 
 
-if reussis and a.dossier == "exercices" and (a.semaine == "objets" or a.semaine.startswith("s")):
+if reussis and a.dossier == "exercices" and (a.semaine in ("objets", "passerelle") or a.semaine.startswith(("s", "final_"))):
     import time
     masque = sum(1 << (int(n[2:]) - 1) for n in reussites)
     print()

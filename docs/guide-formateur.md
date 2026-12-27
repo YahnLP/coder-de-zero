@@ -37,7 +37,7 @@ Ne pas prendre le clavier.
 
 ## Préparer les épreuves
 
-Les sujets restent hors du dépôt, qui est public. Prévoir un programme de départ, une demande de modification et des tests, puis les essayer soi-même.
+Quatre sujets publics, avec corrigés, sont fournis en semaine 38 pour le parcours autonome. Pour une évaluation encadrée, préparer un sujet hors du dépôt : programme de départ, demande de modification et tests, essayés soi-même.
 
 ## Observer une première promotion
 

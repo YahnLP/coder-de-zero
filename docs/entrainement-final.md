@@ -1,6 +1,6 @@
 # Entraînement à l'épreuve finale
 
-Un sujet public pour répéter l'épreuve de la semaine 38. Le vrai sujet, préparé par le formateur, reste secret. Si tu connais déjà Go, demande un sujet dans un autre langage.
+Un sujet public pour répéter l'épreuve de la semaine 38. La vraie épreuve, en [semaine 38](semaines/s38.md), tire au sort un autre programme. Si tu connais déjà Go, fais tout de même l'exercice : il sert à répéter la méthode.
 
 **Durée conseillée :** 48 heures. Documentation autorisée ([go.dev](https://go.dev/doc/)), IA interdite.
 
@@ -14,7 +14,7 @@ Après avoir installé Go, vérifie avec :
 python verifier.py entrainement --commande "go run {}" --extension go
 ```
 
-Puis défends tes choix à voix haute devant ton binôme, avec le barème de la [semaine 38](semaines/s38.md).
+Puis défends tes choix à voix haute à une personne ou en t'enregistrant, avec le barème de la [semaine 38](semaines/s38.md).
 
 <details markdown="1">
 <summary>Corrigé (après la soutenance)</summary>

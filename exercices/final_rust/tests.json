@@ -1,0 +1,12 @@
+{
+ "ex1": [
+  {
+   "entree": "ajouter pain\najouter lait\ncocher 2\nlister\nquitter",
+   "sortie": "1 [ ] pain\n2 [x] lait"
+  },
+  {
+   "entree": "ajouter pain\ncocher 0\ncocher 2\ncocher x\nlister\nquitter",
+   "sortie": "erreur\nerreur\nerreur\n1 [ ] pain"
+  }
+ ]
+}

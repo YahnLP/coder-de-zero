@@ -1,0 +1,12 @@
+{
+ "ex1": [
+  {
+   "entree": "ajouter Dune\najouter Le Petit Prince\npreter Le Petit Prince\nlister\nquitter",
+   "sortie": "Dune : libre\nLe Petit Prince : sorti"
+  },
+  {
+   "entree": "ajouter Dune\npreter Emma\nrendre Dune\npreter Dune\npreter Dune\nrendre Dune\nlister\nquitter",
+   "sortie": "refus\nrefus\nrefus\nDune : libre"
+  }
+ ]
+}

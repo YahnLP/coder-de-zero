@@ -1,0 +1,16 @@
+{
+ "ex1": [
+  {
+   "entree": "note 12\nnote 15\nmoyenne\nlister\nquitter",
+   "sortie": "13.5\n12 15"
+  },
+  {
+   "entree": "moyenne\nquitter",
+   "sortie": "aucune"
+  },
+  {
+   "entree": "note 21\nnote -1\nnote douze\nlister\nnote 0\nmoyenne\nquitter",
+   "sortie": "refus\nrefus\nrefus\n\n0.0"
+  }
+ ]
+}
