@@ -15,6 +15,7 @@ markdown_extensions:
   - pymdownx.superfences
 nav:
   - Accueil: index.md
+  - Avant de commencer: presentation.md
   - Démarrer: demarrer.md
   - "Avant le code : le génie":
     - "Mission 1. La bibliothèque": genie/bibliotheque.html
