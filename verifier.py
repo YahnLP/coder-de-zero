@@ -7,6 +7,7 @@ from aide import comparer, expliquer
 
 p = argparse.ArgumentParser()
 p.add_argument("semaine")
+p.add_argument("--langage", help="n'essayer que ce langage quand l'exercice en propose plusieurs")
 p.add_argument("--dossier", default="exercices")
 p.add_argument("--commande", help="commande d'un autre langage, {} = le fichier")
 p.add_argument("--extension")
@@ -32,29 +33,30 @@ for ligne in base.execute(requete):
 reussis = 0
 reussites = []
 tous = json.loads(tests.read_text(encoding="utf-8"))
-for nom, cas in tous.items():
-    dossier = racine / a.dossier / a.semaine
+LANGAGES = ("py", "js", "java", "sql", "c", "rs", "go", "rb", "php")
+
+
+def essayer(nom, cas, ext):
+    """Lance une version d'un exercice ; renvoie le message d'échec, vide si réussi."""
     programme = dossier / (nom + ".py")
     commande = [sys.executable, str(programme)]
-    if (dossier / (nom + ".js")).is_file():
+    if ext == "js":
         commande = ["node", str(dossier / (nom + ".js"))]
-    if (dossier / (nom + ".java")).is_file():
+    if ext == "java":
         commande = ["java", "-Dfile.encoding=UTF-8", "-Dstdout.encoding=UTF-8", str(dossier / (nom + ".java"))]
-    if (dossier / (nom + ".sql")).is_file():
+    if ext == "sql":
         commande = [sys.executable, "-c", SQL, str(dossier / (nom + ".sql"))]
     message = ""
-    for extension, debut in (("go", ["go", "run"]), ("rb", ["ruby"]), ("php", ["php"])):
-        if (dossier / (nom + "." + extension)).is_file():
-            programme = dossier / (nom + "." + extension)
-            commande = debut + [str(programme)]
-    for extension in ("js", "java", "sql", "c", "rs"):
-        if (dossier / (nom + "." + extension)).is_file():
-            programme = dossier / (nom + "." + extension)
+    if ext in ("go", "rb", "php"):
+        programme = dossier / (nom + "." + ext)
+        commande = {"go": ["go", "run"], "rb": ["ruby"], "php": ["php"]}[ext] + [str(programme)]
+    elif ext != "py":
+        programme = dossier / (nom + "." + ext)
     if a.commande:
         programme = dossier / (nom + "." + a.extension)
         commande = [m.replace("{}", str(programme)) for m in shlex.split(a.commande, posix=os.name != "nt")]
     compile_dir = tempfile.TemporaryDirectory()
-    if not a.commande and (dossier / (nom + ".rs")).is_file():
+    if not a.commande and ext == "rs":
         binaire = str(Path(compile_dir.name) / "programme.exe")
         try:
             r = subprocess.run(["rustc", "--edition", "2021", str(programme), "-o", binaire],
@@ -64,7 +66,7 @@ for nom, cas in tous.items():
                 message = next((x for x in r.stderr.splitlines() if x.startswith("error")), "erreur de compilation")
         except FileNotFoundError:
             message = "rustc est introuvable : installe Rust"
-    if not a.commande and (dossier / (nom + ".c")).is_file():
+    if not a.commande and ext == "c":
         binaire = str(Path(compile_dir.name) / "programme.exe")
         try:
             r = subprocess.run(["gcc", "-std=c11", str(dossier / (nom + ".c")), "-o", binaire],
@@ -103,6 +105,26 @@ for nom, cas in tous.items():
         if message:
             break
     compile_dir.cleanup()
+    return message
+
+
+dossier = racine / a.dossier / a.semaine
+for nom, cas in tous.items():
+    versions = [e for e in LANGAGES if (dossier / (nom + "." + e)).is_file()] or ["py"]
+    if a.commande:
+        versions = [a.extension]
+    elif a.langage in versions:
+        versions = [a.langage]
+    # La version modifiée en dernier est essayée d'abord ; une seule réussite suffit
+    versions.sort(key=lambda e: -(dossier / (nom + "." + e)).stat().st_mtime if (dossier / (nom + "." + e)).is_file() else 0)
+    message = ""
+    for rang, ext in enumerate(versions):
+        echec = essayer(nom, cas, ext)
+        if not echec:
+            message = ""
+            break
+        if rang == 0:
+            message = echec if len(versions) == 1 else f"(fichier {nom}.{ext}) {echec}"
     reussis += not message
     if not message:
         reussites.append(nom)

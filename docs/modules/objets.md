@@ -202,7 +202,9 @@ Si l'on peut dire « **a un** », on **compose** : une voiture a un moteur. L'h�
 
 ## 3. S'entraîner
 
-Vérifie avec :
+Les exercices 1 à 4 se font **en Python ou en Java** : une seule version réussie valide l'exercice. Le bouton « Coder ici, dans la page » ouvre la version Python.
+
+Sur ton ordinateur, vérifie avec :
 
 ```
 python verifier.py objets
@@ -210,7 +212,7 @@ python verifier.py objets
 
 ### Exercice 1 : Héritage : redéfinir
 
-`exercices/objets/ex1.java`. `Chien` hérite d'`Animal`. Redéfinis `cri()` pour qu'il réponde `Ouaf`.
+En Python : dans la page, ou `exercices/objets/ex1.py`. En Java : `exercices/objets/ex1.java`. `Chien` hérite d'`Animal`. Redéfinis `cri()` pour qu'il réponde `Ouaf`.
 
 Le programme affiche
 
@@ -220,6 +222,23 @@ Ouaf
 
 <details markdown="1">
 <summary>Corrigé (après avoir essayé)</summary>
+
+**Python**
+
+```python
+class Animal:
+    def cri(self):
+        return "..."
+
+class Chien(Animal):
+    def cri(self):
+        return "Ouaf"
+
+animal = Chien()
+print(animal.cri())
+```
+
+**Java**
 
 ```java
 public class Main {
@@ -242,7 +261,7 @@ class Chien extends Animal {
 
 ### Exercice 2 : Héritage : réutiliser
 
-`exercices/objets/ex2.java`. La description d'un livre doit être `titre par auteur`. Réutilise celle du document avec `super.decrire()`.
+En Python : dans la page, ou `exercices/objets/ex2.py`. En Java : `exercices/objets/ex2.java`. La description d'un livre doit être `titre par auteur`. Réutilise celle du document avec `super.decrire()`.
 
 Avec la saisie
 
@@ -259,6 +278,31 @@ Dune par Herbert
 
 <details markdown="1">
 <summary>Corrigé (après avoir essayé)</summary>
+
+**Python**
+
+```python
+class Document:
+    def __init__(self, titre):
+        self.titre = titre
+
+    def decrire(self):
+        return self.titre
+
+class Livre(Document):
+    def __init__(self, titre, auteur):
+        super().__init__(titre)
+        self.auteur = auteur
+
+    def decrire(self):
+        return super().decrire() + " par " + self.auteur
+
+titre = input()
+auteur = input()
+print(Livre(titre, auteur).decrire())
+```
+
+**Java**
 
 ```java
 public class Main {
@@ -285,7 +329,7 @@ class Livre extends Document {
 
 ### Exercice 3 : Composition
 
-`exercices/objets/ex3.java`. Une voiture **a** un moteur. Complète `demarrer()` et `etat()` en t'appuyant sur lui : `arrêtée` puis `en route`.
+En Python : dans la page, ou `exercices/objets/ex3.py`. En Java : `exercices/objets/ex3.java`. Une voiture **a** un moteur. Complète `demarrer()` et `etat()` en t'appuyant sur lui : `arrêtée` puis `en route`.
 
 Le programme affiche
 
@@ -296,6 +340,37 @@ en route
 
 <details markdown="1">
 <summary>Corrigé (après avoir essayé)</summary>
+
+**Python**
+
+```python
+class Moteur:
+    def __init__(self):
+        self._tourne = False
+
+    def demarrer(self):
+        self._tourne = True
+
+    def tourne(self):
+        return self._tourne
+
+class Voiture:
+    def __init__(self):
+        self._moteur = Moteur()
+
+    def demarrer(self):
+        self._moteur.demarrer()
+
+    def etat(self):
+        return "en route" if self._moteur.tourne() else "arrêtée"
+
+v = Voiture()
+print(v.etat())
+v.demarrer()
+print(v.etat())
+```
+
+**Java**
 
 ```java
 public class Main {
@@ -323,7 +398,7 @@ class Voiture {
 
 ### Exercice 4 : Polymorphisme
 
-`exercices/objets/ex4.java`. Écris l'aire du carré. La boucle qui additionne ne doit pas changer.
+En Python : dans la page, ou `exercices/objets/ex4.py`. En Java : `exercices/objets/ex4.java`. Écris l'aire du carré. La boucle qui additionne ne doit pas changer.
 
 Avec la saisie
 
@@ -339,6 +414,33 @@ le programme affiche
 
 <details markdown="1">
 <summary>Corrigé (après avoir essayé)</summary>
+
+**Python**
+
+```python
+class Rectangle:
+    def __init__(self, largeur, hauteur):
+        self.largeur = largeur
+        self.hauteur = hauteur
+
+    def aire(self):
+        return self.largeur * self.hauteur
+
+class Carre:
+    def __init__(self, cote):
+        self.cote = cote
+
+    def aire(self):
+        return self.cote * self.cote
+
+formes = [Rectangle(2, 3), Carre(int(input()))]
+total = 0
+for forme in formes:
+    total += forme.aire()
+print(total)
+```
+
+**Java**
 
 ```java
 public class Main {
