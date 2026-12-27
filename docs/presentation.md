@@ -38,13 +38,59 @@ Cela représente **8 à 10 heures par semaine pendant environ 9 mois**. Avec 4 �
 
 Tu seras souvent bloqué. C'est une partie normale du métier, pas le signe que tu n'es pas fait pour cela.
 
-## Ce qu'il te faut
+## Les pré-requis
 
-- Un ordinateur (Windows, macOS ou Linux). Les missions se jouent dans le navigateur ; les exercices Python, JavaScript et SQL aussi. Les installations viennent ensuite ([page Démarrer](demarrer.md)).
-- Une connexion pour télécharger les outils et lire les documentations, souvent en anglais.
-- Personne d'autre n'est nécessaire : les exercices et l'épreuve finale se vérifient seul. Un binôme ou un formateur est un plus.
+**Aucune connaissance en programmation n'est demandée.** Il est préférable de savoir déjà :
 
-Les consignes données à une IA sont simples : un indice ou une question, jamais la solution à ta place.
+- utiliser un clavier et un navigateur web ;
+- créer, ranger et retrouver des fichiers et des dossiers ;
+- télécharger et installer un logiciel ;
+- faire des calculs simples.
+
+L'anglais n'est pas exigé, mais les messages d'erreur et les documentations sont souvent en anglais.
+
+## Ton poste de travail
+
+### Pour commencer : un navigateur suffit
+
+Un téléphone, une tablette ou un ordinateur permet de suivre les leçons et de coder **dans la page** en Python, JavaScript, SQL, TypeScript, React et HTML. Un ordinateur avec un vrai clavier reste nettement plus confortable.
+
+### Pour mener le parcours jusqu'au bout : un ordinateur
+
+Il devient **nécessaire** pour Java (semaines 17 à 22 et 24), le C (semaine 27), la phase d'autonomie (31 à 38) et le projet complet.
+
+| Élément | Minimum | Conseillé |
+|---|---|---|
+| Système | Windows 10 ou 11, macOS ou Linux, à jour, 64 bits | |
+| Mémoire | 4 Go | 8 Go ou plus |
+| Espace libre | 10 Go | 20 Go |
+| Droits | pouvoir installer des logiciels | |
+| Réseau | connexion pour télécharger | |
+
+Les valeurs de mémoire et d'espace sont indicatives. Exception : [Docker Desktop sous Windows](https://docs.docker.com/desktop/setup/install/windows-install/) demande **8 Go** et la virtualisation activée.
+
+Un Chromebook, ou un ordinateur d'entreprise ou d'établissement verrouillé, peut empêcher les installations.
+
+### Le lab à installer, au fur et à mesure
+
+N'installe pas tout d'un coup.
+
+| Quand | Logiciel | Pour |
+|---|---|---|
+| Dès que tu as un ordinateur | [Visual Studio Code](https://code.visualstudio.com/) | écrire le code, avec son terminal intégré |
+| Semaines 1 à 10 | [Python 3](https://www.python.org/downloads/) | exercices et correcteur |
+| Semaine 9 | [Git](https://git-scm.com/downloads) et un compte [GitHub](https://github.com/) | garder et partager ton code |
+| Semaine 11 | [Node.js](https://nodejs.org/) 24 | JavaScript, TypeScript, React, projet |
+| Semaine 17 | [JDK](https://adoptium.net/) 17 ou plus | Java |
+| Semaine 27 | `gcc` (sous Windows avec [MSYS2](https://www.msys2.org/)) | C |
+| Semaines 31 à 38 | [Go](https://go.dev/dl/), [Ruby](https://www.ruby-lang.org/fr/downloads/) ou le langage choisi | autonomie |
+| Projet complet, facultatif | [Docker](https://docs.docker.com/get-started/get-docker/) | emballer l'application |
+
+Aucune machine virtuelle ni aucun serveur n'est nécessaire. Aucun outil payant n'est nécessaire pour un apprenant individuel.
+
+Pour vérifier une installation, tape dans un terminal `python --version`, `git --version`, `node --version` ou `java -version` : un numéro de version doit s'afficher. La suite est expliquée sur la [page Démarrer](demarrer.md).
+
+Personne d'autre n'est nécessaire : les exercices et l'épreuve finale se vérifient seul. Un binôme ou un formateur est un plus. Si tu utilises une IA, demande-lui un indice ou une question, jamais la solution.
 
 ## À la fin, tu sauras
 
