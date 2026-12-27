@@ -43,7 +43,8 @@
 .jeu-num{display:block;margin-top:.8rem;font-weight:700;color:#8b5cf6}
 .md-typeset .jeu-etape h3{margin-top:.2rem}
 .jeu-quiz{background:rgba(34,199,169,.12);border-radius:.8rem;padding:.2rem .8rem .4rem}
-.jeu-quiz button{display:block;width:100%;text-align:left;font:inherit;margin:.35rem 0;padding:.55rem .8rem;border-radius:.6rem;border:2px solid rgba(127,127,127,.4);background:transparent;color:inherit;cursor:pointer}
-.jeu-quiz button.juste{border-color:#0f766e;background:rgba(34,199,169,.3)}
-.jeu-quiz button.faux{border-color:#dc2626;background:rgba(220,38,38,.15)}
+.jeu-quiz button[data-choix]{display:block;width:100%;text-align:left;font:inherit;margin:.35rem 0;padding:.55rem .8rem;border-radius:.6rem;border:2px solid rgba(127,127,127,.4);background:transparent;color:inherit;cursor:pointer}
+.jeu-quiz button[data-choix].juste{border-color:#0f766e;background:rgba(34,199,169,.3)}
+.jeu-quiz button[data-choix].faux{border-color:#dc2626;background:rgba(220,38,38,.15)}
 .diagramme{text-align:center}
+.jeu-bouton[hidden]{display:none}
