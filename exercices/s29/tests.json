@@ -12,5 +12,21 @@
    "entree": "PUT / HTTP/1.1",
    "sortie": "405"
   }
+ ],
+ "ex2": [
+  {
+   "entree": "/livres?id=12&tri=titre",
+   "sortie": "id=12\ntri=titre"
+  }
+ ],
+ "ex3": [
+  {
+   "entree": "12",
+   "sortie": "200\nDune"
+  },
+  {
+   "entree": "9",
+   "sortie": "404"
+  }
  ]
 }

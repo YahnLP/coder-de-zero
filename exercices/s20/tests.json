@@ -14,5 +14,21 @@
    "entree": "x",
    "sortie": "invalide"
   }
+ ],
+ "ex3": [
+  {
+   "entree": "3 a b c",
+   "sortie": "c\nb\na"
+  }
+ ],
+ "ex4": [
+  {
+   "entree": "Ada 0101 fin Ada",
+   "sortie": "0101"
+  },
+  {
+   "entree": "fin Zoe",
+   "sortie": "inconnu"
+  }
  ]
 }

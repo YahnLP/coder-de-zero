@@ -18,5 +18,33 @@
    "entree": "sesame\nSesame",
    "sortie": "refus"
   }
+ ],
+ "ex3": [
+  {
+   "entree": "12",
+   "sortie": "ok"
+  },
+  {
+   "entree": "0",
+   "sortie": "refus"
+  },
+  {
+   "entree": "12;DROP",
+   "sortie": "refus"
+  },
+  {
+   "entree": "10000",
+   "sortie": "refus"
+  }
+ ],
+ "ex4": [
+  {
+   "entree": "ABCDEF1234",
+   "sortie": "******1234"
+  },
+  {
+   "entree": "ab",
+   "sortie": "ab"
+  }
  ]
 }

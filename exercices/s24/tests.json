@@ -4,5 +4,17 @@
    "entree": "preter 7 Ada preter 7 Bob rendre 7 preter 7 Bob rendre 8 fin",
    "sortie": "ok\nindisponible\nok\nok\nerreur"
   }
+ ],
+ "ex2": [
+  {
+   "entree": "Ada 30 Bob 21 fin",
+   "sortie": "Ada"
+  }
+ ],
+ "ex3": [
+  {
+   "entree": "a a a a b fin",
+   "sortie": "ok\nok\nok\nrefus\nok"
+  }
  ]
 }

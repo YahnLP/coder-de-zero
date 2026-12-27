@@ -14,5 +14,21 @@
    "entree": "Dune Ada",
    "sortie": "Dune pour Ada"
   }
+ ],
+ "ex3": [
+  {
+   "entree": "reduit",
+   "sortie": "5"
+  },
+  {
+   "entree": "plein",
+   "sortie": "10"
+  }
+ ],
+ "ex4": [
+  {
+   "entree": "3 4",
+   "sortie": "7"
+  }
  ]
 }

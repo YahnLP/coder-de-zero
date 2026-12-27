@@ -1,0 +1,16 @@
+{
+ "ex1": [
+  {
+   "entree": "ajouter a\najouter b\nterminer 1\nlister\nquitter",
+   "sortie": "1 b"
+  },
+  {
+   "entree": "ajouter a\nterminer 2\nterminer x\nterminer 0\nlister\nquitter",
+   "sortie": "erreur\nerreur\nerreur\n1 a"
+  },
+  {
+   "entree": "ajouter pain\nlister\nquitter",
+   "sortie": "1 pain"
+  }
+ ]
+}

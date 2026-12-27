@@ -28,5 +28,21 @@
    "entree": "autre",
    "sortie": "refusé"
   }
+ ],
+ "ex4": [
+  {
+   "entree": "2",
+   "sortie": "2\n4\n6\n8\n10\n12\n14\n16\n18\n20"
+  }
+ ],
+ "ex5": [
+  {
+   "entree": "1 9 3",
+   "sortie": "9"
+  },
+  {
+   "entree": "-4 -2 -8",
+   "sortie": "-2"
+  }
  ]
 }
