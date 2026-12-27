@@ -2,6 +2,8 @@
 
 Un parcours en ligne pour débutant complet : apprendre à construire des programmes, puis à passer d'un langage à un autre. Il se suffit à lui-même : cours, exercices, corrigés et correcteur sont dans ce dépôt.
 
+**Nouveau ici ? Lis d'abord [Avant de commencer](presentation.md) :** le principe, le temps à prévoir et les efforts attendus.
+
 !!! tip "Commencer ici, sans rien installer"
     Avant tout langage, affronte le [génie de mauvaise foi](genie/bibliotheque.html) : sept missions pour saisir ce qu'est un programme et un algorithme.
 
