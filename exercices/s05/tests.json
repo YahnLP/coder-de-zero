@@ -1,0 +1,36 @@
+{
+ "ex1": [
+  {
+   "entree": "3\n4",
+   "sortie": "12"
+  },
+  {
+   "entree": "7\n0",
+   "sortie": "0"
+  }
+ ],
+ "ex2": [
+  {
+   "entree": "3",
+   "sortie": "10"
+  },
+  {
+   "entree": "0",
+   "sortie": "1"
+  }
+ ],
+ "ex3": [
+  {
+   "entree": "4",
+   "sortie": "pair"
+  },
+  {
+   "entree": "7",
+   "sortie": "impair"
+  },
+  {
+   "entree": "0",
+   "sortie": "pair"
+  }
+ ]
+}

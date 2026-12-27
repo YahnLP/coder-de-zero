@@ -1,0 +1,28 @@
+{
+ "ex1": [
+  {
+   "entree": "2\nAda 0101\nBob 0202\nBob",
+   "sortie": "0202"
+  },
+  {
+   "entree": "1\nAda 0101\nZoe",
+   "sortie": "inconnu"
+  }
+ ],
+ "ex2": [
+  {
+   "entree": "a b a a\na",
+   "sortie": "3"
+  },
+  {
+   "entree": "x y\nz",
+   "sortie": "0"
+  }
+ ],
+ "ex3": [
+  {
+   "entree": "vis 5\nclou 2\nvis -1\nfin",
+   "sortie": "clou 2\nvis 4"
+  }
+ ]
+}

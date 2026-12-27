@@ -1,0 +1,31 @@
+site_name: Coder en partant de zéro
+site_author: Yahn LE PRETTRE
+theme:
+  name: material
+  language: fr
+  font: false
+  features: [navigation.sections, navigation.footer, content.code.copy]
+extra_css: [xtra/extra.css]
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - pymdownx.details
+  - pymdownx.superfences
+nav:
+  - Accueil: index.md
+  - Démarrer: demarrer.md
+  - Phases 0 et 1:
+    - "S01. Instructions et affichage": semaines/s01.md
+    - "S02. Variables, saisie et types": semaines/s02.md
+    - "S03. Conditions": semaines/s03.md
+    - "S04. Boucles": semaines/s04.md
+    - "S05. Fonctions": semaines/s05.md
+    - "S06. Listes": semaines/s06.md
+    - "S07. Dictionnaires": semaines/s07.md
+    - "S08. Fichiers et erreurs": semaines/s08.md
+    - "S09. Tests, débogage et versions": semaines/s09.md
+    - "S10. Projet de synthèse : gestionnaire de tâches": semaines/s10.md
+  - Évaluation: evaluation.md
+  - Suite du parcours: suite.md

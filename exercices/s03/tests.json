@@ -1,0 +1,52 @@
+{
+ "ex1": [
+  {
+   "entree": "17",
+   "sortie": "mineur"
+  },
+  {
+   "entree": "18",
+   "sortie": "majeur"
+  },
+  {
+   "entree": "40",
+   "sortie": "majeur"
+  }
+ ],
+ "ex2": [
+  {
+   "entree": "18",
+   "sortie": "TB"
+  },
+  {
+   "entree": "14",
+   "sortie": "B"
+  },
+  {
+   "entree": "12",
+   "sortie": "AB"
+  },
+  {
+   "entree": "11",
+   "sortie": "aucune"
+  }
+ ],
+ "ex3": [
+  {
+   "entree": "1\n2\n3",
+   "sortie": "3"
+  },
+  {
+   "entree": "9\n2\n3",
+   "sortie": "9"
+  },
+  {
+   "entree": "4\n8\n8",
+   "sortie": "8"
+  },
+  {
+   "entree": "-5\n-2\n-9",
+   "sortie": "-2"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+# Démarrer
+
+Il suffit d'un ordinateur (Windows, macOS ou Linux). Aucune connaissance préalable.
+
+1. Installer Python 3 depuis [python.org](https://www.python.org/downloads/). Sous Windows, cocher la case qui ajoute Python au `PATH`. L'éditeur IDLE, fourni avec Python, suffit pour commencer.
+2. Sur la page GitHub du dépôt, choisir **Code**, puis **Download ZIP**, et décompresser.
+3. Ouvrir un terminal dans le dossier décompressé (celui qui contient `verifier.py`).
+4. Taper :
+
+```
+python verifier.py s01
+```
+
+Sur macOS et Linux, la commande s'appelle souvent `python3`.
+
+Au premier lancement, les exercices sont « A REVOIR » : c'est normal. Modifie `exercices/s01/ex1.py`, enregistre, relance.
+
+## La méthode de travail
+
+1. Essayer seul au moins 20 minutes.
+2. Noter : ce que j'attendais, ce que j'observe, ce que j'ai essayé.
+3. Demander de l'aide à un pair ou à un formateur avec ces trois lignes.
+4. Ouvrir le corrigé en dernier, puis refaire l'exercice le lendemain sans le regarder.
+
+Une IA peut donner un indice ou poser une question. Elle ne doit pas écrire la solution à ta place.

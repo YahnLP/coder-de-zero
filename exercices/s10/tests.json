@@ -1,0 +1,22 @@
+{
+ "ex1": [
+  {
+   "entree": "ajouter pain\najouter lait frais\nlister\nquitter",
+   "sortie": "1 pain\n2 lait frais"
+  },
+  {
+   "entree": "lister\nquitter",
+   "sortie": ""
+  }
+ ],
+ "ex2": [
+  {
+   "entree": "ajouter a\najouter b\nterminer 1\nlister\nquitter",
+   "sortie": "1 b"
+  },
+  {
+   "entree": "terminer 3\nterminer x\nterminer 0\nquitter",
+   "sortie": "erreur\nerreur\nerreur"
+  }
+ ]
+}

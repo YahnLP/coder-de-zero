@@ -1,0 +1,36 @@
+{
+ "ex1": [
+  {
+   "entree": "Lina",
+   "sortie": "Bonjour Lina"
+  },
+  {
+   "entree": "Sam",
+   "sortie": "Bonjour Sam"
+  }
+ ],
+ "ex2": [
+  {
+   "entree": "2\n3",
+   "sortie": "5"
+  },
+  {
+   "entree": "10\n-4",
+   "sortie": "6"
+  }
+ ],
+ "ex3": [
+  {
+   "entree": "135",
+   "sortie": "2 15"
+  },
+  {
+   "entree": "59",
+   "sortie": "0 59"
+  },
+  {
+   "entree": "120",
+   "sortie": "2 0"
+  }
+ ]
+}

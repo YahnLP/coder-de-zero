@@ -1,0 +1,24 @@
+{
+ "ex1": [
+  {
+   "entree": "abc\n\n4",
+   "sortie": "invalide\ninvalide\n8"
+  },
+  {
+   "entree": "5",
+   "sortie": "10"
+  }
+ ],
+ "ex2": [
+  {
+   "entree": "chat\nchien\nloup",
+   "sortie": "CHAT\nCHIEN\nLOUP"
+  }
+ ],
+ "ex3": [
+  {
+   "entree": "",
+   "sortie": "0"
+  }
+ ]
+}

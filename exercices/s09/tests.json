@@ -1,0 +1,36 @@
+{
+ "ex1": [
+  {
+   "entree": "10 20",
+   "sortie": "15.0"
+  },
+  {
+   "entree": "7",
+   "sortie": "7.0"
+  }
+ ],
+ "ex2": [
+  {
+   "entree": "",
+   "sortie": "aucune note"
+  },
+  {
+   "entree": "3 9 1",
+   "sortie": "9"
+  }
+ ],
+ "ex3": [
+  {
+   "entree": "5",
+   "sortie": "positif"
+  },
+  {
+   "entree": "-1",
+   "sortie": "negatif"
+  },
+  {
+   "entree": "0",
+   "sortie": "nul"
+  }
+ ]
+}

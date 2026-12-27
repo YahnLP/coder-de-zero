@@ -1,0 +1,36 @@
+{
+ "ex1": [
+  {
+   "entree": "3\nun\ndeux\ntrois",
+   "sortie": "trois\ndeux\nun"
+  },
+  {
+   "entree": "1\nseul",
+   "sortie": "seul"
+  }
+ ],
+ "ex2": [
+  {
+   "entree": "12 8 15",
+   "sortie": "8"
+  },
+  {
+   "entree": "19",
+   "sortie": "19"
+  },
+  {
+   "entree": "5 5 7",
+   "sortie": "5"
+  }
+ ],
+ "ex3": [
+  {
+   "entree": "1 2 1 3 1\n1",
+   "sortie": "3"
+  },
+  {
+   "entree": "4 4\n9",
+   "sortie": "0"
+  }
+ ]
+}
