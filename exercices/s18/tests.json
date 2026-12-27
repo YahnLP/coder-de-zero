@@ -10,5 +10,17 @@
    "entree": "Dune",
    "sortie": "Dune"
   }
+ ],
+ "ex3": [
+  {
+   "entree": "",
+   "sortie": "0"
+  }
+ ],
+ "ex4": [
+  {
+   "entree": "3 4",
+   "sortie": "12"
+  }
  ]
 }

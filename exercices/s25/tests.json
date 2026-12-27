@@ -16,5 +16,23 @@
    "entree": "CREATE TABLE pret(nom TEXT, titre TEXT, jours INTEGER);\nCREATE TABLE membre(nom TEXT, ville TEXT);\nINSERT INTO membre VALUES ('Ada','Dax'),('Bob','Dax'),('Cyd','Pau');\nINSERT INTO pret VALUES ('Ada','Dune',10),('Ada','Emma',30),('Bob','Dune',25);",
    "sortie": "Dune"
   }
+ ],
+ "ex4": [
+  {
+   "entree": "CREATE TABLE pret(nom TEXT, titre TEXT, jours INTEGER);\nCREATE TABLE membre(nom TEXT, ville TEXT);\nINSERT INTO membre VALUES ('Ada','Dax'),('Bob','Dax'),('Cyd','Pau');\nINSERT INTO pret VALUES ('Ada','Dune',10),('Ada','Emma',30),('Bob','Dune',25);",
+   "sortie": "Dune|17.5\nEmma|30.0"
+  }
+ ],
+ "ex5": [
+  {
+   "entree": "CREATE TABLE pret(nom TEXT, titre TEXT, jours INTEGER);\nCREATE TABLE membre(nom TEXT, ville TEXT);\nINSERT INTO membre VALUES ('Ada','Dax'),('Bob','Dax'),('Cyd','Pau');\nINSERT INTO pret VALUES ('Ada','Dune',10),('Ada','Emma',30),('Bob','Dune',25);",
+   "sortie": "Dax|3\nPau|0"
+  }
+ ],
+ "ex6": [
+  {
+   "entree": "CREATE TABLE pret(nom TEXT, titre TEXT, jours INTEGER);\nCREATE TABLE membre(nom TEXT, ville TEXT);\nINSERT INTO membre VALUES ('Ada','Dax'),('Bob','Dax'),('Cyd','Pau');\nINSERT INTO pret VALUES ('Ada','Dune',10),('Ada','Emma',30),('Bob','Dune',25);",
+   "sortie": "Ada|Emma\nBob|Dune"
+  }
  ]
 }

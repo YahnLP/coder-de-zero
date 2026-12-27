@@ -18,5 +18,25 @@
    "entree": "1000",
    "sortie": "499500"
   }
+ ],
+ "ex3": [
+  {
+   "entree": "1 3 5 7 9\n7",
+   "sortie": "3"
+  },
+  {
+   "entree": "1 3\n2",
+   "sortie": "-1"
+  }
+ ],
+ "ex4": [
+  {
+   "entree": "1 2 1",
+   "sortie": "oui"
+  },
+  {
+   "entree": "1 2 3",
+   "sortie": "non"
+  }
  ]
 }

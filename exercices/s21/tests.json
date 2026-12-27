@@ -26,5 +26,29 @@
    "entree": "3",
    "sortie": "0"
   }
+ ],
+ "ex3": [
+  {
+   "entree": "16",
+   "sortie": "TB"
+  },
+  {
+   "entree": "14",
+   "sortie": "B"
+  },
+  {
+   "entree": "11",
+   "sortie": "aucune"
+  }
+ ],
+ "ex4": [
+  {
+   "entree": "0",
+   "sortie": "vide"
+  },
+  {
+   "entree": "2 4 6",
+   "sortie": "5"
+  }
  ]
 }

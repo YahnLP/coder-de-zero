@@ -14,5 +14,25 @@
    "entree": "1 2",
    "sortie": "2 1"
   }
+ ],
+ "ex3": [
+  {
+   "entree": "3 -5 -2 -9",
+   "sortie": "-2"
+  },
+  {
+   "entree": "1 4",
+   "sortie": "4"
+  }
+ ],
+ "ex4": [
+  {
+   "entree": "chat",
+   "sortie": "4"
+  },
+  {
+   "entree": "a",
+   "sortie": "1"
+  }
  ]
 }
