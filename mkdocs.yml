@@ -4,8 +4,24 @@ theme:
   name: material
   language: fr
   font: false
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: deep purple
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: Mode sombre
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: deep purple
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Mode clair
   features: [navigation.sections, navigation.footer, content.code.copy]
-extra_css: [xtra/extra.css]
+extra_css: [xtra/extra.css, xtra/jeu.css]
+extra_javascript: [xtra/textes.js, xtra/jeu.js]
 markdown_extensions:
   - admonition
   - attr_list

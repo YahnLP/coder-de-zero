@@ -1,10 +1,17 @@
+@import "../xtra/jeu.css";
 :root{color-scheme:light dark}
-body{font-family:system-ui,sans-serif;max-width:44rem;margin:auto;padding:1rem;line-height:1.5}
-fieldset{min-width:0;margin:0 0 1rem;border:1px solid #888;border-radius:8px}
-legend{font-weight:700}
-.etape{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0;align-items:center;border-bottom:1px dashed #888;padding-bottom:.4rem}
-select,button,textarea{font:inherit;padding:.35rem;max-width:100%}
+body{font-family:system-ui,sans-serif;max-width:44rem;margin:auto;padding:1rem;line-height:1.55;background:light-dark(#f6f4ff,#141126)}
+h1{font-size:1.6rem;line-height:1.2;background:linear-gradient(135deg,#4c1d95,#0e7490);color:#fff;border-radius:1rem;padding:1.1rem}
+a{color:light-dark(#5b21b6,#c4b5fd)}
+.jeu-haut{display:flex;justify-content:space-between;align-items:center}
+fieldset{min-width:0;margin:0 0 1rem;border:2px solid #8b5cf6;border-radius:1rem;background:light-dark(#fff,#1e1a38)}
+legend{font-weight:800}
+.etape{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0;align-items:center;border-bottom:1px dashed #888;padding-bottom:.5rem}
+select,button,textarea{font:inherit;padding:.45rem;max-width:100%;border-radius:.6rem;border:1px solid #888}
+button{cursor:pointer}
 textarea{width:100%;box-sizing:border-box}
-#lancer{font-weight:700;width:100%;padding:.7rem}
-#resultat{border:2px solid #888;border-radius:8px;padding:0 1rem;margin-top:1rem}
+#lancer{font-weight:800;width:100%;padding:.9rem;background:#6d28d9;color:#fff;border:0;border-radius:.9rem;box-shadow:0 .25rem 0 #3b0f87;font-size:1.05rem}
+#lancer:active{transform:translateY(3px);box-shadow:none}
+#resultat{border:2px solid #8b5cf6;border-radius:1rem;padding:0 1rem 1rem;margin-top:1rem;background:light-dark(#fff,#1e1a38)}
 #resultat:empty{display:none}
+a.jeu-cta{color:#fff}

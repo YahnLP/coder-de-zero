@@ -1,0 +1,40 @@
+.jeu-puce{display:inline-block;white-space:nowrap;font-weight:700;font-size:.7rem;padding:.2rem .6rem;border-radius:2rem;background:#ffd54a;color:#1d1440!important;margin:0 .4rem}
+.jeu-barre{height:.55rem;border-radius:1rem;background:rgba(127,127,127,.28);overflow:hidden;margin:.35rem 0}
+.jeu-barre i{display:block;height:100%;background:linear-gradient(90deg,#22c7a9,#8b5cf6);border-radius:1rem;transition:width .6s}
+.jeu-hero{background:linear-gradient(135deg,#4c1d95,#6d28d9 55%,#0e7490);color:#fff;border-radius:1.2rem;padding:1.4rem 1.2rem;margin-bottom:1rem}
+.md-typeset .jeu-hero h1{color:#fff;font-weight:800;margin:0 0 .4rem}
+.jeu-hero p{margin:0}
+.jeu-joueur{display:flex;gap:1rem;align-items:center;padding:1rem;border-radius:1rem;border:2px solid #8b5cf6}
+.jeu-joueur>div:last-child{flex:1;min-width:0}
+.jeu-joueur span{display:block;font-size:.75rem;opacity:.8}
+.jeu-rang{flex:none;width:3.2rem;height:3.2rem;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;font-weight:800;background:#ffd54a;color:#1d1440}
+.jeu-cta,.md-typeset a.jeu-cta{display:block;text-align:center;margin:.9rem 0;padding:.85rem;border-radius:.9rem;background:#6d28d9;color:#fff;font-weight:800;text-decoration:none;box-shadow:0 .25rem 0 #3b0f87}
+.jeu-carte,.jeu-badges{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fill,minmax(8rem,1fr))}
+.md-typeset a.jeu-monde{display:flex;flex-direction:column;padding:.8rem;border-radius:1rem;border:2px solid rgba(139,92,246,.45);color:inherit;transition:transform .15s,border-color .15s}
+.md-typeset a.jeu-monde:hover{transform:translateY(-3px);border-color:#8b5cf6}
+.md-typeset a.jeu-monde.fini{border-color:#22c7a9;background:rgba(34,199,169,.12)}
+.jeu-monde span{font-size:.72rem;opacity:.8}
+.jeu-badge{text-align:center;padding:.7rem;border-radius:1rem;border:2px dashed rgba(127,127,127,.4);opacity:.6}
+.jeu-badge i{display:block;width:2.4rem;height:2.4rem;margin:0 auto .3rem;background:#999;clip-path:polygon(50% 0,63% 35%,100% 38%,71% 61%,81% 98%,50% 77%,19% 98%,29% 61%,0 38%,37% 35%)}
+.jeu-badge strong,.jeu-badge span{display:block;font-size:.72rem}
+.jeu-badge.obtenu{opacity:1;border:2px solid #ffb300;background:rgba(255,213,74,.15)}
+.jeu-badge.obtenu i{background:linear-gradient(135deg,#ffd54a,#ff8f00)}
+.jeu-pourquoi{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));margin:1rem 0}
+.jeu-pourquoi>div{border-radius:.9rem;padding:.7rem .9rem;background:rgba(139,92,246,.12);border-left:.3rem solid #8b5cf6}
+.jeu-pourquoi p{margin:.2rem 0 0}
+.jeu-onglets{display:flex;gap:.25rem;margin:1.2rem 0;position:sticky;top:2.4rem;z-index:2;padding:.4rem 0;background:var(--md-default-bg-color,Canvas)}
+.jeu-onglets button{flex:1 1 auto;white-space:nowrap;font:inherit;font-size:.68rem;font-weight:700;padding:.45rem .35rem;border-radius:2rem;border:2px solid #8b5cf6;background:transparent;color:inherit;cursor:pointer}
+.jeu-onglets button[aria-pressed=true]{background:#6d28d9;color:#fff}
+.jeu-bouton{display:block;font:inherit;font-weight:700;margin:.8rem 0 1.4rem;padding:.55rem 1rem;border-radius:2rem;border:2px solid #22c7a9;background:transparent;color:inherit;cursor:pointer}
+.jeu-bouton.fait{background:#0f766e;border-color:#0f766e;color:#fff}
+.jeu-bouton.suite{border-color:#8b5cf6;margin-left:auto}
+.jeu-valider{border:2px solid #22c7a9;border-radius:1rem;padding:1rem}
+.jeu-valider input{font:inherit;width:4.5rem;padding:.3rem;margin-left:.4rem}
+.jeu-appris{background:rgba(34,199,169,.15);border-radius:.8rem;padding:.6rem .9rem;margin:.8rem 0}
+#jeu-toasts{position:fixed;right:1rem;bottom:1rem;left:1rem;z-index:20;display:flex;flex-direction:column;align-items:flex-end;gap:.5rem;pointer-events:none;font-size:15px}
+.jeu-toast{background:#1d1440;color:#fff;border-left:5px solid #ffd54a;border-radius:10px;padding:10px 16px;box-shadow:0 6px 20px rgba(0,0,0,.35);animation:jeu-entre .3s}
+.jeu-toast strong,.jeu-toast span{display:block}
+.jeu-confetti{position:fixed;top:-12px;width:8px;height:14px;z-index:19;animation:jeu-tombe 2s ease-in forwards;pointer-events:none}
+@keyframes jeu-tombe{to{transform:translateY(105vh) rotate(720deg)}}
+@keyframes jeu-entre{from{transform:translateY(20px);opacity:0}}
+.md-typeset .md-button,.md-typeset code{border-radius:.4rem}
