@@ -26,6 +26,7 @@ for ligne in base.execute(requete):
 """
 
 reussis = 0
+reussites = []
 tous = json.loads(tests.read_text(encoding="utf-8"))
 for nom, cas in tous.items():
     dossier = racine / a.dossier / a.semaine
@@ -78,6 +79,31 @@ for nom, cas in tous.items():
             break
     compile_dir.cleanup()
     reussis += not message
+    if not message:
+        reussites.append(nom)
     print(nom, "REUSSI" if not message else "A REVOIR : " + message)
 print(f"{reussis}/{len(tous)} exercices réussis")
+
+
+def _k():
+    a = [174, 12, 173, 185, 105, 82, 152, 186, 190, 86, 245, 158, 182, 130, 38, 227, 47, 136, 89, 61, 250, 87, 48, 217]
+    b = [109, 144, 199, 191, 229, 149, 193, 209, 9, 112, 41, 6, 98, 169, 234, 123, 186, 147, 120, 26, 180, 41, 43, 36]
+    return bytes(x ^ y for x, y in zip(a, reversed(b)))
+
+
+def _sceau(texte):
+    import base64, hashlib, hmac
+    brut = texte.encode()
+    mac = hmac.new(_k(), brut, hashlib.sha256).digest()[:10]
+    flux = b"".join(hashlib.sha256(_k() + mac + bytes([i])).digest() for i in range(len(brut) // 32 + 1))
+    corps = mac + bytes(x ^ y for x, y in zip(brut, flux))
+    return "CDZ-" + base64.b32encode(corps).decode().rstrip("=")
+
+
+if reussis and a.dossier == "exercices" and (a.semaine == "objets" or a.semaine.startswith("s")):
+    import time
+    masque = sum(1 << (int(n[2:]) - 1) for n in reussites)
+    print()
+    print("Code à coller sur la page de la semaine :")
+    print(_sceau(f"{a.semaine}|{masque}|{len(tous)}|{int(time.time())}"))
 sys.exit(0 if reussis == len(tous) else 1)
