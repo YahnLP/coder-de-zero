@@ -22,6 +22,8 @@ nav:
     - "Mission 3. Un nom parmi un million": genie/annuaire.html
     - "Mission 4. Le client change d'avis": genie/changement.html
     - "Mission 5. Le comptoir": genie/comptoir.html
+    - "Mission 6. Rendre la monnaie": genie/monnaie.html
+    - "Mission 7. L'étagère en désordre": genie/tri.html
     - Passerelle vers Python: passerelle.md
   - Phases 0 et 1:
     - "S01. Instructions et affichage": semaines/s01.md
@@ -68,3 +70,4 @@ nav:
     - "S38. Épreuve finale": semaines/s38.md
     - Entraînement final: entrainement-final.md
   - Évaluation: evaluation.md
+  - Guide du formateur: guide-formateur.md

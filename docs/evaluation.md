@@ -1,5 +1,7 @@
 # Évaluation
 
+Voir aussi le [guide du formateur](guide-formateur.md).
+
 Chaque semaine est notée sur 20, avec la grille en bas de page. La fin de la phase 1 ajoute une épreuve en direct.
 
 ## Épreuve de fin de phase 1 (45 minutes, sans IA ni corrigés)

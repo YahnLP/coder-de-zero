@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le génie : Mission 7 : l'étagère en désordre</title>
+<link rel="stylesheet" href="genie.css">
+</head>
+<body>
+<p><a href="../">Retour au parcours</a></p>
+<h1>Mission 7 : l'étagère en désordre</h1>
+<p>Le génie doit classer les livres de A à Z. Il ne sait regarder que <strong>le livre sous sa main et son voisin de droite</strong>. Sa main commence sur le premier livre.</p><p>À chaque tour, il lit tes étapes de haut en bas et fait <strong>toutes celles</strong> qui s'appliquent à cet instant.</p>
+<p>Le génie fait exactement ce que tu écris, dans l'ordre. Chaque condition est vérifiée au moment où il arrive dessus.</p>
+<label for="libre">Écris d'abord ta consigne avec tes mots (le génie ne la lit pas).</label>
+<textarea id="libre" rows="4"></textarea>
+<div id="regles"></div>
+<button id="lancer">Au travail, génie</button>
+<div id="resultat" aria-live="polite" tabindex="-1"></div>
+<script id="moteur">
+class Echec extends Error {}
+const exiger = (c, m) => { if (!c) throw new Echec(m); };
+function passer(situations, regles) {
+  const reussies = [];
+  for (const s of situations) {
+    const recit = [];
+    try { s.jouer(regles, recit); }
+    catch (e) {
+      if (!(e instanceof Echec)) throw e;
+      return {reussies, echec: {nom: s.nom, recit, message: e.message}};
+    }
+    reussies.push(s.nom);
+  }
+  return {reussies, echec: null};
+}
+
+const ACTIONS = {echanger:"échanger le livre sous ma main avec son voisin de droite", avancer:"déplacer ma main d'un livre vers la droite", retour:"revenir au début et oublier mes échanges", fini:"annoncer : l'étagère est rangée"};
+function ranger(regles, recit, livres) {
+  const v = [...livres]; let i = 0, echange = false;
+  recit.push("Étagère : " + v.join(" ") + ".");
+  for (let tour = 0; tour < 400; tour++) {
+    let agi = false;
+    for (const e of regles.boucle) {
+      const bout = i >= v.length - 1;
+      const vrai = {toujours: true, apres: !bout && v[i] > v[i + 1], bout, fini: bout && !echange}[e.si];
+      if (!vrai) continue;
+      agi = true;
+      recit.push("Je fais ceci : " + ACTIONS[e.action] + ".");
+      if (e.action === "echanger") { exiger(!bout, "Il n'y a pas de voisin à droite : j'échange avec le vide, le livre tombe."); [v[i], v[i + 1]] = [v[i + 1], v[i]]; echange = true; recit.push("Étagère : " + v.join(" ") + "."); }
+      else if (e.action === "avancer") { exiger(!bout, "J'avance au-delà du dernier livre, dans le mur."); i++; }
+      else if (e.action === "retour") { i = 0; echange = false; }
+      else { exiger(v.every((x, k) => !k || v[k - 1] <= x), "J'annonce que c'est rangé, et l'étagère donne : " + v.join(" ") + "."); return; }
+    }
+    exiger(agi, "Aucune étape ne s'applique. Je reste la main en l'air.");
+  }
+  throw new Echec("Je m'agite sans jamais annoncer que c'est rangé.");
+}
+const cas = (nom, livres) => ({nom, jouer: (r, recit) => ranger(r, recit, livres)});
+const SITUATIONS = [cas("Déjà rangée", ["A","B","C"]), cas("Un seul livre", ["A"]), cas("Deux à l'envers", ["B","A"]), cas("Le dernier devant", ["B","C","D","A"]), cas("Tout à l'envers", ["E","D","C","B","A"]), cas("En désordre, avec deux exemplaires", ["D","B","E","A","B","C"])];
+const MISSION = {
+  cle: "genie-tri",
+  evenements: {boucle: "Répète, jusqu'à ce que tu annonces que c'est rangé"},
+  conditions: {boucle: {toujours:"toujours", apres:"si le livre sous ma main doit passer après son voisin", bout:"si ma main est sur le dernier livre", fini:"si ma main est au dernier livre et que je n'ai rien échangé"}},
+  actions: {boucle: ACTIONS},
+  eprouver: r => passer(SITUATIONS, r),
+  bilan: "En comparant seulement deux voisins, tu as rangé n'importe quelle étagère : c'est le tri à bulles. Il existe des tris bien plus rapides."
+};
+</script>
+<script src="genie.js"></script>
+</body>
+</html>
