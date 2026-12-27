@@ -1,0 +1,40 @@
+{
+ "ex1": [
+  {
+   "entree": "17",
+   "sortie": "mineur"
+  },
+  {
+   "entree": "18",
+   "sortie": "majeur"
+  }
+ ],
+ "ex2": [
+  {
+   "entree": "4",
+   "sortie": "10"
+  },
+  {
+   "entree": "1",
+   "sortie": "1"
+  },
+  {
+   "entree": "100",
+   "sortie": "5050"
+  }
+ ],
+ "ex3": [
+  {
+   "entree": "4",
+   "sortie": "pair"
+  },
+  {
+   "entree": "7",
+   "sortie": "impair"
+  },
+  {
+   "entree": "0",
+   "sortie": "pair"
+  }
+ ]
+}

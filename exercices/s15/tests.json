@@ -1,0 +1,24 @@
+{
+ "ex1": [
+  {
+   "entree": "[{\"nom\":\"Ada\",\"note\":12},{\"nom\":\"Bob\",\"note\":17}]",
+   "sortie": "Bob"
+  }
+ ],
+ "ex2": [
+  {
+   "entree": "{\"a\":1,\"b\":2}",
+   "sortie": "2"
+  },
+  {
+   "entree": "abc",
+   "sortie": "invalide"
+  }
+ ],
+ "ex3": [
+  {
+   "entree": "21",
+   "sortie": "réponse 42"
+  }
+ ]
+}

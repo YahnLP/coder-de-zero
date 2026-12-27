@@ -1,0 +1,24 @@
+{
+ "ex1": [
+  {
+   "entree": "Mes tâches",
+   "sortie": "<h1>Mes tâches</h1>"
+  }
+ ],
+ "ex2": [
+  {
+   "entree": "a\nb\nfin",
+   "sortie": "<ul>\n<li>a</li>\n<li>b</li>\n</ul>"
+  },
+  {
+   "entree": "fin",
+   "sortie": "<ul>\n</ul>"
+  }
+ ],
+ "ex3": [
+  {
+   "entree": "<b>a & b</b>",
+   "sortie": "&lt;b&gt;a &amp; b&lt;/b&gt;"
+  }
+ ]
+}
