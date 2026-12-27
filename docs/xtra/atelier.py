@@ -122,7 +122,11 @@ def pas_a_pas(source, nom, entree):
         for k, v in valeurs.items():
             if k.startswith("__") or type(v).__name__ in ("module", "function", "type"):
                 continue
-            t = repr(v)
+            r_objet = getattr(v, "__dict__", None)
+            if type(v).__module__ == "__main__" and r_objet is not None:  # un objet : montrer ses données
+                t = type(v).__name__ + "(" + ", ".join(f"{n}={x!r}" if not hasattr(x, "__dict__") else f"{n}={type(x).__name__}" for n, x in r_objet.items()) + ")"
+            else:
+                t = repr(v)
             r[k] = t if len(t) <= 80 else t[:77] + "..."
         return r
 
