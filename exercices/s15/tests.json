@@ -20,5 +20,23 @@
    "entree": "21",
    "sortie": "réponse 42"
   }
+ ],
+ "ex4": [
+  {
+   "entree": "Ada\n36",
+   "sortie": "{\"nom\":\"Ada\",\"age\":36}"
+  }
+ ],
+ "ex5": [
+  {
+   "entree": "[{\"titre\":\"Dune\",\"pris\":false},{\"titre\":\"Emma\",\"pris\":true}]",
+   "sortie": "Dune"
+  }
+ ],
+ "ex6": [
+  {
+   "entree": "2\n3",
+   "sortie": "5"
+  }
  ]
 }

@@ -36,5 +36,31 @@
    "entree": "",
    "sortie": "clic 1\nclic 2"
   }
+ ],
+ "ex4": [
+  {
+   "entree": "clic\nfin",
+   "sortie": "allumee"
+  },
+  {
+   "entree": "clic\nclic\nfin",
+   "sortie": "eteinte"
+  }
+ ],
+ "ex5": [
+  {
+   "entree": "ajouter a\najouter b\nannuler\najouter c\nfin",
+   "sortie": "a c"
+  }
+ ],
+ "ex6": [
+  {
+   "entree": "  ",
+   "sortie": "inactif"
+  },
+  {
+   "entree": "a",
+   "sortie": "actif"
+  }
  ]
 }

@@ -18,5 +18,17 @@
    "entree": "terminer 3\nterminer x\nterminer 0\nquitter",
    "sortie": "erreur\nerreur\nerreur"
   }
+ ],
+ "ex3": [
+  {
+   "entree": "compter\najouter a\ncompter\nquitter",
+   "sortie": "0\n1"
+  }
+ ],
+ "ex4": [
+  {
+   "entree": "ajouter pain complet\najouter lait\nchercher pain\nchercher riz\nquitter",
+   "sortie": "pain complet\nrien"
+  }
  ]
 }
