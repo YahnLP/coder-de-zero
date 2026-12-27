@@ -8,7 +8,7 @@
   var NIVEAUX = [[0,"Curieux"],[200,"Apprenti"],[600,"Bricoleur"],[1200,"Bâtisseur"],[2200,"Artisan du code"],[3500,"Développeur"],[5000,"Polyglotte"],[6500,"Autonome"]];
   function lire(c) { try { return localStorage.getItem(c); } catch (e) { return null; } }
   function ecrire(c, v) { try { localStorage.setItem(c, v); } catch (e) {} }
-  var etat = {quiz: {}, ex: {}, sem: {}, jours: [], attaques: {}, tenace: false};
+  var etat = {quiz: {}, ex: {}, sem: {}, jours: [], attaques: {}, tenace: false, chaine: [], nom: ""};
   try { Object.assign(etat, JSON.parse(lire("cdz")) || {}); } catch (e) {}
   function sauver() { ecrire("cdz", JSON.stringify(etat)); }
   function jour() { var d = new Date().toLocaleDateString("fr-CA"); if (etat.jours.indexOf(d) < 0) etat.jours.push(d); }
@@ -109,6 +109,7 @@
       monde(w[0], w[1], faites(w[2], w[3]) + (java && objetsFait() ? 1 : 0), w[3] - w[2] + 1 + (java ? 1 : 0), cible, i + 2);
     });
     z.append(carte);
+    var att = el("a", "jeu-cta", "Mon attestation"); att.href = racine + "attestation/"; z.append(att);
     z.append(el("h2", "", "Tes badges"));
     var g = el("div", "jeu-badges");
     badges().forEach(function (b) {
@@ -160,12 +161,36 @@
     Array.from(art.querySelectorAll("h3")).filter(function (h) { return /^Exercice/.test(h.textContent); }).forEach(function (h, i) {
       var id = cle + "/ex" + (i + 1), fin = h;
       while (fin.nextElementSibling && !/^H[23]$/.test(fin.nextElementSibling.tagName)) fin = fin.nextElementSibling;
-      var b = el("button", "jeu-bouton"); b.type = "button";
-      function maj() { b.classList.toggle("fait", !!etat.ex[id]); b.textContent = etat.ex[id] ? "Exercice réussi" : "J'ai réussi cet exercice (+20 XP)"; }
-      b.onclick = function () { gagner(function () { if (etat.ex[id]) delete etat.ex[id]; else etat.ex[id] = 1; }); maj(); };
-      maj(); fin.after(b);
+      var b = el("p", "jeu-statut");
+      b.dataset.ex = id; fin.after(b);
     });
     etapes(art);
+    var premier = art.querySelector(".jeu-statut");
+    if (premier) {
+      var zone = el("div", "jeu-valider"), champ = el("input"), ok = el("button", "jeu-bouton", "Valider mon code"), msg = el("p");
+      var dossier = module || cle;
+      champ.type = "text"; champ.placeholder = "CDZ-..."; champ.setAttribute("aria-label", "Code du correcteur"); ok.type = "button";
+      msg.textContent = "Lance python verifier.py " + dossier + ", puis colle ici le code affiché.";
+      var statuts = function () {
+        art.querySelectorAll(".jeu-statut").forEach(function (s) {
+          var fait = !!etat.ex[s.dataset.ex]; s.classList.toggle("fait", fait);
+          s.textContent = fait ? "Exercice validé par le correcteur" : "Pas encore validé (+20 XP)";
+        });
+      };
+      ok.onclick = function () {
+        var c = window.Sceau.lireCode(champ.value);
+        if (!c) { msg.textContent = "Code illisible : copie-le en entier, à partir de CDZ-."; return; }
+        if (c.dossier !== dossier) { msg.textContent = "Ce code est celui de " + c.dossier + ", pas de cette page."; return; }
+        var nouveaux = [];
+        for (var i = 0; i < c.total; i++) if ((c.masque >> i & 1) && !etat.ex[dossier + "/ex" + (i + 1)]) nouveaux.push(dossier + "/ex" + (i + 1));
+        if (!nouveaux.length) { msg.textContent = "Ces exercices sont déjà enregistrés."; return; }
+        gagner(function () { nouveaux.forEach(function (n) { etat.ex[n] = 1; }); window.Sceau.ajouter(etat.chaine, "code", dossier, champ.value.replace(/\s+/g, "").toUpperCase()); });
+        champ.value = ""; msg.textContent = nouveaux.length + " exercice(s) enregistré(s).";
+        statuts();
+      };
+      var titre = Array.from(art.querySelectorAll("h3")).find(function (h) { return /^Exercice/.test(h.textContent); });
+      zone.append(el("strong", "", "Valide tes exercices"), msg, champ, ok); titre.before(zone); statuts();
+    }
     var groupes = {}, ordre = [], courant = null;
     Array.from(art.children).forEach(function (e) {
       if (e.tagName === "H2") {
@@ -182,7 +207,7 @@
       b.onclick = function () {
         var v = Number(c.value);
         if (c.value === "" || v < 0 || v > 20) { r.textContent = "Entre une note de 0 à 20."; return; }
-        gagner(function () { etat.sem[cle] = v; });
+        gagner(function () { etat.sem[cle] = v; window.Sceau.ajouter(etat.chaine, "note", cle, v); });
         r.textContent = v >= seuil(n) ? "Semaine validée." : "Pas encore : revois ce qui bloque, puis reviens.";
       };
       d.append(l, b, r); parent.append(d);
@@ -214,6 +239,12 @@
   function mission(cle, reussi) {
     if (!reussi) { etat.attaques[cle] = (etat.attaques[cle] || 0) + 1; jour(); sauver(); return; }
     var deja = etat.attaques[cle + "-vu"];
+    // La solution est gardée : la page de vérification la rejoue
+    if (!etat.chaine.some(function (m) { return m.t === "mission" && m.id === cle; })) {
+      var regles = null;
+      try { regles = JSON.parse(lire(cle)); } catch (e) {}
+      if (regles) { window.Sceau.ajouter(etat.chaine, "mission", cle, regles); sauver(); }
+    }
     var r = document.getElementById("resultat");
     if (r && window.MISSIONS[cle]) { var d = el("div", "jeu-appris"); d.append(el("strong", "", "Ce que tu viens d'apprendre"), el("p", "", window.MISSIONS[cle][2])); r.append(d); }
     var i = CLES.findIndex(function (c) { return c[0] === cle; });
@@ -224,6 +255,117 @@
     ecrire(cle + "-reussi", "non");
     gagner(function () { ecrire(cle + "-reussi", "oui"); etat.attaques[cle + "-vu"] = 1; if ((etat.attaques[cle] || 0) >= 5) etat.tenace = true; });
     if (avant !== "oui") confettis();
+  }
+  // Attestation, carnet et vérification
+  var NOMS_MONDES = [["Le génie", null]].concat(MONDES.map(function (m) { return [m[0], m]; }));
+  function lignes(b) {
+    var toutes = CLES.concat([BONUS]);
+    var res = [["Le génie (missions)", toutes.filter(function (m) { return b.missions[m[0]]; }).length, toutes.length, null]];
+    MONDES.forEach(function (w) {
+      var ids = [];
+      for (var i = w[2]; i <= w[3]; i++) { ids.push(num(i)); if (i === 19) ids.push("objets"); }
+      var ok = 0, exos = 0;
+      ids.forEach(function (id) {
+        var k = Object.keys(b.ex).filter(function (x) { return x.split("/")[0] === id; }).length;
+        exos += k;
+        var s = id === "objets" ? 19 : Number(id.slice(1));
+        var complets = s >= 31 || (b.total[id] && k === b.total[id]);
+        if (complets && b.notes[id] >= seuil(s)) ok++;
+      });
+      res.push([w[0], ok, ids.length, s31(w) ? null : exos]);
+    });
+    function s31(w) { return w[2] >= 31; }
+    return res;
+  }
+  var jourFr = function (d) { return d ? new Date(d).toLocaleDateString("fr-FR") : "-"; };
+  function tableau(b) {
+    var t = el("table"), corps = el("tbody");
+    var tete = el("tr"); ["Monde", "Validé", "Exercices contrôlés"].forEach(function (x) { tete.append(el("th", "", x)); }); corps.append(tete);
+    lignes(b).forEach(function (l) {
+      var tr = el("tr"); [l[0] + (l[0] === "Autonomie" ? " (déclaré)" : ""), l[1] + " / " + l[2], l[3] === null ? "-" : String(l[3])].forEach(function (x) { tr.append(el("td", "", x)); }); corps.append(tr);
+    });
+    t.append(corps); return t;
+  }
+  function attestation() {
+    var z = document.getElementById("attestation");
+    if (!z) return;
+    z.replaceChildren();
+    var b = window.Sceau.bilan(etat.chaine), l = lignes(b), fini = l.every(function (x) { return x[1] === x[2]; });
+    var champ = el("input"); champ.type = "text"; champ.value = etat.nom; champ.placeholder = "Ton prénom et ton nom"; champ.setAttribute("aria-label", "Ton nom");
+    champ.oninput = function () { etat.nom = champ.value; sauver(); };
+    champ.onchange = attestation;
+    var saisie = el("div", "jeu-valider jeu-sans-impression"); saisie.append(el("strong", "", "Ton nom sur l'attestation"), champ); z.append(saisie);
+    var c = el("div", "jeu-certificat");
+    c.append(el("h2", "", fini ? "Attestation de réussite du parcours" : "Attestation de progression"), el("p", "", "Coder en partant de zéro"), el("p", "jeu-nom", etat.nom || "(nom à renseigner)"),
+      el("p", "", etat.chaine.length ? "Réussites enregistrées du " + jourFr(b.debut) + " au " + jourFr(b.fin) : "Aucune réussite enregistrée pour l'instant."), tableau(b),
+      el("p", "", "Sceau : " + window.Sceau.sceau(etat.nom, etat.chaine) + " · " + etat.chaine.length + " maillon(s)"),
+      el("small", "", "Attestation non officielle. La progression est contrôlée pour sa cohérence : elle ne prouve pas l'identité de l'auteur. Les notes sont déclarées par l'apprenant."));
+    z.append(c);
+    var actions = el("div", "jeu-sans-impression");
+    function bouton(texte, f) { var x = el("button", "jeu-bouton", texte); x.type = "button"; x.onclick = f; actions.append(x); }
+    bouton("Imprimer ou enregistrer en PDF", function () { window.print(); });
+    bouton("Télécharger mon carnet", function () {
+      var a = el("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({nom: etat.nom, chaine: etat.chaine}, null, 1)], {type: "application/json"}));
+      a.download = "carnet-coder.json"; a.click();
+    });
+    var f = el("input"), msg = el("p"); f.type = "file"; f.accept = ".json"; f.setAttribute("aria-label", "Reprendre un carnet");
+    f.onchange = function () {
+      charger(f.files[0], msg, function (d) {
+        if (window.Sceau.controler(d.chaine) >= 0) { msg.textContent = "Carnet refusé : il a été modifié."; return; }
+        if (d.chaine.length < etat.chaine.length && !confirm("Ce carnet contient moins de réussites que celui-ci. Le remplacer ?")) return;
+        restaurer(d); attestation(); peindre();
+      });
+    };
+    actions.append(el("p", "", "Reprendre un carnet enregistré :"), f, msg); z.append(actions);
+  }
+  function charger(fichier, msg, suite) {
+    if (!fichier) return;
+    fichier.text().then(function (t) {
+      var d; try { d = JSON.parse(t); } catch (e) {}
+      if (!d || !Array.isArray(d.chaine)) { msg.textContent = "Ce fichier n'est pas un carnet."; return; }
+      suite(d);
+    });
+  }
+  function restaurer(d) {
+    var b = window.Sceau.bilan(d.chaine);
+    etat.chaine = d.chaine; etat.nom = String(d.nom || "");
+    Object.assign(etat.ex, b.ex); Object.assign(etat.sem, b.notes);
+    Object.keys(b.missions).forEach(function (k) { ecrire(k + "-reussi", "oui"); ecrire(k, JSON.stringify(b.missions[k])); etat.attaques[k + "-vu"] = 1; });
+    sauver();
+  }
+  // Rejoue la solution d'une mission avec le moteur de sa page
+  function rejouer(mission, regles) {
+    return fetch(racine + "genie/" + mission[1] + ".html").then(function (r) { return r.text(); }).then(function (t) {
+      var src = new DOMParser().parseFromString(t, "text/html").getElementById("moteur").textContent;
+      var eprouver = new Function(src + "\nreturn typeof MISSION !== 'undefined' ? MISSION.eprouver : eprouver;")();
+      try { return !eprouver(regles).echec; } catch (e) { return false; }
+    });
+  }
+  function verification() {
+    var z = document.getElementById("verification");
+    if (!z) return;
+    var f = el("input"), res = el("div"); f.type = "file"; f.accept = ".json"; f.setAttribute("aria-label", "Carnet à vérifier");
+    z.append(f, res);
+    f.onchange = function () {
+      res.replaceChildren(); var msg = el("p"); res.append(msg);
+      charger(f.files[0], msg, function (d) {
+        var k = window.Sceau.controler(d.chaine);
+        if (k >= 0) { msg.textContent = "REFUSÉ : la chaîne est rompue au maillon " + (k + 1) + "."; return; }
+        var b = window.Sceau.bilan(d.chaine), toutes = CLES.concat([BONUS]);
+        msg.textContent = "Contrôle en cours...";
+        Promise.all(Object.keys(b.missions).map(function (id) {
+          var m = toutes.find(function (x) { return x[0] === id; });
+          return m ? rejouer(m, b.missions[id]).then(function (ok) { return ok ? null : m[2]; }) : Promise.resolve(id);
+        })).then(function (echecs) {
+          echecs = echecs.filter(Boolean);
+          msg.textContent = echecs.length ? "REFUSÉ : ces missions ne fonctionnent pas : " + echecs.join(", ") + "." : "COHÉRENT : chaîne intacte, missions rejouées avec succès.";
+          var rapides = d.chaine.filter(function (m, i) { return i && m.t === "note" && d.chaine[i - 1].t === "note" && new Date(m.d) - new Date(d.chaine[i - 1].d) < 600000; }).length;
+          res.append(el("p", "", "Nom : " + String(d.nom || "(vide)")), el("p", "", "Sceau attendu sur l'attestation : " + window.Sceau.sceau(String(d.nom || ""), d.chaine)),
+            el("p", "", "Du " + jourFr(b.debut) + " au " + jourFr(b.fin) + ", " + d.chaine.length + " maillon(s)."), tableau(b));
+          if (rapides) res.append(el("p", "", "À noter : " + rapides + " semaine(s) validée(s) moins de 10 minutes après la précédente."));
+        }, function () { msg.textContent = "Impossible de rejouer les missions : vérifie la connexion."; });
+      });
+    };
   }
   window.Jeu = {mission: mission};
   function demarrer() {
@@ -243,6 +385,8 @@
     if (s) semaine(Number(s[1]));
     if (/modules\/objets(\/|\.html)/.test(location.pathname)) semaine(19, "objets");
     peindre();
+    attestation();
+    verification();
   }
   if (document.readyState === "loading") addEventListener("DOMContentLoaded", demarrer); else demarrer();
   addEventListener("pageshow", function (e) { if (e.persisted) location.reload(); });

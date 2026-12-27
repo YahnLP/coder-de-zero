@@ -48,3 +48,11 @@
 .jeu-quiz button[data-choix].faux{border-color:#dc2626;background:rgba(220,38,38,.15)}
 .diagramme{text-align:center}
 .jeu-bouton[hidden]{display:none}
+.jeu-statut{font-weight:700;opacity:.75}
+.jeu-statut.fait{color:#0f9d8a;opacity:1}
+.jeu-valider input[type=text]{font:inherit;width:100%;box-sizing:border-box;padding:.5rem;margin:.3rem 0;border-radius:.6rem;border:1px solid #888}
+.jeu-certificat{border:4px double #8b5cf6;border-radius:1rem;padding:1.2rem;text-align:center;margin:1rem 0}
+.jeu-certificat table{margin:0 auto;display:table;font-size:.7rem;text-align:left}
+.jeu-certificat td,.jeu-certificat th{padding:.3rem .5rem;border-bottom:1px solid rgba(127,127,127,.35)}
+.jeu-nom{font-size:1.4rem;font-weight:800}
+@media print{.md-header,.md-footer,.md-sidebar,.md-tabs,.jeu-sans-impression,#jeu-toasts,.md-content__inner>h1,.md-content__inner>p{display:none!important}}

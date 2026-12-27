@@ -15,6 +15,8 @@ python verifier.py s01
 
 Sur macOS et Linux, la commande s'appelle souvent `python3`.
 
+Quand des exercices réussissent, le correcteur affiche un code `CDZ-...`. Colle-le sur la page de la semaine : il alimente ton [attestation](attestation.md).
+
 Au premier lancement, les exercices sont « A REVOIR » : c'est normal. Modifie `exercices/s01/ex1.py`, enregistre, relance.
 
 ## À partir de la semaine 11

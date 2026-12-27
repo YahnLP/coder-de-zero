@@ -21,7 +21,7 @@ theme:
         name: Mode clair
   features: [navigation.sections, navigation.footer, content.code.copy]
 extra_css: [xtra/extra.css, xtra/jeu.css]
-extra_javascript: [xtra/textes.js, xtra/jeu.js]
+extra_javascript: [xtra/textes.js, xtra/sceau.js, xtra/jeu.js]
 markdown_extensions:
   - admonition
   - attr_list
@@ -88,5 +88,8 @@ nav:
     - "S37. Publication et documentation": semaines/s37.md
     - "S38. Épreuve finale": semaines/s38.md
     - Entraînement final: entrainement-final.md
+  - "Attestation":
+    - Mon attestation: attestation.md
+    - Vérifier une attestation: controle.md
   - Évaluation: evaluation.md
   - Guide du formateur: guide-formateur.md
