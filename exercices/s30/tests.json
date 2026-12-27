@@ -1,0 +1,22 @@
+{
+ "ex1": [
+  {
+   "entree": "x' OR '1'='1",
+   "sortie": ""
+  },
+  {
+   "entree": "Ada",
+   "sortie": "Ada"
+  }
+ ],
+ "ex2": [
+  {
+   "entree": "sesame\nsesame",
+   "sortie": "ok"
+  },
+  {
+   "entree": "sesame\nSesame",
+   "sortie": "refus"
+  }
+ ]
+}

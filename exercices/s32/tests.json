@@ -1,0 +1,58 @@
+{
+ "ex1": [
+  {
+   "entree": "Ada",
+   "sortie": "Bonjour Ada"
+  }
+ ],
+ "ex2": [
+  {
+   "entree": "4",
+   "sortie": "pair"
+  },
+  {
+   "entree": "7",
+   "sortie": "impair"
+  }
+ ],
+ "ex3": [
+  {
+   "entree": "4",
+   "sortie": "10"
+  },
+  {
+   "entree": "100",
+   "sortie": "5050"
+  }
+ ],
+ "ex4": [
+  {
+   "entree": "3 9 1",
+   "sortie": "9"
+  },
+  {
+   "entree": "-5 -2",
+   "sortie": "-2"
+  }
+ ],
+ "ex5": [
+  {
+   "entree": "a b a\na",
+   "sortie": "2"
+  },
+  {
+   "entree": "x\nz",
+   "sortie": "0"
+  }
+ ],
+ "ex6": [
+  {
+   "entree": "12 18",
+   "sortie": "6"
+  },
+  {
+   "entree": "7 5",
+   "sortie": "1"
+  }
+ ]
+}
