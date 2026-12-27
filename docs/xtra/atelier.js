@@ -30,7 +30,7 @@
     });
   }
   function bloc(titre, texte) { var d = el("div"); d.append(el("small", "", titre), el("pre", "", texte === "" ? "(rien)" : texte)); return d; }
-  var NOMS = {py: "Python", js: "JavaScript", sql: "SQL", ts: "TypeScript", tsx: "React (TypeScript)"};
+  var NOMS = {py: "Python", js: "JavaScript", sql: "SQL", ts: "TypeScript", tsx: "React (TypeScript)", html: "Page web"};
 
   // TypeScript et React : les types sont vérifiés à part, puis le programme s'exécute.
   function compiler(source, nom, suivi) {
@@ -60,6 +60,17 @@
     return {ok: true};
   }
 
+  async function verifierWeb(source, cas, hote) {
+    await script(racine + "xtra/web-essai.js");
+    for (var c of cas) {
+      try {
+        var obtenu = await window.EssaiWeb.essayer(source, c, hote);
+        if (obtenu !== c.sortie) return {ok: false, court: "résultat différent", situation: c.entree, attendu: c.sortie, obtenu: obtenu};
+      } catch (x) { return {ok: false, court: x.message, long: "", situation: c.entree}; }
+    }
+    return {ok: true};
+  }
+
   function atelier(dossier, ex, info, total) {
     var boite = el("div", "atelier"), ouvrir = bouton("Coder ici, dans la page"), corps = el("div");
     corps.hidden = true; boite.append(ouvrir, corps);
@@ -78,6 +89,11 @@
       function fermerApercu() { if (ecran) { ecran.fermer(); ecran = null; } apercu.replaceChildren(); apercu.hidden = true; }
       async function montrerApercu() {
         fermerApercu();
+        if (lang === "html") {
+          await script(racine + "xtra/web-essai.js");
+          apercu.append(el("small", "", "Aperçu (tu peux cliquer)")); apercu.hidden = false;
+          return window.EssaiWeb.apercu(editeur.lire(), apercu);
+        }
         try {
           var r = await compiler(editeur.lire(), ex + ".tsx", suivi);
           if (r.erreurs.length) return montrerErreur({ligne: r.erreurs[0].ligne, court: r.erreurs[0].message});
@@ -94,7 +110,7 @@
       function installer() {
         zone.replaceChildren(); retour.replaceChildren(); trace.replaceChildren();
         editeur = window.Editeur.creer(zone, relire(cle()) || info.departs[lang], lang, function (t) { garder(cle(), t); });
-        pas.hidden = lang !== "py"; voir.hidden = lang !== "tsx"; fermerApercu();
+        pas.hidden = lang !== "py"; voir.hidden = lang !== "tsx" && lang !== "html"; fermerApercu();
       }
       choix.onchange = function () { lang = choix.value; installer(); };
       remise.onclick = function () { if (confirm("Revenir au programme de départ ? Ton code sera effacé.")) { garder(cle(), null); installer(); } };
@@ -106,15 +122,16 @@
       function panne(e) { retour.replaceChildren(el("p", "atelier-faux", e.message)); }
       function montrerErreur(r) {
         retour.replaceChildren(el("p", "atelier-faux", "À revoir"), el("pre", "", r.court));
+        if (r.situation) retour.append(bloc("Situation testée", r.situation));
         if (r.saisie) retour.append(bloc("Saisie donnée au programme", r.saisie));
         if (r.attendu !== undefined) retour.append(bloc("Attendu", r.attendu), bloc("Obtenu", r.obtenu));
         if (r.long) { var d = el("details"); d.append(el("summary", "", "M'expliquer l'erreur"), el("p", "atelier-explication", r.long)); retour.append(d); }
         if (r.ligne) editeur.surligner(r.ligne);
       }
       verif.onclick = function () {
-        occuper(true); trace.replaceChildren(); editeur.surligner(null); suivi(lang === "js" ? "Exécution…" : lang === "py" || lang === "sql" ? "Chargement de Python (plus long la première fois)…" : "Vérification des types (plus long la première fois)…");
+        occuper(true); trace.replaceChildren(); editeur.surligner(null); suivi(lang === "js" || lang === "html" ? "Exécution…" : lang === "py" || lang === "sql" ? "Chargement de Python (plus long la première fois)…" : "Vérification des types (plus long la première fois)…");
         var source = editeur.lire();
-        (lang === "ts" || lang === "tsx" ? verifierTs(source, ex + "." + lang, info.cas, suivi, corps) : demander(lang, {action: "verifier", source: source, nom: ex + "." + lang, cas: info.cas}, suivi)).then(function (r) {
+        (lang === "html" ? verifierWeb(source, info.cas, corps) : lang === "ts" || lang === "tsx" ? verifierTs(source, ex + "." + lang, info.cas, suivi, corps) : demander(lang, {action: "verifier", source: source, nom: ex + "." + lang, cas: info.cas}, suivi)).then(function (r) {
           if (!r.ok) return montrerErreur(r);
           retour.replaceChildren(el("p", "atelier-juste", "Réussi : tous les tests passent (" + info.cas.length + ")."));
           window.Jeu.valider(dossier, Number(ex.slice(2)), total);

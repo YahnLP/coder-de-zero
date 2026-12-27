@@ -1,0 +1,16 @@
+<style>
+  body { margin: 0; font-family: sans-serif; }
+</style>
+
+<form id="ajout">
+  <input id="titre" aria-label="Titre">
+  <button>Ajouter</button>
+</form>
+<ul id="liste"></ul>
+
+<script>
+document.querySelector("#ajout").addEventListener("submit", (evenement) => {
+  const champ = document.querySelector("#titre");
+  document.querySelector("#liste").innerHTML += "<li>" + champ.value + "</li>";
+});
+</script>

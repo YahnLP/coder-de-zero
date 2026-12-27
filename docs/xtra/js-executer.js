@@ -32,7 +32,7 @@
     };
     var minuteur = function (f, ms) { attentes++; return setTimeout(function () { try { f(); } finally { attentes--; } }, ms); };
     try {
-      new Function("require", "console", "setTimeout", source + "\n//# sourceURL=exercice.js")(require_, console_, minuteur);
+      await new Function("require", "console", "setTimeout", source + "\n//# sourceURL=exercice.js")(require_, console_, minuteur);
       do { await new Promise(function (r) { setTimeout(r, 0); }); } while (attentes > 0);
     } catch (e) {
       var pile = String(e && e.stack || ""), m = pile.match(/exercice\.js:(\d+)/) || pile.match(/<anonymous>:(\d+)/);
