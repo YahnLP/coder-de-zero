@@ -16,6 +16,9 @@
   var seuil = function (n) { return n <= 24 ? 14 : 12; };
   var validee = function (n) { return etat.sem[num(n)] >= seuil(n); };
   var faites = function (a, b) { var k = 0; for (var i = a; i <= b; i++) if (validee(i)) k++; return k; };
+  // La semaine 19 bis (objets) demande la mission et la note
+  var objetsFait = function () { return lire("genie-objets-reussi") === "oui" && etat.sem.objets >= 14; };
+  var suiteObjets = function () { return lire("genie-objets-reussi") === "oui" ? "modules/objets/" : "genie/objets.html"; };
   var missions = function () { return CLES.filter(function (m) { return lire(m[0] + "-reussi") === "oui"; }).length; };
   var nbEx = function () { return Object.keys(etat.ex).length; };
   var bonusMission = function () { return lire("genie-objets-reussi") === "oui"; };
@@ -28,8 +31,8 @@
     return {rang: i + 1, nom: NIVEAUX[i][1], xp: x, haut: haut, part: haut ? (x - bas) / (haut - bas) : 1};
   }
   function badges() {
-    return [["Premier duel","Réussir une mission",missions() >= 1],["Dompteur de génie","Réussir les 7 missions",missions() >= 7],["Tenace","Réussir après 5 attaques",etat.tenace],["Architecte d'objets","Mission bonus et module Objets",bonusMission() && bonusValide()],["Premier pas","Valider un exercice",nbEx() >= 1],["Lancé","10 exercices",nbEx() >= 10],["Infatigable","50 exercices",nbEx() >= 50],["Régulier","Travailler 3 jours différents",etat.jours.length >= 3]]
-      .concat(MONDES.map(function (m) { return ["Monde " + m[0], "Valider les semaines " + m[2] + " à " + m[3], faites(m[2], m[3]) === m[3] - m[2] + 1]; }));
+    return [["Premier duel","Réussir une mission",missions() >= 1],["Dompteur de génie","Réussir les 7 missions",missions() >= 7],["Tenace","Réussir après 5 attaques",etat.tenace],["Architecte d'objets","Réussir la semaine 19 bis",objetsFait()],["Premier pas","Valider un exercice",nbEx() >= 1],["Lancé","10 exercices",nbEx() >= 10],["Infatigable","50 exercices",nbEx() >= 50],["Régulier","Travailler 3 jours différents",etat.jours.length >= 3]]
+      .concat(MONDES.map(function (m) { return ["Monde " + m[0], "Valider les semaines " + m[2] + " à " + m[3], faites(m[2], m[3]) === m[3] - m[2] + 1 && (m[2] !== 17 || objetsFait())]; }));
   }
   function el(nom, classe, texte) { var e = document.createElement(nom); if (classe) e.className = classe; if (texte !== undefined) e.textContent = texte; return e; }
   function barre(part) { var b = el("div", "jeu-barre"), i = el("i"); i.style.width = Math.round(part * 100) + "%"; b.append(i); return b; }
@@ -83,7 +86,12 @@
     var suite = null, label = "";
     var m = CLES.find(function (c) { return lire(c[0] + "-reussi") !== "oui"; });
     if (m) { suite = "genie/" + m[1] + ".html"; label = (fm ? "Continuer : " : "Jouer : ") + m[2]; }
-    else { for (var s = 1; s <= 38; s++) if (!validee(s)) { suite = "semaines/" + num(s) + "/"; label = "Continuer : semaine " + s; break; } }
+    else {
+      for (var s = 1; s <= 38; s++) {
+        if (s === 20 && !objetsFait()) { suite = suiteObjets(); label = "Continuer : semaine 19 bis, les objets"; break; }
+        if (!validee(s)) { suite = "semaines/" + num(s) + "/"; label = "Continuer : semaine " + s; break; }
+      }
+    }
     if (suite) { var a = el("a", "jeu-cta", label); a.href = racine + suite; z.append(a); }
     var expl = document.getElementById("explications");
     if (expl) z.append(expl.content.cloneNode(true));
@@ -97,11 +105,9 @@
     monde("Le génie", "Penser avant de coder", fm, 7, "genie/" + (m || CLES[0])[1] + ".html", 1);
     MONDES.forEach(function (w, i) {
       var p = w[2]; while (p < w[3] && validee(p)) p++;
-      monde(w[0], w[1], faites(w[2], w[3]), w[3] - w[2] + 1, "semaines/" + num(p) + "/", i + 2);
+      var java = w[2] === 17, cible = java && p > 19 && !objetsFait() ? suiteObjets() : "semaines/" + num(p) + "/";
+      monde(w[0], w[1], faites(w[2], w[3]) + (java && objetsFait() ? 1 : 0), w[3] - w[2] + 1 + (java ? 1 : 0), cible, i + 2);
     });
-    var bm = (bonusMission() ? 1 : 0) + (bonusValide() ? 1 : 0), bo = el("a", "jeu-monde" + (bm === 2 ? " fini" : "")); bo.href = racine + "modules/objets/";
-    bo.append(el("small", "", "Bonus, après la semaine 19"), el("strong", "", "Les objets"), el("span", "", "Classes, héritage, polymorphisme"), barre(bm / 2), el("small", "", bm + " / 2"));
-    carte.append(bo);
     z.append(carte);
     z.append(el("h2", "", "Tes badges"));
     var g = el("div", "jeu-badges");

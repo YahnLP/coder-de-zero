@@ -64,14 +64,13 @@ nav:
     - "S17. Types et compilation": semaines/s17.md
     - "S18. Classes et objets": semaines/s18.md
     - "S19. Interfaces et composition": semaines/s19.md
+    - "S19 bis. Mission : la télécommande": genie/objets.html
+    - "S19 bis. Les objets": modules/objets.md
     - "S20. Collections et exceptions": semaines/s20.md
     - "S21. Tests automatisés": semaines/s21.md
     - "S22. Lire et réorganiser du code": semaines/s22.md
     - "S23. Bases de données et SQL": semaines/s23.md
     - "S24. Projet de synthèse : la bibliothèque": semaines/s24.md
-  - "Module bonus : les objets":
-    - "Mission bonus. La télécommande": genie/objets.html
-    - Leçon et exercices: modules/objets.md
   - Phase 4 (autres logiques):
     - "S25. SQL avancé": semaines/s25.md
     - "S26. Programmation fonctionnelle": semaines/s26.md
