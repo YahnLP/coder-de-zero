@@ -41,4 +41,6 @@ Les sujets restent hors du dépôt, qui est public. Prévoir un programme de dé
 
 ## Observer une première promotion
 
+Télécharger la [fiche de suivi](fiche-suivi.csv) (une par apprenant), à ouvrir dans un tableur.
+
 Noter pour chaque semaine le temps réel, l'exercice qui bloque et la question la plus posée. Une semaine qui dépasse 12 heures pour plusieurs apprenants est à découper.
