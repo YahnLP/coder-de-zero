@@ -1,0 +1,16 @@
+{
+ "ex1": [
+  {
+   "entree": "ajouter vis 10\nretirer vis 3\nvoir vis\nquitter",
+   "sortie": "vis 7"
+  },
+  {
+   "entree": "ajouter vis 2\nretirer vis 3\nretirer vis 0\nretirer vis x\nretirer clou 1\nvoir vis\nquitter",
+   "sortie": "refus\nrefus\nrefus\nrefus\nvis 2"
+  },
+  {
+   "entree": "ajouter vis 2\nretirer vis 2\nvoir vis\nquitter",
+   "sortie": "vis 0"
+  }
+ ]
+}

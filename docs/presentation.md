@@ -42,7 +42,7 @@ Tu seras souvent bloqué. C'est une partie normale du métier, pas le signe que 
 
 - Un ordinateur (Windows, macOS ou Linux). Les missions se jouent dans le navigateur ; les installations viennent ensuite ([page Démarrer](demarrer.md)).
 - Une connexion pour télécharger les outils et lire les documentations, souvent en anglais.
-- Si possible, un binôme et un formateur. Les exercices se vérifient seul, mais l'oral et l'épreuve finale demandent quelqu'un.
+- Personne d'autre n'est nécessaire : les exercices et l'épreuve finale se vérifient seul. Un binôme ou un formateur est un plus.
 
 Les consignes données à une IA sont simples : un indice ou une question, jamais la solution à ta place.
 

@@ -73,6 +73,17 @@
     }
     return -1;
   }
+  // Réunit deux carnets (téléphone et ordinateur) puis recalcule la chaîne.
+  function fusionner(a, b) {
+    var vus = {}, tous = [];
+    a.concat(b).forEach(function (m) {
+      var k = m.t === "mission" ? "mission " + m.id : JSON.stringify([m.t, m.id, m.v, m.d]);
+      if (!vus[k]) { vus[k] = 1; tous.push({t: m.t, id: m.id, v: m.v, d: m.d}); }
+    });
+    tous.sort(function (x, y) { return x.d < y.d ? -1 : x.d > y.d ? 1 : 0; });
+    tous.forEach(function (m, i) { m.h = lien(i ? tous[i - 1].h : "", m); });
+    return tous;
+  }
   var sceau = function (nom, chaine) { return hex(hmac(nom + "|" + (chaine.length ? chaine[chaine.length - 1].h : "")).slice(0, 10)).toUpperCase().replace(/(.{4})(?=.)/g, "$1-"); };
   // Ce que la chaîne atteste
   function bilan(chaine) {
@@ -83,11 +94,12 @@
       else if (m.t === "note") r.notes[m.id] = m.v;
       else if (m.t === "code") {
         var c = lireCode(m.v); if (!c) return;
+        if (c.dossier.indexOf("final_") === 0) c.dossier = "s38";
         r.total[c.dossier] = c.total;
         for (var i = 0; i < c.total; i++) if (c.masque >> i & 1) r.ex[c.dossier + "/ex" + (i + 1)] = 1;
       }
     });
     return r;
   }
-  window.Sceau = {lireCode: lireCode, ajouter: ajouter, controler: controler, sceau: sceau, bilan: bilan, sha: function (t) { return hex(sha(octets(t))); }};
+  window.Sceau = {lireCode: lireCode, ajouter: ajouter, controler: controler, fusionner: fusionner, sceau: sceau, bilan: bilan, sha: function (t) { return hex(sha(octets(t))); }};
 })();
