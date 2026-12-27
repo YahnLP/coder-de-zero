@@ -1,5 +1,6 @@
 // Vérifie que l'exécuteur du navigateur accepte tous les corrigés (comme verifier.py).
 import fs from "fs";
+import {executer as executerTs} from "./ts.mjs";
 import {loadPyodide} from "../node_modules/pyodide/pyodide.mjs";
 await import("../docs/xtra/js-executer.js");
 const py = await loadPyodide();
@@ -12,13 +13,17 @@ const atelier = py.pyimport("atelier");
 let n = 0, ko = 0;
 for (const d of fs.readdirSync("exercices").sort()) {
   const tests = JSON.parse(fs.readFileSync(`exercices/${d}/tests.json`));
-  for (const [ex, cas] of Object.entries(tests)) for (const ext of ["py", "js", "sql"]) {
+  for (const [ex, cas] of Object.entries(tests)) for (const ext of ["py", "js", "sql", "ts", "tsx"]) {
     const f = `corriges/${d}/${ex}.${ext}`;
     if (!fs.existsSync(f)) continue;
     const code = fs.readFileSync(f, "utf8"); let ok, detail;
     if (ext === "js") {
       ok = true;
       for (const c of cas) { const r = await globalThis.executerJS(code, c.entree); if (r.erreur || r.sortie.trimEnd() !== c.sortie) { ok = false; detail = JSON.stringify(r) + " attendu " + c.sortie; break; } }
+    } else if (ext === "ts" || ext === "tsx") {
+      // Une page neuve par essai, comme avec verifier.py
+      ok = true;
+      for (const c of cas) { const r = await executerTs(code, f, c.entree); if (r.erreur || r.sortie.trimEnd() !== c.sortie) { ok = false; detail = JSON.stringify(r) + " attendu " + c.sortie; break; } }
     } else { const r = JSON.parse(atelier.verifier(code, `${ex}.${ext}`, JSON.stringify(cas))); ok = r.ok; detail = r.court; }
     n++; if (!ok) { ko++; console.log(f, detail.slice(0, 300)); }
   }

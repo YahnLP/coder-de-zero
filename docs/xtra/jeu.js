@@ -120,6 +120,7 @@
     var du = aRevoir().length;
     if (du) { var rv = el("a", "jeu-cta", "Réviser : " + du + " question(s)"); rv.href = racine + "reviser/"; z.append(rv); }
     var pro = el("a", "jeu-cta", "Pratiques d'équipe : Git, relecture, tickets"); pro.href = racine + "modules/pro1/"; z.append(pro);
+    var web = el("a", "jeu-cta", "Aller plus loin : TypeScript et React"); web.href = racine + "modules/ts/"; z.append(web);
     var att = el("a", "jeu-cta", "Mon attestation"); att.href = racine + "attestation/"; z.append(att);
     z.append(el("h2", "", "Tes badges"));
     var g = el("div", "jeu-badges");
@@ -292,7 +293,7 @@
     if (!z) return;
     var file = aRevoir().sort(function () { return Math.random() - .5; }).slice(0, 10), pages = {};
     function charger(id) {
-      var s = id.match(/^s(\d\d)/), p = id.match(/^pro\d/), url = racine + (s ? "semaines/s" + s[1] + "/" : "modules/" + (p ? p[0] : "objets") + "/");
+      var s = id.match(/^s(\d\d)/), p = id.match(/^(pro\d|react|ts)(?=q)/), url = racine + (s ? "semaines/s" + s[1] + "/" : "modules/" + (p ? p[0] : "objets") + "/");
       pages[url] = pages[url] || fetch(url).then(function (r) { return r.text(); }).then(function (t) { return new DOMParser().parseFromString(t, "text/html"); });
       return pages[url].then(function (d) { return d.querySelector('.jeu-quiz[data-id="' + id + '"]'); });
     }
@@ -369,6 +370,13 @@
       return b.total[id] && k === b.total[id] && b.notes[id] >= 14;
     }).length;
     res.push(["Pratiques d'équipe", faitsPro, pro.length, exPro]);
+    var web = ["ts", "react"], exWeb = 0;
+    var faitsWeb = web.filter(function (id) {
+      var k = Object.keys(b.ex).filter(function (x) { return x.split("/")[0] === id; }).length;
+      exWeb += k;
+      return b.total[id] && k === b.total[id] && b.notes[id] >= 14;
+    }).length;
+    res.push(["TypeScript et React", faitsWeb, web.length, exWeb]);
     function s31(w) { return w[2] >= 31; }
     return res;
   }
@@ -479,7 +487,7 @@
     if (/\/passerelle(\/|\.html)/.test(location.pathname)) passerelle();
     var s = location.pathname.match(/semaines\/s(\d\d)(\/|\.html)/);
     if (s) semaine(Number(s[1]));
-    var md = location.pathname.match(/modules\/(objets|pro\d)(\/|\.html)/);
+    var md = location.pathname.match(/modules\/(objets|pro\d|react|ts(?=\/|\.html))(\/|\.html)/);
     if (md) semaine(19, md[1]);
     peindre();
     tirage();

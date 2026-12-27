@@ -26,7 +26,7 @@ window.Editeur = {
     const vue = new EditorView({
       doc: code, parent,
       extensions: [basicSetup, keymap.of([indentWithTab]), indentUnit.of("    "),
-        ({py: python, js: javascript, sql})[langage](), marque,
+        ({py: python, js: javascript, sql, ts: () => javascript({typescript: true}), tsx: () => javascript({typescript: true, jsx: true})})[langage](), marque,
         EditorView.contentAttributes.of({autocapitalize: "off", autocorrect: "off", spellcheck: "false", "aria-label": "Ton programme"}),
         EditorView.updateListener.of(u => { if (u.docChanged) modifie(u.state.doc.toString()); })]
     });

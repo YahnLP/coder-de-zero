@@ -33,7 +33,7 @@ for ligne in base.execute(requete):
 reussis = 0
 reussites = []
 tous = json.loads(tests.read_text(encoding="utf-8"))
-LANGAGES = ("py", "js", "java", "sql", "c", "rs", "go", "rb", "php")
+LANGAGES = ("py", "js", "java", "sql", "c", "rs", "go", "rb", "php", "ts", "tsx")
 
 
 def essayer(nom, cas, ext):
@@ -44,6 +44,8 @@ def essayer(nom, cas, ext):
         commande = ["node", str(dossier / (nom + ".js"))]
     if ext == "java":
         commande = ["java", "-Dfile.encoding=UTF-8", "-Dstdout.encoding=UTF-8", str(dossier / (nom + ".java"))]
+    if ext in ("ts", "tsx"):
+        commande = ["node", str(racine / "outils" / "ts.mjs"), str(dossier / (nom + "." + ext))]
     if ext == "sql":
         commande = [sys.executable, "-c", SQL, str(dossier / (nom + ".sql"))]
     message = ""
@@ -96,6 +98,9 @@ def essayer(nom, cas, ext):
             # Java place le message utile avant la dernière ligne.
             utiles = [x for x in lignes if "error:" in x or "Exception" in x]
             brut = utiles[0] if commande[0] == "java" and utiles else lignes[-1]
+            if ext in ("ts", "tsx"):
+                message = r.stderr.strip() + ("\n(as-tu lancé « npm ci » ?)" if "Cannot find" in r.stderr and "node:" in r.stderr else "")
+                break
             if commande[0] == "node":
                 brut = next((x for x in lignes if re.match(r"\w*Error", x)), brut)
             message = expliquer(brut, r.stderr, programme)
@@ -147,7 +152,7 @@ def _sceau(texte):
     return "CDZ-" + base64.b32encode(corps).decode().rstrip("=")
 
 
-if reussis and a.dossier == "exercices" and (a.semaine in ("objets", "passerelle") or a.semaine.startswith(("s", "final_", "pro"))):
+if reussis and a.dossier == "exercices" and (a.semaine in ("objets", "passerelle") or a.semaine.startswith(("s", "final_", "pro", "ts", "react"))):
     import time
     masque = sum(1 << (int(n[2:]) - 1) for n in reussites)
     print()

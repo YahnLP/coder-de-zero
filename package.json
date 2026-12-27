@@ -2,7 +2,7 @@
   "name": "coder-de-zero",
   "private": true,
   "scripts": {
-    "editeur": "esbuild outils/editeur.js --bundle --minify --format=iife --outfile=docs/vendor/editeur.js"
+    "editeur": "node outils/assembler.mjs"
   },
   "dependencies": {
     "@codemirror/commands": "^6.11.2",
@@ -11,8 +11,13 @@
     "@codemirror/lang-sql": "^6.10.0",
     "@codemirror/state": "^6.7.6",
     "@codemirror/view": "^6.44.5",
+    "@types/react": "^19.3.4",
     "codemirror": "^6.0.2",
     "esbuild": "^0.28.2",
-    "pyodide": "^314.0.8"
+    "jsdom": "^31.3.0",
+    "pyodide": "^314.0.8",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "5.9"
   }
 }

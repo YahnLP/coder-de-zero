@@ -1,0 +1,36 @@
+{
+ "ex1": [
+  {
+   "entree": "3\n4",
+   "sortie": "12"
+  }
+ ],
+ "ex2": [
+  {
+   "entree": "Dune\n600",
+   "sortie": "Dune : 601 pages avec la couverture"
+  }
+ ],
+ "ex3": [
+  {
+   "entree": "thé\n3",
+   "sortie": "THÉ\n3.00 €"
+  }
+ ],
+ "ex4": [
+  {
+   "entree": "clavier",
+   "sortie": "4"
+  },
+  {
+   "entree": "écran",
+   "sortie": "inconnu"
+  }
+ ],
+ "ex5": [
+  {
+   "entree": "un deux",
+   "sortie": "DEUX\n4"
+  }
+ ]
+}

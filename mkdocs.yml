@@ -93,6 +93,9 @@ nav:
     - Git en équipe: modules/pro1.md
     - Relire du code: modules/pro2.md
     - Répondre à un ticket: modules/pro3.md
+  - "TypeScript et React":
+    - TypeScript: modules/ts.md
+    - React: modules/react.md
   - Réviser: reviser.md
   - "Attestation":
     - Mon attestation: attestation.md
