@@ -1,0 +1,52 @@
+{
+ "ex1": [
+  {
+   "entree": "3\nAda 1\nfin",
+   "sortie": "Ada"
+  },
+  {
+   "entree": "3\nBob -\nfin",
+   "sortie": ""
+  },
+  {
+   "entree": "9\nAda 1\nZed 1\nfin",
+   "sortie": "Ada"
+  },
+  {
+   "entree": "2\nAda 1\nBob 2\nCyd 3\nfin",
+   "sortie": "Ada\nBob"
+  },
+  {
+   "entree": "2\nAda 1\nZed 1\nYan -\nBob 2\nfin",
+   "sortie": "Ada\nBob"
+  }
+ ],
+ "ex2": [
+  {
+   "entree": "3\nGala - invite\nAda 1\nfin",
+   "sortie": "Gala\nAda"
+  },
+  {
+   "entree": "1\nAda 1\nGala - invite\nfin",
+   "sortie": "Ada"
+  },
+  {
+   "entree": "9\nAda 1\nZed 1\nfin",
+   "sortie": "Ada"
+  }
+ ],
+ "ex3": [
+  {
+   "entree": "ana bob cid dan eve fay gus\ngus",
+   "sortie": "dan\nfay\ngus\ntrouve"
+  },
+  {
+   "entree": "ana bob cid dan eve fay gus\nbea",
+   "sortie": "dan\nbob\nana\nabsent"
+  },
+  {
+   "entree": "ana\nana",
+   "sortie": "ana\ntrouve"
+  }
+ ]
+}

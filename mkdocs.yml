@@ -21,6 +21,8 @@ nav:
     - "Mission 2. Le portier": genie/portier.html
     - "Mission 3. Un nom parmi un million": genie/annuaire.html
     - "Mission 4. Le client change d'avis": genie/changement.html
+    - "Mission 5. Le comptoir": genie/comptoir.html
+    - Passerelle vers Python: passerelle.md
   - Phases 0 et 1:
     - "S01. Instructions et affichage": semaines/s01.md
     - "S02. Variables, saisie et types": semaines/s02.md
