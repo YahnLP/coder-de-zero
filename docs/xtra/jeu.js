@@ -123,11 +123,11 @@
     liste.forEach(function (e, i) {
       e.prepend(el("small", "jeu-num", "Étape " + (i + 1) + " sur " + liste.length));
       var q = e.querySelector(".jeu-quiz"), retour = q.querySelector(".jeu-retour");
-      q.querySelectorAll("button").forEach(function (b) {
+      q.querySelectorAll("button[data-choix]").forEach(function (b) {
         if (etat.quiz[q.dataset.id] && b.dataset.choix === q.dataset.bonne) b.classList.add("juste");
         b.onclick = function () {
           var bon = b.dataset.choix === q.dataset.bonne;
-          q.querySelectorAll("button").forEach(function (x) { x.classList.remove("juste", "faux"); });
+          q.querySelectorAll("button[data-choix]").forEach(function (x) { x.classList.remove("juste", "faux"); });
           b.classList.add(bon ? "juste" : "faux");
           retour.textContent = bon ? q.dataset.oui : q.dataset.non + " Essaie encore.";
           if (bon && !etat.quiz[q.dataset.id]) gagner(function () { etat.quiz[q.dataset.id] = 1; });
