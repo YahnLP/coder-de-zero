@@ -1,0 +1,48 @@
+{
+ "ex1": [
+  {
+   "entree": "",
+   "sortie": "Dune (600 pages)\nEmma (450 pages)"
+  }
+ ],
+ "ex2": [
+  {
+   "entree": "",
+   "sortie": "pain\nlait\nriz"
+  }
+ ],
+ "ex3": [
+  {
+   "entree": "",
+   "sortie": "Total : 0\nAjouter\nRemettre à zéro"
+  },
+  {
+   "entree": "cliquer Ajouter\ncliquer Ajouter",
+   "sortie": "Total : 2\nAjouter\nRemettre à zéro"
+  },
+  {
+   "entree": "cliquer Ajouter\ncliquer Remettre à zéro",
+   "sortie": "Total : 0\nAjouter\nRemettre à zéro"
+  }
+ ],
+ "ex4": [
+  {
+   "entree": "cliquer Ajouter",
+   "sortie": "Ajouter"
+  },
+  {
+   "entree": "saisir Pain\ncliquer Ajouter\nsaisir Lait\ncliquer Ajouter\ncliquer Ajouter",
+   "sortie": "Ajouter\nPain\nLait"
+  }
+ ],
+ "ex5": [
+  {
+   "entree": "",
+   "sortie": "Voter (0)\nVoter (0)\nAucun vote"
+  },
+  {
+   "entree": "cliquer Voter (0)\ncliquer Voter (1)",
+   "sortie": "Voter (2)\nVoter (2)\nTotal : 2"
+  }
+ ]
+}

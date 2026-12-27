@@ -12,9 +12,9 @@
   }
   var ouvriers = {};
   function demander(lang, message, suivi) {
-    var nom = lang === "js" ? "js" : "python";
+    var nom = lang === "py" || lang === "sql" ? "python" : lang;
     return new Promise(function (ok, ko) {
-      var w = ouvriers[nom] = ouvriers[nom] || new Worker(racine + "xtra/" + nom + ".worker.js", nom === "python" ? {type: "module"} : {});
+      var w = ouvriers[nom] = ouvriers[nom] || new Worker(racine + (nom === "ts" ? "vendor/" : "xtra/") + nom + ".worker.js", nom === "python" ? {type: "module"} : {});
       var limite;
       function fin() { clearTimeout(limite); w.onmessage = w.onerror = null; }
       function arreter(texte) { fin(); w.terminate(); delete ouvriers[nom]; ko(new Error(texte)); }
@@ -30,7 +30,35 @@
     });
   }
   function bloc(titre, texte) { var d = el("div"); d.append(el("small", "", titre), el("pre", "", texte === "" ? "(rien)" : texte)); return d; }
-  var NOMS = {py: "Python", js: "JavaScript", sql: "SQL"};
+  var NOMS = {py: "Python", js: "JavaScript", sql: "SQL", ts: "TypeScript", tsx: "React (TypeScript)"};
+
+  // TypeScript et React : les types sont vérifiés à part, puis le programme s'exécute.
+  function compiler(source, nom, suivi) {
+    return demander("ts", {source: source, nom: nom}, suivi);
+  }
+  async function jouer(js, cas, hote) {
+    var zone = el("div"); zone.hidden = true; hote.append(zone);
+    try {
+      var app = await window.Apercu.monter(js, zone);
+      try { await app.agir(cas.entree); return app.lire(); } finally { app.fermer(); }
+    } finally { zone.remove(); }
+  }
+  async function verifierTs(source, nom, cas, suivi, hote) {
+    var r = await compiler(source, nom, suivi);
+    if (r.erreurs.length) {
+      var e = r.erreurs[0];
+      return {ok: false, ligne: e.ligne, court: (e.ligne ? "ligne " + e.ligne + " : " : "") + e.message, long: ""};
+    }
+    if (nom.slice(-3) === ".ts") return demander("js", {action: "verifier", source: r.js, nom: nom, cas: cas}, suivi).then(function (x) { delete x.ligne; return x; });
+    await script(racine + "vendor/react.js");
+    for (var c of cas) {
+      try {
+        var obtenu = (await jouer(r.js, c, hote)).trimEnd();
+        if (obtenu !== c.sortie) return {ok: false, court: "résultat différent", saisie: c.entree, attendu: c.sortie, obtenu: obtenu};
+      } catch (x) { return {ok: false, court: x.name + " : " + x.message, long: "", saisie: c.entree}; }
+    }
+    return {ok: true};
+  }
 
   function atelier(dossier, ex, info, total) {
     var boite = el("div", "atelier"), ouvrir = bouton("Coder ici, dans la page"), corps = el("div");
@@ -45,6 +73,20 @@
       var choix = el("select"), zone = el("div", "atelier-editeur"), barre = el("div", "atelier-barre");
       var verif = bouton("Vérifier", "atelier-principal"), pas = bouton("Pas à pas"), remise = bouton("Recommencer"), tele = bouton("Télécharger");
       var retour = el("div", "atelier-retour"), trace = el("div", "atelier-trace");
+      var voir = bouton("Voir l'aperçu"), apercu = el("div", "atelier-apercu"), ecran = null;
+      apercu.hidden = true;
+      function fermerApercu() { if (ecran) { ecran.fermer(); ecran = null; } apercu.replaceChildren(); apercu.hidden = true; }
+      async function montrerApercu() {
+        fermerApercu();
+        try {
+          var r = await compiler(editeur.lire(), ex + ".tsx", suivi);
+          if (r.erreurs.length) return montrerErreur({ligne: r.erreurs[0].ligne, court: r.erreurs[0].message});
+          await script(racine + "vendor/react.js");
+          var zone = el("div"); apercu.append(el("small", "", "Aperçu (tu peux cliquer)"), zone); apercu.hidden = false;
+          ecran = await window.Apercu.monter(r.js, zone); retour.replaceChildren();
+        } catch (e) { panne(e); }
+      }
+      voir.onclick = function () { occuper(true); retour.replaceChildren(); montrerApercu().then(function () { occuper(false); }); };
       retour.setAttribute("role", "status");
       var cle = function () { return "cdz-code:" + dossier + "/" + ex + "." + lang; };
       langues.forEach(function (l) { var o = el("option", "", NOMS[l]); o.value = l; choix.append(o); });
@@ -52,14 +94,14 @@
       function installer() {
         zone.replaceChildren(); retour.replaceChildren(); trace.replaceChildren();
         editeur = window.Editeur.creer(zone, relire(cle()) || info.departs[lang], lang, function (t) { garder(cle(), t); });
-        pas.hidden = lang !== "py";
+        pas.hidden = lang !== "py"; voir.hidden = lang !== "tsx"; fermerApercu();
       }
       choix.onchange = function () { lang = choix.value; installer(); };
       remise.onclick = function () { if (confirm("Revenir au programme de départ ? Ton code sera effacé.")) { garder(cle(), null); installer(); } };
       tele.onclick = function () {
         var a = el("a"); a.href = URL.createObjectURL(new Blob([editeur.lire()], {type: "text/plain"})); a.download = ex + "." + lang; a.click();
       };
-      function occuper(v) { verif.disabled = pas.disabled = v; }
+      function occuper(v) { verif.disabled = pas.disabled = voir.disabled = v; }
       function suivi(t) { retour.replaceChildren(el("p", "", t)); }
       function panne(e) { retour.replaceChildren(el("p", "atelier-faux", e.message)); }
       function montrerErreur(r) {
@@ -70,9 +112,9 @@
         if (r.ligne) editeur.surligner(r.ligne);
       }
       verif.onclick = function () {
-        occuper(true); trace.replaceChildren(); editeur.surligner(null); suivi(lang === "js" ? "Exécution…" : "Chargement de Python (plus long la première fois)…");
+        occuper(true); trace.replaceChildren(); editeur.surligner(null); suivi(lang === "js" ? "Exécution…" : lang === "py" || lang === "sql" ? "Chargement de Python (plus long la première fois)…" : "Vérification des types (plus long la première fois)…");
         var source = editeur.lire();
-        demander(lang, {action: "verifier", source: source, nom: ex + "." + lang, cas: info.cas}, suivi).then(function (r) {
+        (lang === "ts" || lang === "tsx" ? verifierTs(source, ex + "." + lang, info.cas, suivi, corps) : demander(lang, {action: "verifier", source: source, nom: ex + "." + lang, cas: info.cas}, suivi)).then(function (r) {
           if (!r.ok) return montrerErreur(r);
           retour.replaceChildren(el("p", "atelier-juste", "Réussi : tous les tests passent (" + info.cas.length + ")."));
           window.Jeu.valider(dossier, Number(ex.slice(2)), total);
@@ -114,7 +156,7 @@
         avant.onclick = function () { i--; montrer(); }; apres.onclick = function () { i++; montrer(); };
         montrer();
       }
-      barre.append(verif, pas, remise, tele); corps.append(choix, zone, barre, retour, trace);
+      barre.append(verif, voir, pas, remise, tele); corps.append(choix, zone, barre, retour, apercu, trace);
       installer();
     }
     return boite;

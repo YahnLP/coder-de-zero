@@ -41,6 +41,8 @@ window.SEMAINES = [
 ["Montrer que tu sais te débrouiller dans l'inconnu.","Le permis de conduire sur une route jamais prise.","Comprends, change un détail, vérifie, recommence."]];
 // Mission : [à quoi ça sert, comment jouer, ce que tu viens d'apprendre]
 window.PRO = {
+  ts: ["Dans un gros programme, une faute de type passe inaperçue jusqu'à la panne.","Comme une prise détrompeur : la mauvaise fiche n'entre pas.","Lis le message d'erreur, il dit ce qui était attendu."],
+  react: ["Mettre à jour un écran à la main devient vite ingérable.","Comme un tableau d'affichage : tu changes les données, l'affichage suit.","Regarde l'aperçu sous ton code et clique dedans."],
   pro1: ["En entreprise, on code à plusieurs sur les mêmes fichiers.","Comme un document partagé, mais chacun prépare ses changements à part avant de les proposer.","Lis les étapes, puis résous de vrais conflits."],
   pro2: ["On reçoit souvent du code écrit par d'autres, humains ou machines.","Relire, c'est chercher le cas qui fait échouer.","Essaie les limites : vide, zéro, valeur du seuil."],
   pro3: ["La plupart du travail consiste à modifier un programme qui existe déjà.","Comme un réparateur : comprendre avant de démonter.","Reproduis, change peu, vérifie."]
