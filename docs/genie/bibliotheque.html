@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le génie de mauvaise foi : la bibliothèque</title>
+<style>
+:root{color-scheme:light dark}
+body{font-family:system-ui,sans-serif;max-width:44rem;margin:auto;padding:1rem;line-height:1.5}
+fieldset{min-width:0;margin:0 0 1rem;border:1px solid #888;border-radius:8px}
+legend{font-weight:700}
+.etape{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0;align-items:center;border-bottom:1px dashed #888;padding-bottom:.4rem}
+select,button,textarea{font:inherit;padding:.35rem;max-width:100%}
+textarea{width:100%;box-sizing:border-box}
+#lancer{font-weight:700;width:100%;padding:.7rem}
+#resultat{border:2px solid #888;border-radius:8px;padding:0 1rem;margin-top:1rem}
+#resultat:empty{display:none}
+</style>
+</head>
+<body>
+<h1>Le génie de mauvaise foi</h1>
+<p>Tu pars un mois et tu confies ta bibliothèque à un génie. Il fait <strong>exactement</strong> ce que tu écris, dans l'ordre, et rien d'autre. Écris une consigne qui résiste à toutes les situations.</p>
+<p>Chaque étape a une condition, vérifiée <strong>au moment où le génie arrive dessus</strong>.</p>
+<h2>1. Avec tes mots</h2>
+<label for="libre">Écris d'abord ta consigne librement (le génie ne la lit pas, tu la compareras à la fin).</label>
+<textarea id="libre" rows="4"></textarea>
+<h2>2. Pour le génie</h2>
+<div id="regles"></div>
+<button id="lancer">Au travail, génie</button>
+<div id="resultat" aria-live="polite" tabindex="-1"></div>
+
+<script id="moteur">
+const CONDITIONS = {
+  demande: {toujours:"toujours", libre:"si un exemplaire est sur l'étagère", pris:"si aucun exemplaire n'est sur l'étagère"},
+  retour: {toujours:"toujours"},
+  matin: {toujours:"toujours", retard:"si la date de retour est dépassée"}
+};
+const ACTIONS = {
+  demande: {noterNumero:"noter le numéro du livre et le nom", noterTitre:"noter le titre et le nom", dater:"noter la date de retour sur cette ligne", annoncer:"annoncer la date de retour à la personne", donner:"donner le livre à la personne", ranger:"ranger le livre sur l'étagère", refuser:"dire que le livre n'est pas disponible"},
+  retour: {reprendre:"reprendre le livre", barrerLivre:"barrer la ligne de ce livre", barrerPersonne:"barrer toutes les lignes de cette personne", ranger:"ranger le livre sur l'étagère", remercier:"remercier la personne"},
+  matin: {relancer:"relancer la personne", barrer:"barrer la ligne"}
+};
+const EVENEMENTS = {demande:"Quand quelqu'un demande un livre", retour:"Quand quelqu'un rapporte un livre", matin:"Chaque matin, pour chaque ligne de la fiche"};
+
+class Echec extends Error {}
+
+function monde(livres) {
+  return {livres: livres.map(([numero, titre]) => ({numero, titre, lieu: "étagère"})), fiche: [], recit: [], informes: new Set(), refus: new Set(), relances: []};
+}
+
+function demande(m, regles, personne, titre) {
+  const copies = m.livres.filter(l => l.titre === titre);
+  const livre = copies.find(l => l.lieu === "étagère") || copies[0];
+  let ligne = null;
+  m.recit.push(`${personne} demande « ${titre} ».`);
+  for (const e of regles.demande) {
+    const libre = copies.some(l => l.lieu === "étagère");
+    if ((e.si === "libre" && !libre) || (e.si === "pris" && libre)) continue;
+    m.recit.push("Je fais ceci : " + ACTIONS.demande[e.action] + ".");
+    if (e.action === "noterNumero" || e.action === "noterTitre") {
+      ligne = {personne, titre, numero: e.action === "noterNumero" ? livre.numero : null, date: false};
+      m.fiche.push(ligne);
+    } else if (e.action === "dater") {
+      if (!ligne) throw new Echec("Une date, mais sur quelle ligne ? Je n'ai encore rien noté.");
+      ligne.date = true;
+    } else if (e.action === "annoncer") m.informes.add(personne);
+    else if (e.action === "donner") {
+      if (livre.lieu !== "étagère" && livre.lieu !== personne) throw new Echec(`Je tends à ${personne} un livre que je n'ai plus : il est chez ${livre.lieu}.`);
+      livre.lieu = personne;
+    } else if (e.action === "ranger") livre.lieu = "étagère";
+    else m.refus.add(personne);
+  }
+}
+
+function retour(m, regles, personne, numero) {
+  const livre = m.livres.find(l => l.numero === numero);
+  m.recit.push(`${personne} rapporte « ${livre.titre} » (numéro ${numero}).`);
+  for (const e of regles.retour) {
+    m.recit.push("Je fais ceci : " + ACTIONS.retour[e.action] + ".");
+    if (e.action === "reprendre") livre.lieu = "mes mains";
+    else if (e.action === "ranger") livre.lieu = "étagère";
+    else if (e.action === "barrerPersonne") m.fiche = m.fiche.filter(l => l.personne !== personne);
+    else if (e.action === "barrerLivre") {
+      const i = m.fiche.findIndex(l => l.numero === numero || (l.numero === null && l.titre === livre.titre));
+      if (i >= 0) m.fiche.splice(i, 1);
+    }
+  }
+}
+
+function matin(m, regles, retard) {
+  m.recit.push(retard ? "Un matin, la date de retour est passée." : "Le lendemain matin, la date de retour est encore loin.");
+  for (const ligne of [...m.fiche]) {
+    for (const e of regles.matin) {
+      if (e.si === "retard" && !(retard && ligne.date)) continue;
+      m.recit.push("Je fais ceci : " + ACTIONS.matin[e.action] + ".");
+      if (e.action === "relancer") m.relances.push(ligne.personne);
+      else m.fiche = m.fiche.filter(l => l !== ligne);
+    }
+  }
+}
+
+function exiger(condition, message) { if (!condition) throw new Echec(message); }
+const chez = (m, personne) => m.livres.filter(l => l.lieu === personne);
+const lignes = (m, personne) => m.fiche.filter(l => l.personne === personne);
+const M = "Les Misérables", P = "Le Petit Prince", A = "Madame Martin", K = "Karim";
+const UN = [[12, M]], DEUX = [[7, P], [8, P]], VARIE = [[12, M], [7, P]];
+
+const SITUATIONS = [
+  {nom: "Un prêt ordinaire", livres: UN, jouer(m, r) {
+    demande(m, r, A, M);
+    exiger(chez(m, A).length === 1, `${A} repart les mains vides.`);
+    exiger(!m.refus.has(A), `${A} a le livre, mais je lui ai aussi dit qu'il n'est pas disponible. Elle n'y comprend rien.`);
+    exiger(lignes(m, A).length >= 1, "Le livre est parti et je n'en ai aucune trace.");
+    exiger(lignes(m, A).length === 1, "J'ai deux lignes pour un seul prêt. Combien de livres a-t-elle ?");
+    exiger(lignes(m, A)[0].date, "La fiche ne dit pas quand le livre doit revenir.");
+    exiger(m.informes.has(A), `${A} ne sait pas quand rapporter le livre. Elle le garde un an.`);
+  }},
+  {nom: "Un livre déjà sorti", livres: UN, jouer(m, r) {
+    demande(m, r, A, M); demande(m, r, K, M);
+    exiger(lignes(m, K).length === 0, `${K} n'a pas le livre, mais ma fiche dit qu'il l'a.`);
+    exiger(m.refus.has(K), `${K} attend devant le comptoir. Personne ne lui a répondu. Il attend encore.`);
+    exiger(lignes(m, A).length === 1, `J'ai perdu la trace du prêt de ${A}.`);
+  }},
+  {nom: "Un retour", livres: UN, jouer(m, r) {
+    demande(m, r, A, M); retour(m, r, A, 12);
+    exiger(m.livres[0].lieu === "étagère", m.livres[0].lieu === A ? `J'ai salué ${A}, qui est repartie avec le livre.` : "Le livre reste dans mes mains. Pendant un mois.");
+    exiger(lignes(m, A).length === 0, `Le livre est rentré, mais la fiche accuse toujours ${A}.`);
+  }},
+  {nom: "Après le retour", livres: UN, jouer(m, r) {
+    demande(m, r, A, M); retour(m, r, A, 12); demande(m, r, K, M);
+    exiger(chez(m, K).length === 1, `Le livre est là, pourtant ${K} ne l'obtient pas.`);
+  }},
+  {nom: "Deux livres, un seul retour", livres: VARIE, jouer(m, r) {
+    demande(m, r, A, M); demande(m, r, A, P); retour(m, r, A, 12);
+    exiger(lignes(m, A).length === 1 && lignes(m, A)[0].titre === P, `${A} a encore « ${P} » chez elle, mais ma fiche ne le dit plus correctement.`);
+  }},
+  {nom: "Deux exemplaires du même titre", livres: DEUX, jouer(m, r) {
+    demande(m, r, A, P); demande(m, r, K, P);
+    exiger(chez(m, A).length === 1 && chez(m, K).length === 1, "Il y avait deux exemplaires, mais un seul est parti avec son lecteur.");
+    exiger(m.fiche.every(l => l.numero !== null), "Ma fiche dit « Le Petit Prince » deux fois. Quel exemplaire est chez qui ? Un est abîmé : qui paie ?");
+    retour(m, r, K, chez(m, K)[0].numero);
+    exiger(m.fiche.length === 1 && m.fiche[0].personne === A, "Après le retour, ma fiche désigne la mauvaise personne.");
+  }},
+  {nom: "Le retard", livres: UN, jouer(m, r) {
+    demande(m, r, A, M); matin(m, r, true);
+    exiger(m.relances.includes(A), `Les mois passent. Je n'ai rien réclamé à ${A}.`);
+    exiger(lignes(m, A).length === 1, "J'ai barré la ligne : le livre n'est pas rentré, mais je l'ai oublié.");
+  }},
+  {nom: "Pas encore en retard", livres: UN, jouer(m, r) {
+    demande(m, r, A, M); matin(m, r, false);
+    exiger(!m.relances.includes(A), `Je harcèle ${A} dès le lendemain. Elle ne reviendra jamais.`);
+    exiger(lignes(m, A).length === 1, "Au premier matin, j'ai effacé le prêt.");
+  }}
+];
+
+function eprouver(regles) {
+  const reussies = [];
+  for (const s of SITUATIONS) {
+    const m = monde(s.livres);
+    try { s.jouer(m, regles); }
+    catch (e) {
+      if (!(e instanceof Echec)) throw e;
+      return {reussies, echec: {nom: s.nom, recit: m.recit, message: e.message}};
+    }
+    reussies.push(s.nom);
+  }
+  return {reussies, echec: null};
+}
+</script>
+
+<script>
+const regles = {demande: [], retour: [], matin: []};
+let essais = 0;
+function lire(cle) { try { return localStorage.getItem(cle); } catch (e) { return null; } }
+function garder(cle, v) { try { localStorage.setItem(cle, v); } catch (e) {} }
+try {
+  const sauve = JSON.parse(lire("genie-biblio"));
+  for (const k in regles) regles[k] = (sauve?.[k] || []).filter(e => ACTIONS[k][e.action] && CONDITIONS[k][e.si]);
+} catch (e) {}
+const libre = document.getElementById("libre");
+libre.value = lire("genie-biblio-libre") || "";
+libre.addEventListener("input", () => garder("genie-biblio-libre", libre.value));
+
+function el(nom, texte) { const e = document.createElement(nom); if (texte) e.textContent = texte; return e; }
+function liste(options, valeur, etiquette, change) {
+  const s = el("select"); s.setAttribute("aria-label", etiquette);
+  for (const [v, t] of Object.entries(options)) s.add(new Option(t, v, false, v === valeur));
+  s.onchange = () => change(s.value);
+  return s;
+}
+function bouton(texte, etiquette, action) { const b = el("button", texte); b.type = "button"; b.setAttribute("aria-label", etiquette); b.onclick = action; return b; }
+function afficher() {
+  garder("genie-biblio", JSON.stringify(regles));
+  const zone = document.getElementById("regles"); zone.replaceChildren();
+  for (const k in regles) {
+    const f = el("fieldset"); f.append(el("legend", EVENEMENTS[k]));
+    regles[k].forEach((e, i) => {
+      const d = el("div"); d.className = "etape"; d.append(el("span", (i + 1) + "."));
+      d.append(liste(CONDITIONS[k], e.si, "Condition", v => { e.si = v; afficher(); }));
+      d.append(liste(ACTIONS[k], e.action, "Action", v => { e.action = v; afficher(); }));
+      d.append(bouton("Monter", "Monter l'étape " + (i + 1), () => { if (i) { [regles[k][i-1], regles[k][i]] = [e, regles[k][i-1]]; afficher(); } }));
+      d.append(bouton("Retirer", "Retirer l'étape " + (i + 1), () => { regles[k].splice(i, 1); afficher(); }));
+      f.append(d);
+    });
+    f.append(bouton("Ajouter une étape", "Ajouter une étape : " + EVENEMENTS[k], () => { regles[k].push({si: "toujours", action: Object.keys(ACTIONS[k])[0]}); afficher(); }));
+    zone.append(f);
+  }
+}
+document.getElementById("lancer").onclick = () => {
+  const r = eprouver(regles); essais++;
+  const z = document.getElementById("resultat"); z.replaceChildren();
+  z.append(el("h2", r.echec ? "Attaque : " + r.echec.nom : "Le génie s'incline"));
+  if (r.echec) {
+    r.echec.recit.forEach(t => z.append(el("div", t)));
+    const p = el("p"); p.append(el("strong", r.echec.message)); z.append(p);
+  } else z.append(el("p", `Ta consigne résiste aux ${SITUATIONS.length} situations, en ${essais} essai(s) depuis l'ouverture de la page. Ce que tu viens d'écrire est un algorithme. Compare-le à ton texte libre : qu'avais-tu oublié ?`));
+  if (r.reussies.length) {
+    z.append(el("p", "Tes tests réussis :"));
+    const ul = el("ul"); r.reussies.forEach(n => ul.append(el("li", n))); z.append(ul);
+  }
+  z.focus();
+};
+afficher();
+</script>
+</body>
+</html>
