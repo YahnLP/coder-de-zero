@@ -57,6 +57,17 @@
     var p = clair.split("|");
     return {dossier: p[0], masque: Number(p[1]), total: Number(p[2]), date: new Date(Number(p[3]) * 1000).toISOString()};
   }
+  // Même scellement que verifier.py, pour les exercices vérifiés dans la page.
+  function creerCode(dossier, masque, total) {
+    var corps = octets([dossier, masque, total, Math.floor(Date.now() / 1000)].join("|"));
+    var mac = hmac(new TextDecoder().decode(new Uint8Array(corps))).slice(0, 10), flux = [];
+    for (var j = 0; flux.length < corps.length; j++) flux = flux.concat(sha(cle().concat(mac, [j])));
+    var o = mac.concat(corps.map(function (x, k) { return x ^ flux[k]; }));
+    var A = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567", acc = 0, n = 0, t = "";
+    o.forEach(function (x) { acc = ((acc << 8) | x) & 0xffff; n += 8; while (n >= 5) { n -= 5; t += A[(acc >> n) & 31]; } });
+    if (n) t += A[(acc << (5 - n)) & 31];
+    return "CDZ-" + t;
+  }
   var lien = function (avant, m) { return hex(hmac(JSON.stringify([avant, m.t, m.id, m.v, m.d])).slice(0, 8)); };
   function ajouter(chaine, t, id, v) {
     var m = {t: t, id: id, v: v, d: new Date().toISOString()};
@@ -101,5 +112,5 @@
     });
     return r;
   }
-  window.Sceau = {lireCode: lireCode, ajouter: ajouter, controler: controler, fusionner: fusionner, sceau: sceau, bilan: bilan, sha: function (t) { return hex(sha(octets(t))); }};
+  window.Sceau = {creerCode: creerCode, lireCode: lireCode, ajouter: ajouter, controler: controler, fusionner: fusionner, sceau: sceau, bilan: bilan, sha: function (t) { return hex(sha(octets(t))); }};
 })();
