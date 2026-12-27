@@ -10,7 +10,16 @@ Réponds à la question pour ouvrir l'étape suivante.
 
 ### Une requête, une réponse
 
-Une **API** reçoit une requête (une **méthode** et un chemin) et répond un **statut** et souvent du JSON. `GET` lit, `POST` crée, `PUT` remplace, `DELETE` supprime.
+Une **API** est un guichet pour programmes : on lui adresse une demande précise, elle répond des données. Ta page web, une application mobile ou un autre serveur peuvent s'y présenter.
+
+| Méthode | Intention | Exemple |
+|---|---|---|
+| `GET` | lire | `GET /livres` |
+| `POST` | créer | `POST /livres` |
+| `PUT` | remplacer | `PUT /livres/2` |
+| `DELETE` | supprimer | `DELETE /livres/2` |
+
+La réponse comporte un **statut** et souvent du JSON.
 
 ```js
 async function gerer(requete) {
@@ -18,7 +27,9 @@ async function gerer(requete) {
 }
 ```
 
-`Request` et `Response` sont les objets standard du web.
+`requete.method` donne la méthode, `requete.url` l'adresse, `await requete.json()` le contenu envoyé. `Request` et `Response` sont des objets standard du web.
+
+Une lecture (`GET`) ne doit **rien modifier**.
 
 <div class="jeu-quiz" data-id="apiq1" data-bonne="1" data-oui="Oui." data-non="GET ne doit rien changer.">
 <p><strong>À toi :</strong> quelle méthode pour créer un livre ?</p>
@@ -34,7 +45,23 @@ async function gerer(requete) {
 
 ### Les statuts
 
-200 réussi, 201 créé, 204 réussi sans contenu, 400 demande invalide, 401 non connecté, 403 interdit, 404 introuvable.
+Le code de statut permet au client de réagir sans lire de texte : réessayer, demander une connexion, afficher « introuvable ».
+
+| Code | Sens | Quand |
+|---|---|---|
+| 200 | réussi | une lecture |
+| 201 | créé | après un ajout |
+| 204 | réussi, rien à renvoyer | après une suppression |
+| 400 | demande invalide | titre manquant |
+| 401 | non connecté | « qui êtes-vous ? » |
+| 403 | interdit | « je sais qui vous êtes, et c'est non » |
+| 404 | introuvable | cet élément n'existe pas |
+
+La différence entre **401** et **403** est essentielle. Au 401, se connecter peut résoudre le problème. Au 403, la personne est déjà reconnue : elle n'a simplement pas le droit.
+
+```js
+const reponse = Response.json({ erreur: "titre manquant" }, { status: 400 });
+```
 
 <div class="jeu-quiz" data-id="apiq2" data-bonne="0" data-oui="Oui : connue, mais pas autorisée." data-non="On sait qui elle est.">
 <p><strong>À toi :</strong> une personne connectée veut supprimer la note d&#x27;une autre :</p>
@@ -50,7 +77,24 @@ async function gerer(requete) {
 
 ### Les mots de passe
 
-On ne garde **jamais** un mot de passe. On garde un **sel** tiré au hasard et une **empreinte** lente. À la connexion, on recalcule et on compare.
+Un serveur ne doit **pas connaître** les mots de passe de ses utilisateurs. Si sa base est volée, ils seraient réutilisés sur d'autres sites.
+
+À l'inscription :
+
+1. tirer au hasard un **sel**, différent pour chaque compte ;
+2. calculer une **empreinte** du mot de passe mêlé à ce sel ;
+3. enregistrer le sel et l'empreinte, **rien d'autre**.
+
+À la connexion, on refait le calcul avec le sel enregistré, et on compare les empreintes.
+
+Une empreinte est à sens unique, comme un jus de fruits : on ne reconstitue pas le fruit.
+
+| Précaution | Protège contre |
+|---|---|
+| sel | les tables de mots de passe déjà calculés |
+| calcul lent | les millions d'essais par seconde |
+
+Réponds le **même message** pour un compte inconnu et un mauvais mot de passe, afin de ne pas révéler quels comptes existent.
 
 <div class="jeu-quiz" data-id="apiq3" data-bonne="1" data-oui="Oui." data-non="Pense à deux personnes avec le même mot de passe.">
 <p><strong>À toi :</strong> à quoi sert le sel ?</p>
@@ -66,9 +110,24 @@ On ne garde **jamais** un mot de passe. On garde un **sel** tiré au hasard et u
 
 ### Le jeton
 
-Après la connexion, le serveur remet un **jeton** impossible à deviner. Le client le renvoie dans l'en-tête `Authorization`. **Chaque** requête protégée le vérifie, puis vérifie les droits.
+Le serveur ne se souvient pas de toi d'une requête à l'autre. Après la connexion, il remet un **jeton**, un long texte impossible à deviner, comme un bracelet à l'entrée d'un festival.
 
-En production, on ajoute HTTPS, une expiration du jeton, une limite d'essais, et de préférence une bibliothèque d'authentification reconnue.
+Le client le présente à chaque demande :
+
+```
+Authorization: Bearer 3f9c2a7e-...
+```
+
+À chaque requête protégée, le serveur pose **deux questions** :
+
+1. **Qui est-ce ?** (authentification) : ce jeton est-il connu ? Sinon, 401.
+2. **A-t-il le droit ?** (autorisation) : cette note est-elle à lui ? Sinon, 403.
+
+Oublier la seconde est une faille très courante : une personne connectée change un numéro dans l'adresse et lit les données d'une autre.
+
+Cacher un bouton ne protège rien : tout se vérifie **sur le serveur**.
+
+En production, on ajoute HTTPS, une expiration du jeton, une limite des essais, et de préférence une bibliothèque d'authentification reconnue.
 
 <div class="jeu-quiz" data-id="apiq4" data-bonne="1" data-oui="Oui." data-non="Le navigateur est entre les mains de la personne.">
 <p><strong>À toi :</strong> où faut-il vérifier les droits ?</p>

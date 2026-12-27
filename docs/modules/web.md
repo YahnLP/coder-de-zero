@@ -10,13 +10,25 @@ Réponds à la question pour ouvrir l'étape suivante.
 
 ### Une page, trois rôles
 
-**HTML** décrit le contenu, **CSS** la présentation, **JavaScript** les réactions.
+Une page web combine trois langages, chacun avec sa mission. Pense à une maison.
+
+| Langage | Rôle | Dans la maison |
+|---|---|---|
+| **HTML** | le contenu et sa structure | les murs et les pièces |
+| **CSS** | l'apparence et la disposition | la peinture et l'ameublement |
+| **JavaScript** | les réactions | l'électricité : on appuie, ça s'allume |
 
 ```html
 <style> h1 { color: teal; } </style>
 <h1>Bonjour</h1>
 <script> console.log("prêt"); </script>
 ```
+
+- `<h1>Bonjour</h1>` crée un titre.
+- Entre `<style>` et `</style>`, la règle le colore.
+- Entre `<script>` et `</script>`, le code s'exécute à l'ouverture de la page. `console.log` écrit dans les outils du navigateur, pas dans la page.
+
+Commence toujours par le **contenu**, puis la présentation, puis les réactions.
 
 <div class="jeu-quiz" data-id="webq1" data-bonne="0" data-oui="Oui." data-non="La présentation a son propre langage.">
 <p><strong>À toi :</strong> pour changer la couleur d&#x27;un titre, on écrit surtout :</p>
@@ -32,11 +44,30 @@ Réponds à la question pour ouvrir l'étape suivante.
 
 ### Aligner avec flex
 
-`display: flex` place les enfants **côte à côte**. `justify-content` répartit l'espace, `gap` les sépare.
+Par défaut, les blocs s'**empilent** les uns sous les autres. Pour les mettre côte à côte, on agit sur leur **parent**, la boîte qui les contient.
+
+```html
+<nav class="menu">
+  <strong>Accueil</strong>
+  <a href="#">Connexion</a>
+</nav>
+```
 
 ```css
 .menu { display: flex; justify-content: space-between; gap: 8px; }
 ```
+
+| Propriété | Effet |
+|---|---|
+| `display: flex` | les enfants se rangent en ligne |
+| `justify-content: space-between` | le premier à gauche, le dernier à droite |
+| `justify-content: center` | tout au milieu |
+| `gap: 8px` | un espace entre les enfants |
+| `flex-direction: column` | en colonne au lieu d'une ligne |
+
+C'est comme ranger des livres sur une étagère : tu donnes la règle à l'étagère, pas à chaque livre.
+
+`.menu` vise les éléments de classe `menu`. `px` est l'unité de base, le pixel.
 
 <div class="jeu-quiz" data-id="webq2" data-bonne="1" data-oui="Oui : le parent organise ses enfants." data-non="Qui décide du placement ?">
 <p><strong>À toi :</strong> où écrit-on display: flex ?</p>
@@ -52,14 +83,26 @@ Réponds à la question pour ouvrir l'étape suivante.
 
 ### Grille et petit écran
 
-Une **grille** définit des colonnes. Une **media query** change les règles selon la largeur.
+La plupart des visites se font sur téléphone. Une page doit **s'adapter** : une colonne sur petit écran, plusieurs sur grand.
+
+`display: grid` découpe une boîte en colonnes. `1fr` signifie « une part de la place disponible » : `1fr 1fr` donne deux colonnes égales.
 
 ```css
 .galerie { display: grid; grid-template-columns: 1fr; }
+
 @media (min-width: 600px) {
   .galerie { grid-template-columns: 1fr 1fr; }
 }
 ```
+
+La règle `@media` se lit : « **seulement si** la fenêtre fait au moins 600 pixels de large ».
+
+| Largeur | Colonnes |
+|---|---|
+| 360 px (téléphone) | 1 |
+| 900 px (ordinateur) | 2 |
+
+On écrit d'abord la version **téléphone**, puis on ajoute ce qui change sur grand écran. Pense aussi à `<meta name="viewport" content="width=device-width">` dans une vraie page, sinon le téléphone la dézoome.
 
 <div class="jeu-quiz" data-id="webq3" data-bonne="2" data-oui="Oui." data-non="360 est-il au moins égal à 600 ?">
 <p><strong>À toi :</strong> sur un écran de 360 px, combien de colonnes ici ?</p>
@@ -75,7 +118,7 @@ Une **grille** définit des colonnes. Une **media query** change les règles sel
 
 ### Faire réagir
 
-On **choisit** un élément, on **écoute** un geste, on **modifie** la page.
+Pour qu'il se passe quelque chose, le script suit trois temps : **choisir** un élément, **écouter** un geste, **modifier** la page.
 
 ```js
 const bouton = document.querySelector("#ok");
@@ -84,7 +127,15 @@ bouton.addEventListener("click", () => {
 });
 ```
 
-Pour afficher ce qu'une personne a saisi : `textContent`, jamais `innerHTML`.
+| Ligne | Sens |
+|---|---|
+| `querySelector("#ok")` | trouve l'élément dont l'`id` est `ok` |
+| `addEventListener("click", …)` | « quand on clique, fais ceci » |
+| `textContent = …` | remplace le texte |
+
+`querySelector` utilise les mêmes désignations que CSS : `#ok` pour un identifiant, `.menu` pour une classe, `li` pour une balise.
+
+**Sécurité.** `innerHTML` interprète le texte comme des balises : une saisie malveillante pourrait exécuter du code. Pour afficher ce qu'une personne a écrit, utilise toujours `textContent`.
 
 <div class="jeu-quiz" data-id="webq4" data-bonne="1" data-oui="Oui : c&#x27;est une faille (semaine 30)." data-non="Que se passe-t-il si la saisie contient des balises ?">
 <p><strong>À toi :</strong> pourquoi éviter innerHTML avec une saisie ?</p>

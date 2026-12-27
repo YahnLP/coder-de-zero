@@ -29,7 +29,25 @@ Réponds à la question pour ouvrir l'étape suivante.
 
 ### Trois étages
 
-La **page** (dans le navigateur) appelle l'**API** (le serveur), qui lit et écrit dans la **base**. La page ne touche jamais la base directement.
+Une application complète se compose de trois parties, qui ne font pas le même métier. Comme au restaurant :
+
+| Étage | Au restaurant | Rôle |
+|---|---|---|
+| la **page** | la salle | montrer, recueillir les demandes |
+| l'**API** | le serveur et la cuisine | contrôler, décider |
+| la **base** | la réserve | conserver |
+
+Le trajet d'un ajout de livre :
+
+1. la page envoie `POST /api/livres` avec le titre ;
+2. l'API vérifie le titre ;
+3. elle l'écrit dans la base ;
+4. elle répond 201 ;
+5. la page rafraîchit la liste.
+
+La page **ne touche jamais la base** : elle est entre les mains de l'utilisateur, qui peut la modifier. Seule l'API est digne de confiance.
+
+Quand quelque chose ne marche pas, cherche **à quel étage** : la requête est-elle partie ? L'API l'a-t-elle reçue ? La base a-t-elle changé ?
 
 <div class="jeu-quiz" data-id="projetq1" data-bonne="0" data-oui="Oui : on peut appeler l&#x27;API sans la page." data-non="Que se passe-t-il si quelqu&#x27;un appelle l&#x27;API sans passer par la page ?">
 <p><strong>À toi :</strong> qui doit vérifier qu&#x27;un titre n&#x27;est pas vide ?</p>
@@ -45,7 +63,7 @@ La **page** (dans le navigateur) appelle l'**API** (le serveur), qui lit et écr
 
 ### Une route Express
 
-**Express** associe une méthode et un chemin à une fonction.
+**Express** est une bibliothèque très répandue pour écrire un serveur en Node.js. Tu déclares des **routes** : « pour telle méthode et tel chemin, exécute cette fonction ».
 
 ```js
 app.get("/api/livres/:id", (requete, reponse) => {
@@ -53,7 +71,16 @@ app.get("/api/livres/:id", (requete, reponse) => {
 });
 ```
 
-`requete.body` contient le JSON reçu.
+| Morceau | Sens |
+|---|---|
+| `app.get` | méthode `GET` (existent aussi `post`, `delete`) |
+| `"/api/livres/:id"` | le chemin ; `:id` est une partie variable |
+| `requete.params.id` | ce qui a été mis à la place de `:id` (un texte) |
+| `requete.body` | le JSON envoyé, grâce à `express.json()` |
+| `reponse.status(...)` | le code |
+| `.json(...)` | le contenu |
+
+Chaque route doit **répondre une fois**. Sans réponse, le client attend indéfiniment. Après un refus, écris `return` pour ne pas continuer.
 
 <div class="jeu-quiz" data-id="projetq2" data-bonne="1" data-oui="Oui." data-non="Quelle méthode sert à créer ?">
 <p><strong>À toi :</strong> quelle ligne crée une route pour ajouter un livre ?</p>
@@ -69,13 +96,23 @@ app.get("/api/livres/:id", (requete, reponse) => {
 
 ### Parler à la base
 
-Les valeurs passent par des `?`, jamais collées dans la requête.
+Node.js contient **SQLite**, une base de données qui tient dans un seul fichier. Tu retrouves le SQL des semaines 23 et 25.
 
 ```js
 base.prepare("SELECT * FROM livres WHERE id = ?").get(id);   // une ligne
 base.prepare("SELECT * FROM livres").all();                  // toutes
 base.prepare("INSERT INTO livres (titre) VALUES (?)").run(titre);
 ```
+
+| Méthode | Pour | Rend |
+|---|---|---|
+| `get` | chercher une ligne | un objet, ou `undefined` |
+| `all` | lire plusieurs lignes | un tableau |
+| `run` | modifier | des informations, dont `lastInsertRowid` |
+
+`prepare` prépare la requête ; les valeurs sont fournies ensuite et prennent la place des `?`, dans l'ordre. Une apostrophe dans « L'Étranger » ne pose alors aucun problème, et l'injection SQL est impossible.
+
+Les données sont dans le fichier : elles **survivent** au redémarrage du serveur.
 
 <div class="jeu-quiz" data-id="projetq3" data-bonne="1" data-oui="Oui." data-non="Semaine 30.">
 <p><strong>À toi :</strong> pourquoi utiliser ? plutôt que coller le titre dans le SQL ?</p>
