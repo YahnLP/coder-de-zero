@@ -41,7 +41,7 @@
   }
   document.getElementById("lancer").onclick = () => {
     const r = eprouver(regles); essais++;
-    if (!r.echec) garder(cle + "-reussi", "oui");
+    if (!r.echec && !window.Jeu) garder(cle + "-reussi", "oui");
     const z = document.getElementById("resultat"); z.replaceChildren();
     z.append(el("h2", r.echec ? "Attaque : " + r.echec.nom : "Le génie s'incline"));
     if (r.echec) {
@@ -53,6 +53,7 @@
       z.append(el("p", "Tes tests réussis :"));
       const ul = el("ul"); r.reussies.forEach(n => ul.append(el("li", n))); z.append(ul);
     }
+    if (window.Jeu) Jeu.mission(cle, !r.echec);
     z.focus();
   };
   afficher();
