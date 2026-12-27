@@ -32,5 +32,35 @@
    "entree": "4 4\n9",
    "sortie": "0"
   }
+ ],
+ "ex4": [
+  {
+   "entree": "1 2 3 10",
+   "sortie": "10"
+  },
+  {
+   "entree": "5 7 9",
+   "sortie": "9"
+  }
+ ],
+ "ex5": [
+  {
+   "entree": "a b a c b",
+   "sortie": "a b c"
+  },
+  {
+   "entree": "x x x",
+   "sortie": "x"
+  }
+ ],
+ "ex6": [
+  {
+   "entree": "4 9 2 9",
+   "sortie": "4"
+  },
+  {
+   "entree": "1 2",
+   "sortie": "1"
+  }
  ]
 }

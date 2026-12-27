@@ -32,5 +32,43 @@
    "entree": "-3\n3\n4\n0",
    "sortie": "4"
   }
+ ],
+ "ex4": [
+  {
+   "entree": "10",
+   "sortie": "3"
+  },
+  {
+   "entree": "2",
+   "sortie": "0"
+  },
+  {
+   "entree": "9",
+   "sortie": "3"
+  }
+ ],
+ "ex5": [
+  {
+   "entree": "3",
+   "sortie": "*\n**\n***"
+  },
+  {
+   "entree": "1",
+   "sortie": "*"
+  }
+ ],
+ "ex6": [
+  {
+   "entree": "2026",
+   "sortie": "10"
+  },
+  {
+   "entree": "7",
+   "sortie": "7"
+  },
+  {
+   "entree": "0",
+   "sortie": "0"
+  }
  ]
 }

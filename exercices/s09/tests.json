@@ -32,5 +32,43 @@
    "entree": "0",
    "sortie": "nul"
   }
+ ],
+ "ex4": [
+  {
+   "entree": "49",
+   "sortie": "5"
+  },
+  {
+   "entree": "50",
+   "sortie": "0"
+  },
+  {
+   "entree": "80",
+   "sortie": "0"
+  }
+ ],
+ "ex5": [
+  {
+   "entree": "2 3 4",
+   "sortie": "24"
+  },
+  {
+   "entree": "5",
+   "sortie": "5"
+  }
+ ],
+ "ex6": [
+  {
+   "entree": "Kayak",
+   "sortie": "oui"
+  },
+  {
+   "entree": "Esope reste ici et se repose",
+   "sortie": "oui"
+  },
+  {
+   "entree": "python",
+   "sortie": "non"
+  }
  ]
 }

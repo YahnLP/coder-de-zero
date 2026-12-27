@@ -24,5 +24,27 @@
    "entree": "vis 5\nclou 2\nvis -1\nfin",
    "sortie": "clou 2\nvis 4"
   }
+ ],
+ "ex4": [
+  {
+   "entree": "bob",
+   "sortie": "b 2\no 1"
+  }
+ ],
+ "ex5": [
+  {
+   "entree": "a\nb\nb\nfin",
+   "sortie": "b"
+  },
+  {
+   "entree": "z\nfin",
+   "sortie": "z"
+  }
+ ],
+ "ex6": [
+  {
+   "entree": "chat:cat chien:dog\nchat et chien",
+   "sortie": "cat et dog"
+  }
  ]
 }

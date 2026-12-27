@@ -1,0 +1,1 @@
+annee = int(input())
