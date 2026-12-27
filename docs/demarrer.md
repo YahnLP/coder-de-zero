@@ -1,5 +1,7 @@
 # Démarrer
 
+Les missions du génie se jouent dans le navigateur. L'installation ci-dessous sert à partir de la semaine 1.
+
 Il suffit d'un ordinateur (Windows, macOS ou Linux). Aucune connaissance préalable.
 
 1. Installer Python 3 depuis [python.org](https://www.python.org/downloads/). Sous Windows, cocher la case qui ajoute Python au `PATH`. L'éditeur IDLE, fourni avec Python, suffit pour commencer.

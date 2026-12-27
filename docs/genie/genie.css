@@ -1,0 +1,10 @@
+:root{color-scheme:light dark}
+body{font-family:system-ui,sans-serif;max-width:44rem;margin:auto;padding:1rem;line-height:1.5}
+fieldset{min-width:0;margin:0 0 1rem;border:1px solid #888;border-radius:8px}
+legend{font-weight:700}
+.etape{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0;align-items:center;border-bottom:1px dashed #888;padding-bottom:.4rem}
+select,button,textarea{font:inherit;padding:.35rem;max-width:100%}
+textarea{width:100%;box-sizing:border-box}
+#lancer{font-weight:700;width:100%;padding:.7rem}
+#resultat{border:2px solid #888;border-radius:8px;padding:0 1rem;margin-top:1rem}
+#resultat:empty{display:none}
