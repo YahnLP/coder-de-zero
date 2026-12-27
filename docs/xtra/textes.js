@@ -40,7 +40,9 @@ window.SEMAINES = [
 ["Permettre à quelqu'un d'autre d'utiliser ton travail.","La notice dans la boîte.","Suis ta notice sur un autre ordinateur."],
 ["Montrer que tu sais te débrouiller dans l'inconnu.","Le permis de conduire sur une route jamais prise.","Comprends, change un détail, vérifie, recommence."]];
 // Mission : [à quoi ça sert, comment jouer, ce que tu viens d'apprendre]
+window.OBJETS = ["Les grandes applications manipulent des milliers de choses : des clients, des livres, des véhicules. Les objets permettent de ne pas s'y perdre.","Une télécommande : un seul bouton, et chaque appareil réagit à sa façon.","Joue la mission, lis les étapes, puis écris les mêmes objets dans trois langages."];
 window.MISSIONS = {
+"genie-objets":["Que se passe-t-il quand un nouvel appareil arrive ? Découvre comment ne pas tout réécrire.","Apprends à chaque appareil à s'éteindre, puis donne ses ordres à la télécommande.","Donner le même ordre à des objets différents : le polymorphisme."],
 "genie-biblio":["Une machine ne devine rien. Découvre tout ce que tu fais sans y penser.","Ajoute des étapes dans chaque bloc, puis lance le génie. S'il trouve une faille, corrige.","Un programme réagit à des événements, et l'ordre des étapes compte."],
 "genie-portier":["Un programme doit décider et compter.","Dis au portier qui laisse entrer, et dans quel cas.","Condition, compteur et répétition : tu les retrouveras dans tous les langages."],
 "genie-annuaire":["Il y a une façon lente et une façon maligne de chercher.","Compte les questions que pose ton génie.","Couper en deux à chaque essai : c'est la recherche par dichotomie."],

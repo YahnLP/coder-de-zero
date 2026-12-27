@@ -3,6 +3,7 @@
   "use strict";
   var racine = document.currentScript.src.replace(/xtra\/jeu\.js.*$/, "");
   var CLES = [["genie-biblio","bibliotheque","La bibliothèque"],["genie-portier","portier","Le portier"],["genie-annuaire","annuaire","Un nom parmi un million"],["genie-change","changement","Le client change d'avis"],["genie-comptoir","comptoir","Le comptoir"],["genie-monnaie","monnaie","Rendre la monnaie"],["genie-tri","tri","L'étagère en désordre"]];
+  var BONUS = ["genie-objets","objets","La télécommande universelle"];
   var MONDES = [["Python","Les fondations",1,10],["JavaScript","Le web qui réagit",11,16],["Java et SQL","Les grandes applications",17,24],["Nouvelles logiques","Penser autrement",25,30],["Autonomie","Un langage inconnu",31,38]];
   var NIVEAUX = [[0,"Curieux"],[200,"Apprenti"],[600,"Bricoleur"],[1200,"Bâtisseur"],[2200,"Artisan du code"],[3500,"Développeur"],[5000,"Polyglotte"],[6500,"Autonome"]];
   function lire(c) { try { return localStorage.getItem(c); } catch (e) { return null; } }
@@ -17,7 +18,9 @@
   var faites = function (a, b) { var k = 0; for (var i = a; i <= b; i++) if (validee(i)) k++; return k; };
   var missions = function () { return CLES.filter(function (m) { return lire(m[0] + "-reussi") === "oui"; }).length; };
   var nbEx = function () { return Object.keys(etat.ex).length; };
-  var xp = function () { return Object.keys(etat.quiz).length * 5 + missions() * 100 + nbEx() * 20 + faites(1, 38) * 50; };
+  var bonusMission = function () { return lire("genie-objets-reussi") === "oui"; };
+  var bonusValide = function () { return etat.sem.objets >= 14; };
+  var xp = function () { return (bonusMission() ? 100 : 0) + (bonusValide() ? 50 : 0) + Object.keys(etat.quiz).length * 5 + missions() * 100 + nbEx() * 20 + faites(1, 38) * 50; };
   function niveau() {
     var x = xp(), i = 0;
     while (i + 1 < NIVEAUX.length && x >= NIVEAUX[i + 1][0]) i++;
@@ -25,7 +28,7 @@
     return {rang: i + 1, nom: NIVEAUX[i][1], xp: x, haut: haut, part: haut ? (x - bas) / (haut - bas) : 1};
   }
   function badges() {
-    return [["Premier duel","Réussir une mission",missions() >= 1],["Dompteur de génie","Réussir les 7 missions",missions() >= 7],["Tenace","Réussir après 5 attaques",etat.tenace],["Premier pas","Valider un exercice",nbEx() >= 1],["Lancé","10 exercices",nbEx() >= 10],["Infatigable","50 exercices",nbEx() >= 50],["Régulier","Travailler 3 jours différents",etat.jours.length >= 3]]
+    return [["Premier duel","Réussir une mission",missions() >= 1],["Dompteur de génie","Réussir les 7 missions",missions() >= 7],["Tenace","Réussir après 5 attaques",etat.tenace],["Architecte d'objets","Mission bonus et module Objets",bonusMission() && bonusValide()],["Premier pas","Valider un exercice",nbEx() >= 1],["Lancé","10 exercices",nbEx() >= 10],["Infatigable","50 exercices",nbEx() >= 50],["Régulier","Travailler 3 jours différents",etat.jours.length >= 3]]
       .concat(MONDES.map(function (m) { return ["Monde " + m[0], "Valider les semaines " + m[2] + " à " + m[3], faites(m[2], m[3]) === m[3] - m[2] + 1]; }));
   }
   function el(nom, classe, texte) { var e = document.createElement(nom); if (classe) e.className = classe; if (texte !== undefined) e.textContent = texte; return e; }
@@ -96,6 +99,9 @@
       var p = w[2]; while (p < w[3] && validee(p)) p++;
       monde(w[0], w[1], faites(w[2], w[3]), w[3] - w[2] + 1, "semaines/" + num(p) + "/", i + 2);
     });
+    var bm = (bonusMission() ? 1 : 0) + (bonusValide() ? 1 : 0), bo = el("a", "jeu-monde" + (bm === 2 ? " fini" : "")); bo.href = racine + "modules/objets/";
+    bo.append(el("small", "", "Bonus, après la semaine 19"), el("strong", "", "Les objets"), el("span", "", "Classes, héritage, polymorphisme"), barre(bm / 2), el("small", "", bm + " / 2"));
+    carte.append(bo);
     z.append(carte);
     z.append(el("h2", "", "Tes badges"));
     var g = el("div", "jeu-badges");
@@ -140,10 +146,10 @@
     maj();
   }
   // Page d'une semaine : explications, onglets, boutons de réussite
-  function semaine(n) {
+  function semaine(n, module) {
     var art = document.querySelector(".md-content__inner"), h1 = art && art.querySelector("h1");
     if (!h1) return;
-    var cle = num(n), t = window.SEMAINES[n - 1];
+    var cle = module || num(n), t = module ? window.OBJETS : window.SEMAINES[n - 1];
     h1.after(explications(["Pourquoi ?", "En clair", "Comment faire"], t));
     Array.from(art.querySelectorAll("h3")).filter(function (h) { return /^Exercice/.test(h.textContent); }).forEach(function (h, i) {
       var id = cle + "/ex" + (i + 1), fin = h;
@@ -166,7 +172,7 @@
     function valider(parent) {
       var d = el("div", "jeu-valider"), l = el("label", "", "Ma note sur 20 "), c = el("input"), b = el("button", "jeu-bouton", "Valider la semaine (+50 XP)"), r = el("p");
       c.type = "number"; c.min = 0; c.max = 20; c.value = etat.sem[cle] === undefined ? "" : etat.sem[cle]; l.append(c); b.type = "button";
-      r.textContent = validee(n) ? "Semaine validée." : "Il faut au moins " + seuil(n) + " sur 20.";
+      r.textContent = etat.sem[cle] >= seuil(n) ? "Semaine validée." : "Il faut au moins " + seuil(n) + " sur 20.";
       b.onclick = function () {
         var v = Number(c.value);
         if (c.value === "" || v < 0 || v > 20) { r.textContent = "Entre une note de 0 à 20."; return; }
@@ -205,7 +211,8 @@
     var r = document.getElementById("resultat");
     if (r && window.MISSIONS[cle]) { var d = el("div", "jeu-appris"); d.append(el("strong", "", "Ce que tu viens d'apprendre"), el("p", "", window.MISSIONS[cle][2])); r.append(d); }
     var i = CLES.findIndex(function (c) { return c[0] === cle; });
-    if (r && CLES[i + 1]) { var a = el("a", "jeu-cta", "Mission suivante : " + CLES[i + 1][2]); a.href = CLES[i + 1][1] + ".html"; r.append(a); }
+    if (r && i < 0) { var suite = el("a", "jeu-cta", "Continuer : la leçon sur les objets"); suite.href = racine + "modules/objets/"; r.append(suite); }
+    if (r && i >= 0 && CLES[i + 1]) { var a = el("a", "jeu-cta", "Mission suivante : " + CLES[i + 1][2]); a.href = CLES[i + 1][1] + ".html"; r.append(a); }
     if (deja) return;
     var avant = lire(cle + "-reussi");
     ecrire(cle + "-reussi", "non");
@@ -218,7 +225,7 @@
     if (entete) { var p = el("a", "jeu-puce"); p.href = racine; entete.insertBefore(p, entete.querySelector(".md-header__title").nextSibling); }
     var page = location.pathname.match(/genie\/(\w+)\.html$/);
     if (page) {
-      courante = CLES.find(function (c) { return c[1] === page[1]; });
+      courante = CLES.concat([BONUS]).find(function (c) { return c[1] === page[1]; });
       var h1 = document.querySelector("h1");
       if (courante && h1) {
         var t = window.MISSIONS[courante[0]];
@@ -228,6 +235,7 @@
     }
     var s = location.pathname.match(/semaines\/s(\d\d)(\/|\.html)/);
     if (s) semaine(Number(s[1]));
+    if (/modules\/objets(\/|\.html)/.test(location.pathname)) semaine(19, "objets");
     peindre();
   }
   if (document.readyState === "loading") addEventListener("DOMContentLoaded", demarrer); else demarrer();

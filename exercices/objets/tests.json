@@ -1,0 +1,50 @@
+{
+ "ex1": [
+  {
+   "entree": "",
+   "sortie": "Ouaf"
+  }
+ ],
+ "ex2": [
+  {
+   "entree": "Dune\nHerbert",
+   "sortie": "Dune par Herbert"
+  },
+  {
+   "entree": "Emma\nAusten",
+   "sortie": "Emma par Austen"
+  }
+ ],
+ "ex3": [
+  {
+   "entree": "",
+   "sortie": "arrêtée\nen route"
+  }
+ ],
+ "ex4": [
+  {
+   "entree": "4",
+   "sortie": "22"
+  },
+  {
+   "entree": "1",
+   "sortie": "7"
+  }
+ ],
+ "ex5": [
+  {
+   "entree": "50 -10 5",
+   "sortie": "55"
+  },
+  {
+   "entree": "0",
+   "sortie": "0"
+  }
+ ],
+ "ex6": [
+  {
+   "entree": "",
+   "sortie": "Tigrou : Miaou"
+  }
+ ]
+}

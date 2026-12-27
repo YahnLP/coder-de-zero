@@ -1,0 +1,443 @@
+# Module bonus : les objets
+
+**Objectif.** Regrouper des données et des actions dans des objets, et savoir quand hériter ou assembler. À suivre après la [semaine 19](../semaines/s19.md).
+
+## 1. Prévoir
+
+Joue d'abord la [mission bonus : la télécommande universelle](../genie/objets.html).
+
+## 2. Comprendre
+
+Cinq petites étapes. Réponds à la question pour ouvrir la suivante.
+
+<div class="jeu-etape" markdown="1">
+
+### Une classe, des objets
+
+Une **classe** décrit ce qu'un type de chose **sait** (ses données) et **fait** (ses méthodes). Un **objet** en est un exemplaire. La même idée existe dans de nombreux langages :
+
+**Java**
+
+```java
+class Lampe {
+    boolean allumee = true;
+    void eteindre() { allumee = false; }
+}
+```
+
+**Python**
+
+```python
+class Lampe:
+    def __init__(self):
+        self.allumee = True
+    def eteindre(self):
+        self.allumee = False
+```
+
+**JavaScript**
+
+```javascript
+class Lampe {
+  allumee = true;
+  eteindre() { this.allumee = false; }
+}
+```
+
+<figure class="graphe diagramme">
+<svg viewBox="0 0 340 100" role="img" aria-label="Une classe et deux objets">
+<rect x="110" y="4" width="120" height="36" rx="8"/><text x="170.0" y="27.0">classe Lampe</text>
+<path d="M140 42L80 60M88 62L80 60L85 54"/>
+<path d="M200 42L260 60M255 54L260 60L252 62"/>
+<rect x="20" y="62" width="130" height="36" rx="8"/><text x="85.0" y="85.0">lampe a</text>
+<rect x="190" y="62" width="130" height="36" rx="8"/><text x="255.0" y="85.0">lampe b</text>
+</svg>
+</figure>
+
+<div class="jeu-quiz" data-id="objq1" data-bonne="0" data-oui="Oui : a et b sont deux objets distincts." data-non="Quel objet a-t-on éteint ?">
+<p><strong>À toi :</strong> qu'affiche ce programme ?</p>
+<pre><code>class Lampe:
+    def __init__(self):
+        self.allumee = True
+    def eteindre(self):
+        self.allumee = False
+a = Lampe()
+b = Lampe()
+a.eteindre()
+print(b.allumee)</code></pre>
+<button type="button" data-choix="0"><code>True</code></button>
+<button type="button" data-choix="1"><code>False</code></button>
+<p class="jeu-retour" role="status"></p>
+</div>
+
+</div>
+
+<div class="jeu-etape" markdown="1">
+
+### L'objet garde ses règles
+
+L'**encapsulation** : on passe par les méthodes, qui refusent ce qui n'a pas de sens. Java l'impose avec `private` ; en Python, un nom commençant par `_` signale « ne pas toucher ».
+
+<div class="jeu-quiz" data-id="objq2" data-bonne="0" data-oui="Oui : la méthode vérifie avant de modifier." data-non="Que ferait un montant négatif écrit directement ?">
+<p><strong>À toi :</strong> pourquoi ne pas modifier le solde d'un compte directement ?</p>
+<button type="button" data-choix="0">Pour que les règles soient toujours appliquées</button>
+<button type="button" data-choix="1">Pour écrire moins de code</button>
+<button type="button" data-choix="2">Parce que c&#x27;est plus lent</button>
+<p class="jeu-retour" role="status"></p>
+</div>
+
+</div>
+
+<div class="jeu-etape" markdown="1">
+
+### Hériter
+
+Une classe peut **hériter** d'une autre : elle reçoit ce que sait faire la première, et peut ajouter ou **redéfinir**. À utiliser quand on peut dire « **est un** » : un chien est un animal.
+
+```javascript
+class Animal {
+  respire() { return "oui"; }
+  cri() { return "..."; }
+}
+class Chien extends Animal {
+  cri() { return "Ouaf"; }
+}
+```
+
+<figure class="graphe diagramme">
+<svg viewBox="0 0 340 106" role="img" aria-label="Chien et Chat héritent d&#x27;Animal">
+<rect x="100" y="4" width="140" height="36" rx="8"/><text x="170.0" y="27.0">Animal</text>
+<path d="M80 66L140 42M132 41L140 42L135 48"/>
+<path d="M260 66L200 42M205 48L200 42L208 41"/>
+<rect x="20" y="68" width="130" height="36" rx="8"/><text x="85.0" y="91.0">Chien</text>
+<rect x="190" y="68" width="130" height="36" rx="8"/><text x="255.0" y="91.0">Chat</text>
+<text x="170" y="70" class="petit">est un</text>
+</svg>
+</figure>
+
+<div class="jeu-quiz" data-id="objq3" data-bonne="0" data-oui="Oui : respire est hérité, cri est redéfini." data-non="Chien redéfinit une seule des deux méthodes.">
+<p><strong>À toi :</strong> qu'affiche ce programme ?</p>
+<pre><code>class Animal {
+  respire() { return &quot;oui&quot;; }
+  cri() { return &quot;...&quot;; }
+}
+class Chien extends Animal {
+  cri() { return &quot;Ouaf&quot;; }
+}
+const c = new Chien();
+console.log(c.respire(), c.cri());</code></pre>
+<button type="button" data-choix="0"><code>oui Ouaf</code></button>
+<button type="button" data-choix="1"><code>oui ...</code></button>
+<button type="button" data-choix="2"><code>Ouaf</code></button>
+<p class="jeu-retour" role="status"></p>
+</div>
+
+</div>
+
+<div class="jeu-etape" markdown="1">
+
+### Même ordre, réponses différentes
+
+C'est le **polymorphisme**, la télécommande de la mission. Celui qui donne l'ordre n'a pas à connaître le type exact.
+
+<figure class="graphe diagramme">
+<svg viewBox="0 0 340 100" role="img" aria-label="Le même ordre, chacun répond à sa façon">
+<rect x="2" y="32" width="110" height="36" rx="8"/><text x="57.0" y="55.0">éteins-toi</text>
+<path d="M116 44L190 18M182 16L190 18L185 24"/>
+<path d="M116 56L190 82M185 76L190 82L182 84"/>
+<rect x="194" y="2" width="144" height="36" rx="8"/><text x="266.0" y="25.0">lampe : lumière</text>
+<rect x="194" y="66" width="144" height="36" rx="8"/><text x="266.0" y="89.0">radio : son</text>
+</svg>
+</figure>
+
+<div class="jeu-quiz" data-id="objq4" data-bonne="0" data-oui="Oui : chaque objet répond à sa façon." data-non="Regarde l&#x27;ordre dans la liste.">
+<p><strong>À toi :</strong> qu'affiche ce programme ?</p>
+<pre><code>class Chat:
+    def cri(self):
+        return &quot;Miaou&quot;
+class Chien:
+    def cri(self):
+        return &quot;Ouaf&quot;
+for a in [Chien(), Chat()]:
+    print(a.cri())</code></pre>
+<button type="button" data-choix="0"><code>Ouaf puis Miaou</code></button>
+<button type="button" data-choix="1"><code>Miaou puis Ouaf</code></button>
+<button type="button" data-choix="2"><code>Ouaf puis Ouaf</code></button>
+<p class="jeu-retour" role="status"></p>
+</div>
+
+</div>
+
+<div class="jeu-etape" markdown="1">
+
+### Hériter ou assembler ?
+
+Si l'on peut dire « **a un** », on **compose** : une voiture a un moteur. L'héritage lie fortement deux classes ; en cas de doute, la composition est plus souple.
+
+<figure class="graphe diagramme">
+<svg viewBox="0 0 340 80" role="img" aria-label="Une voiture contient un moteur">
+<rect x="60" y="4" width="220" height="72" rx="8"/>
+<text x="170" y="24">Voiture (a un)</text>
+<rect x="100" y="34" width="140" height="32" rx="8"/><text x="170.0" y="55.0">Moteur</text>
+</svg>
+</figure>
+
+<div class="jeu-quiz" data-id="objq5" data-bonne="1" data-oui="Oui : « est un »." data-non="Cherche la phrase avec « est un ».">
+<p><strong>À toi :</strong> laquelle de ces relations appelle un héritage ?</p>
+<button type="button" data-choix="0">Un livre a des pages</button>
+<button type="button" data-choix="1">Un roman est un livre</button>
+<button type="button" data-choix="2">Une école a des élèves</button>
+<p class="jeu-retour" role="status"></p>
+</div>
+
+</div>
+
+### Erreurs fréquentes
+
+| Ce que tu vois | Cause probable |
+|---|---|
+| Une suite de `if` sur le type | chaque classe devrait avoir sa méthode |
+| `missing 1 required positional argument` | `self` oublié en Python |
+| Héritage à quatre étages | une composition serait plus simple |
+
+## 3. S'entraîner
+
+Vérifie avec :
+
+```
+python verifier.py objets
+```
+
+### Exercice 1 : Héritage : redéfinir
+
+`exercices/objets/ex1.java`. `Chien` hérite d'`Animal`. Redéfinis `cri()` pour qu'il réponde `Ouaf`.
+
+Le programme affiche
+
+```
+Ouaf
+```
+
+<details markdown="1">
+<summary>Corrigé (après avoir essayé)</summary>
+
+```java
+public class Main {
+    public static void main(String[] args) {
+        Animal a = new Chien();
+        System.out.println(a.cri());
+    }
+}
+
+class Animal {
+    String cri() { return "..."; }
+}
+class Chien extends Animal {
+    @Override
+    String cri() { return "Ouaf"; }
+}
+```
+
+</details>
+
+### Exercice 2 : Héritage : réutiliser
+
+`exercices/objets/ex2.java`. La description d'un livre doit être `titre par auteur`. Réutilise celle du document avec `super.decrire()`.
+
+Avec la saisie
+
+```
+Dune
+Herbert
+```
+
+le programme affiche
+
+```
+Dune par Herbert
+```
+
+<details markdown="1">
+<summary>Corrigé (après avoir essayé)</summary>
+
+```java
+public class Main {
+    public static void main(String[] args) {
+        java.util.Scanner clavier = new java.util.Scanner(System.in);
+        System.out.println(new Livre(clavier.nextLine(), clavier.nextLine()).decrire());
+    }
+}
+
+class Document {
+    protected String titre;
+    Document(String titre) { this.titre = titre; }
+    String decrire() { return titre; }
+}
+class Livre extends Document {
+    private String auteur;
+    Livre(String titre, String auteur) { super(titre); this.auteur = auteur; }
+    @Override
+    String decrire() { return super.decrire() + " par " + auteur; }
+}
+```
+
+</details>
+
+### Exercice 3 : Composition
+
+`exercices/objets/ex3.java`. Une voiture **a** un moteur. Complète `demarrer()` et `etat()` en t'appuyant sur lui : `arrêtée` puis `en route`.
+
+Le programme affiche
+
+```
+arrêtée
+en route
+```
+
+<details markdown="1">
+<summary>Corrigé (après avoir essayé)</summary>
+
+```java
+public class Main {
+    public static void main(String[] args) {
+        Voiture v = new Voiture();
+        System.out.println(v.etat());
+        v.demarrer();
+        System.out.println(v.etat());
+    }
+}
+
+class Moteur {
+    private boolean tourne;
+    void demarrer() { tourne = true; }
+    boolean tourne() { return tourne; }
+}
+class Voiture {
+    private final Moteur moteur = new Moteur();
+    void demarrer() { moteur.demarrer(); }
+    String etat() { return moteur.tourne() ? "en route" : "arrêtée"; }
+}
+```
+
+</details>
+
+### Exercice 4 : Polymorphisme
+
+`exercices/objets/ex4.java`. Écris l'aire du carré. La boucle qui additionne ne doit pas changer.
+
+Avec la saisie
+
+```
+4
+```
+
+le programme affiche
+
+```
+22
+```
+
+<details markdown="1">
+<summary>Corrigé (après avoir essayé)</summary>
+
+```java
+public class Main {
+    public static void main(String[] args) {
+        java.util.Scanner clavier = new java.util.Scanner(System.in);
+        int c = clavier.nextInt();
+        Forme[] formes = { new Rectangle(2, 3), new Carre(c) };
+        int total = 0;
+        for (Forme x : formes) total += x.aire();
+        System.out.println(total);
+    }
+}
+
+interface Forme { int aire(); }
+record Rectangle(int l, int h) implements Forme {
+    public int aire() { return l * h; }
+}
+record Carre(int c) implements Forme {
+    public int aire() { return c * c; }
+}
+```
+
+</details>
+
+### Exercice 5 : La même idée en Python
+
+`exercices/objets/ex5.py`. Un dépôt nul ou négatif doit être refusé par l'objet. En Python, `self` désigne l'objet lui-même.
+
+Avec la saisie
+
+```
+50 -10 5
+```
+
+le programme affiche
+
+```
+55
+```
+
+<details markdown="1">
+<summary>Corrigé (après avoir essayé)</summary>
+
+```python
+class Compte:
+    def __init__(self):
+        self.solde = 0
+
+    def deposer(self, montant):
+        if montant > 0:
+            self.solde += montant
+
+c = Compte()
+for x in input().split():
+    c.deposer(int(x))
+print(c.solde)
+```
+
+</details>
+
+### Exercice 6 : La même idée en JavaScript
+
+`exercices/objets/ex6.js`. Fais répondre `Miaou` au chat, sans toucher à `parler()`.
+
+Le programme affiche
+
+```
+Tigrou : Miaou
+```
+
+<details markdown="1">
+<summary>Corrigé (après avoir essayé)</summary>
+
+```javascript
+class Animal {
+  constructor(nom) { this.nom = nom; }
+  cri() { return "..."; }
+  parler() { return this.nom + " : " + this.cri(); }
+}
+
+class Chat extends Animal {
+  cri() { return "Miaou"; }
+}
+
+console.log(new Chat("Tigrou").parler());
+```
+
+</details>
+
+## 4. Créer
+
+Un zoo ou un parc de véhicules dans le langage de ton choix : au moins trois classes, un héritage, une composition, et une boucle qui donne le même ordre à tous. Écris trois tests avant le code. Ajoute ensuite une quatrième classe sans modifier la boucle.
+
+## 5. Se noter sur 20
+
+| Critère | Points |
+|---|---|
+| Exercices réussis au correcteur | 10 |
+| Projet : la quatrième classe s'ajoute sans toucher à la boucle | 6 |
+| Explication : « est un » ou « a un » | 4 |
+
+On valide à partir de 14.
