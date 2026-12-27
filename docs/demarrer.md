@@ -11,6 +11,8 @@
 
 Ton code reste dans le navigateur de cet appareil. Le premier lancement de Python télécharge plusieurs mégaoctets.
 
+Le matériel et les logiciels conseillés sont listés dans [Avant de commencer](presentation.md#ton-poste-de-travail).
+
 ## Sur ton ordinateur
 
 Savoir installer un langage et lancer un programme fait partie du métier : fais-le pendant les premières semaines. C'est **obligatoire** pour Java (semaine 17) et C. La suite demande un ordinateur sous Windows, macOS ou Linux.
@@ -52,7 +54,7 @@ Quand des exercices réussissent, le correcteur affiche un code `CDZ-...`. Colle
 
 ## À partir de la semaine 11
 
-Installer Node.js (version LTS) depuis [nodejs.org](https://nodejs.org/). Le même correcteur lance les fichiers JavaScript : `python verifier.py s11`.
+Installer Node.js (version 24) depuis [nodejs.org](https://nodejs.org/). Le même correcteur lance les fichiers JavaScript : `python verifier.py s11`.
 
 ## À partir de la semaine 17
 

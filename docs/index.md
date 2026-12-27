@@ -22,4 +22,6 @@ Deviens développeur en jouant : déjoue le génie, gagne des XP, débloque des 
 
 <div id="tableau-de-bord"><a href="genie/bibliotheque.html">Commencer la mission 1</a></div>
 
+<p><a href="presentation/#les-pre-requis">Pré-requis et matériel conseillé</a> : un navigateur suffit pour commencer, un ordinateur est nécessaire pour finir.</p>
+
 <small>Ta progression est enregistrée dans ce navigateur. Les exercices sont validés par le code du correcteur ; les notes sont déclarées par toi. Contenu à valider avec de premiers apprenants.</small>
