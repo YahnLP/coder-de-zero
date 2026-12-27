@@ -41,6 +41,7 @@
   }
   document.getElementById("lancer").onclick = () => {
     const r = eprouver(regles); essais++;
+    if (!r.echec) garder(cle + "-reussi", "oui");
     const z = document.getElementById("resultat"); z.replaceChildren();
     z.append(el("h2", r.echec ? "Attaque : " + r.echec.nom : "Le génie s'incline"));
     if (r.echec) {

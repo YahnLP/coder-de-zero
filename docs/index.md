@@ -7,6 +7,36 @@ Un parcours en ligne pour débutant complet : apprendre à construire des progra
 !!! tip "Commencer ici, sans rien installer"
     Avant tout langage, affronte le [génie de mauvaise foi](genie/bibliotheque.html) : sept missions pour saisir ce qu'est un programme et un algorithme.
 
+## Tes missions
+
+<p id="bilan-missions">Sept missions à réussir.</p>
+<ol id="missions">
+<li data-mission="genie-biblio"><a href="genie/bibliotheque.html">La bibliothèque</a> : <span>à faire</span></li>
+<li data-mission="genie-portier"><a href="genie/portier.html">Le portier</a> : <span>à faire</span></li>
+<li data-mission="genie-annuaire"><a href="genie/annuaire.html">Un nom parmi un million</a> : <span>à faire</span></li>
+<li data-mission="genie-change"><a href="genie/changement.html">Le client change d'avis</a> : <span>à faire</span></li>
+<li data-mission="genie-comptoir"><a href="genie/comptoir.html">Le comptoir</a> : <span>à faire</span></li>
+<li data-mission="genie-monnaie"><a href="genie/monnaie.html">Rendre la monnaie</a> : <span>à faire</span></li>
+<li data-mission="genie-tri"><a href="genie/tri.html">L'étagère en désordre</a> : <span>à faire</span></li>
+</ol>
+
+<small>La progression reste enregistrée dans ce navigateur seulement.</small>
+
+<script>
+window.addEventListener("pageshow", function () {
+  var lignes = document.querySelectorAll("#missions li"), n = 0;
+  lignes.forEach(function (li) {
+    var ok = false;
+    try { ok = localStorage.getItem(li.dataset.mission + "-reussi") === "oui"; } catch (e) {}
+    if (ok) n++;
+    li.querySelector("span").textContent = ok ? "réussie" : "à faire";
+  });
+  document.getElementById("bilan-missions").textContent = n + " mission(s) réussie(s) sur " + lignes.length + ".";
+});
+</script>
+
+## Une semaine type
+
 <figure class="graphe diagramme">
 <svg viewBox="0 0 720 70" role="img" aria-label="Cycle d'une semaine : prévoir, comprendre, s'entraîner, créer, se noter">
 <rect x="2" y="14" width="128" height="42" rx="8"/><text x="66" y="40">Prévoir</text>
