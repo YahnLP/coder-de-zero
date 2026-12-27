@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: "22"
       - run: pip install mkdocs-material
-      - run: for s in exercices/s*; do python verifier.py "${s##*/}" --dossier corriges; done
+      - run: for s in exercices/*; do python verifier.py "${s##*/}" --dossier corriges; done
       - run: mkdocs build --strict
       - uses: actions/upload-pages-artifact@v3
         with:

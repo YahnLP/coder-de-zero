@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le génie : Mission 5 : le comptoir</title>
+<link rel="stylesheet" href="genie.css">
+</head>
+<body>
+<p><a href="../">Retour au parcours</a></p>
+<h1>Mission 5 : le comptoir</h1>
+<p>Le génie tient le comptoir. À chaque vente : annoncer le prix, recevoir l'argent, rendre la monnaie, donner le ticket. On ne sert qu'un client qui a payé. Et le génie ne retient que <strong>14 étapes en tout</strong>.</p>
+<p>Le génie fait exactement ce que tu écris, dans l'ordre. Chaque condition est vérifiée au moment où il arrive dessus.</p>
+<label for="libre">Écris d'abord ta consigne avec tes mots (le génie ne la lit pas).</label>
+<textarea id="libre" rows="4"></textarea>
+<div id="regles"></div>
+<button id="lancer">Au travail, génie</button>
+<div id="resultat" aria-live="polite" tabindex="-1"></div>
+<script id="moteur">
+class Echec extends Error {}
+const exiger = (c, m) => { if (!c) throw new Echec(m); };
+function passer(situations, regles) {
+  const reussies = [];
+  for (const s of situations) {
+    const recit = [];
+    try { s.jouer(regles, recit); }
+    catch (e) {
+      if (!(e instanceof Echec)) throw e;
+      return {reussies, echec: {nom: s.nom, recit, message: e.message}};
+    }
+    reussies.push(s.nom);
+  }
+  return {reussies, echec: null};
+}
+
+const ARGENT = {annoncer:"annoncer le prix", recevoir:"recevoir l'argent", rendre:"rendre la monnaie", ticket:"donner le ticket"};
+const COMMANDE = {sandwich:"préparer un sandwich", cafe:"préparer un café", encaisser:"faire « encaisser »", servir:"servir le client", ...ARGENT};
+const LIMITE = 14;
+function commande(regles, recit, type, voulu) {
+  const faits = [], prets = [];
+  let servi = false;
+  recit.push("Un client commande : " + type + ".");
+  function faire(a) {
+    recit.push("Je fais ceci : " + COMMANDE[a] + ".");
+    if (a === "encaisser") { exiger(regles.encaisser.length, "Tu me dis d'encaisser, mais « encaisser » est vide. Je reste planté là."); regles.encaisser.forEach(e => faire(e.action)); return; }
+    if (a === "sandwich" || a === "cafe") { exiger(!servi, "Le client est déjà parti quand je prépare la suite."); prets.push(a); return; }
+    if (a === "recevoir") exiger(faits.includes("annoncer"), "Je tends la main sans avoir dit le prix. Le client me regarde.");
+    if (a === "rendre" || a === "ticket") exiger(faits.includes("recevoir"), "Je n'ai encore rien encaissé.");
+    if (a === "servir") {
+      exiger(voulu.every(v => prets.includes(v)) && prets.length === voulu.length, "Je sers un plateau qui ne correspond pas à la commande.");
+      exiger(faits.includes("recevoir"), "Le client part sans avoir payé.");
+      servi = true;
+    }
+    exiger(!faits.includes(a), "Je refais « " + COMMANDE[a] + " » une deuxième fois. Le client s'énerve.");
+    faits.push(a);
+  }
+  regles[type === "un sandwich" ? "sandwich" : type === "un café" ? "cafe" : "menu"].forEach(e => faire(e.action));
+  exiger(servi, "Le client attend toujours sa commande.");
+  exiger(faits.includes("rendre"), "Le client attend sa monnaie.");
+  exiger(faits.includes("ticket"), "Pas de ticket : le patron n'a aucune trace de la vente.");
+}
+const cas = (nom, type, voulu) => ({nom, jouer: (r, recit) => commande(r, recit, type, voulu)});
+const SITUATIONS = [
+  cas("Le sandwich", "un sandwich", ["sandwich"]),
+  cas("Le café", "un café", ["cafe"]),
+  cas("Le menu", "un menu", ["sandwich", "cafe"]),
+  {nom: "Une mémoire limitée", jouer(r) {
+    const n = Object.values(r).reduce((s, l) => s + l.length, 0);
+    exiger(n <= LIMITE, "Ta consigne compte " + n + " étapes et je n'en retiens que " + LIMITE + ". N'écris qu'une fois ce qui se répète.");
+  }}
+];
+const toujours = {toujours: "toujours"};
+const MISSION = {
+  cle: "genie-comptoir",
+  evenements: {encaisser: "Ta fonction « encaisser »", sandwich: "Pour un sandwich", cafe: "Pour un café", menu: "Pour un menu (sandwich et café)"},
+  conditions: {encaisser: toujours, sandwich: toujours, cafe: toujours, menu: toujours},
+  actions: {encaisser: ARGENT, sandwich: COMMANDE, cafe: COMMANDE, menu: COMMANDE},
+  eprouver: r => passer(SITUATIONS, r),
+  bilan: "Tu as écrit une fois ce qui servait trois fois : c'est une fonction. Si le patron change la façon d'encaisser, tu ne corriges qu'un endroit."
+};
+</script>
+<script src="genie.js"></script>
+</body>
+</html>

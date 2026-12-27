@@ -29,7 +29,7 @@
       const f = el("fieldset"); f.append(el("legend", evenements[k]));
       regles[k].forEach((e, i) => {
         const d = el("div"); d.className = "etape"; d.append(el("span", (i + 1) + "."));
-        d.append(liste(conditions[k], e.si, "Condition", v => { e.si = v; afficher(); }));
+        if (Object.keys(conditions[k]).length > 1) d.append(liste(conditions[k], e.si, "Condition", v => { e.si = v; afficher(); }));
         d.append(liste(actions[k], e.action, "Action", v => { e.action = v; afficher(); }));
         d.append(bouton("Monter", "Monter l'étape " + (i + 1), () => { if (i) { [regles[k][i - 1], regles[k][i]] = [e, regles[k][i - 1]]; afficher(); } }));
         d.append(bouton("Retirer", "Retirer l'étape " + (i + 1), () => { regles[k].splice(i, 1); afficher(); }));
