@@ -15,5 +15,9 @@ Ajouter au gestionnaire de tâches la commande `chercher mot`, qui affiche les t
 
 Seuil de réussite : 12 sur 20.
 
+## Épreuve de fin de phase 2 (45 minutes, sans IA ni corrigés)
+
+Ajouter au gestionnaire en JavaScript une priorité à chaque tâche et lister les urgentes en premier. Même barème que la phase 1, seuil de 12 sur 20.
+
 !!! note
     Les corrigés sont publics : seule une modification en direct et une explication orale prouvent l'acquisition.

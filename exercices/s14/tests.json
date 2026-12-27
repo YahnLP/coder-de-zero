@@ -1,0 +1,40 @@
+{
+ "ex1": [
+  {
+   "entree": "plus\nplus\nmoins\nfin",
+   "sortie": "1"
+  },
+  {
+   "entree": "moins\nplus\nfin",
+   "sortie": "1"
+  },
+  {
+   "entree": "plus\nzero\nfin",
+   "sortie": "0"
+  }
+ ],
+ "ex2": [
+  {
+   "entree": "   ",
+   "sortie": "vide"
+  },
+  {
+   "entree": "pain",
+   "sortie": "ok"
+  },
+  {
+   "entree": "aaaaaaaaaaaaaaaaaaaa",
+   "sortie": "ok"
+  },
+  {
+   "entree": "aaaaaaaaaaaaaaaaaaaaa",
+   "sortie": "trop long"
+  }
+ ],
+ "ex3": [
+  {
+   "entree": "",
+   "sortie": "clic 1\nclic 2"
+  }
+ ]
+}

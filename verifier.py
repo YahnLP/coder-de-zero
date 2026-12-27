@@ -14,16 +14,23 @@ if not tests.is_file():
 reussis = 0
 tous = json.loads(tests.read_text(encoding="utf-8"))
 for nom, cas in tous.items():
-    programme = racine / a.dossier / a.semaine / (nom + ".py")
+    dossier = racine / a.dossier / a.semaine
+    programme = dossier / (nom + ".py")
+    commande = [sys.executable, str(programme)]
+    if (dossier / (nom + ".js")).is_file():
+        commande = ["node", str(dossier / (nom + ".js"))]
     message = ""
     for c in cas:
         with tempfile.TemporaryDirectory() as temp:
             try:
                 r = subprocess.run(
-                    [sys.executable, str(programme)], cwd=temp,
+                    commande, cwd=temp,
                     input=c["entree"] + "\n", capture_output=True,
                     text=True, encoding="utf-8", timeout=5,
                     env={**__import__("os").environ, "PYTHONIOENCODING": "utf-8"})
+            except FileNotFoundError:
+                message = "Node.js est introuvable : voir la page Démarrer"
+                break
             except subprocess.TimeoutExpired:
                 message = "le programme ne s'arrête pas (boucle infinie ?)"
                 break

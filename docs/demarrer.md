@@ -15,6 +15,10 @@ Sur macOS et Linux, la commande s'appelle souvent `python3`.
 
 Au premier lancement, les exercices sont « A REVOIR » : c'est normal. Modifie `exercices/s01/ex1.py`, enregistre, relance.
 
+## À partir de la semaine 11
+
+Installer Node.js (version LTS) depuis [nodejs.org](https://nodejs.org/). Le même correcteur lance les fichiers JavaScript : `python verifier.py s11`.
+
 ## La méthode de travail
 
 1. Essayer seul au moins 20 minutes.
