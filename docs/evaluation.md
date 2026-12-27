@@ -23,7 +23,7 @@ Ajouter au gestionnaire en JavaScript une priorité à chaque tâche et lister l
 
 ## Épreuve de fin de phase 3 (45 minutes, sans IA ni corrigés)
 
-Ajouter à la bibliothèque la réservation d'un livre sorti, avec ses tests. Même barème que la phase 1, seuil de 12 sur 20.
+Ajouter à la bibliothèque la réservation d'un livre sorti et un nouveau type de document (un film, prêté 3 jours), sans modifier la boucle d'affichage, avec ses tests. Même barème que la phase 1, seuil de 12 sur 20.
 
 ## Épreuve de fin de phase 4 (45 minutes, sans IA ni corrigés)
 

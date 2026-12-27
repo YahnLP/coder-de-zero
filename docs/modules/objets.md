@@ -1,10 +1,10 @@
-# Module bonus : les objets
+# Semaine 19 bis : les objets
 
-**Objectif.** Regrouper des données et des actions dans des objets, et savoir quand hériter ou assembler. À suivre après la [semaine 19](../semaines/s19.md).
+**Objectif.** Regrouper des données et des actions dans des objets, et savoir quand hériter ou assembler. Semaine obligatoire, entre la [semaine 19](../semaines/s19.md) et la [semaine 20](../semaines/s20.md).
 
 ## 1. Prévoir
 
-Joue d'abord la [mission bonus : la télécommande universelle](../genie/objets.html).
+Joue d'abord la [mission : la télécommande universelle](../genie/objets.html).
 
 ## 2. Comprendre
 
@@ -440,4 +440,4 @@ Un zoo ou un parc de véhicules dans le langage de ton choix : au moins trois cl
 | Projet : la quatrième classe s'ajoute sans toucher à la boucle | 6 |
 | Explication : « est un » ou « a un » | 4 |
 
-On valide à partir de 14.
+On valide à partir de 14, avec la mission réussie.
