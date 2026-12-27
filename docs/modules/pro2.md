@@ -10,7 +10,28 @@ Réponds à la question pour ouvrir l'étape suivante.
 
 ### Avoir l'air juste ne suffit pas
 
-Un code reçu, d'un collègue ou d'un assistant, se vérifie **par des essais**, surtout aux limites : liste vide, valeur exacte du seuil, doublon.
+Du code bien présenté, avec de beaux noms, inspire confiance. Pourtant il peut être faux. Qu'il vienne d'un collègue, d'un site ou d'un assistant, on le vérifie **en l'essayant**, pas en le trouvant joli.
+
+Les erreurs se cachent surtout **aux limites** :
+
+| Essai à faire | Ce qu'il révèle |
+|---|---|
+| liste vide | division par zéro, accès impossible |
+| la valeur exacte du seuil | `>` au lieu de `>=` |
+| un doublon | une règle oubliée |
+| un nombre négatif | un cas jamais envisagé |
+
+```python
+def remise(total):
+    if total > 100:            # « à partir de 100 » attendu
+        return total * 0.9
+    return total
+
+print(remise(200))    # 180.0 : semble juste
+print(remise(100))    # 100 : voilà l'erreur
+```
+
+Commence par relire la **consigne**, puis demande-toi quelle valeur la mettrait en défaut.
 
 <div class="jeu-quiz" data-id="pro2q1" data-bonne="1" data-oui="Oui : c&#x27;est à la limite que l&#x27;erreur se cache." data-non="Cherche la valeur où la règle change.">
 <p><strong>À toi :</strong> quelle saisie teste le mieux « remise à partir de 100 » ?</p>
@@ -26,7 +47,21 @@ Un code reçu, d'un collègue ou d'un assistant, se vérifie **par des essais**,
 
 ### Commenter une relecture
 
-Un bon commentaire vise le code, pas la personne : il dit **le cas qui échoue** et propose une piste.
+Relire le travail de quelqu'un, c'est l'aider. Un commentaire utile permet à l'auteur d'**agir** sans deviner, et ne le blesse pas.
+
+Trois ingrédients :
+
+1. **Où** : la ligne concernée.
+2. **Le cas qui échoue** : une saisie précise et ce qui se passe.
+3. **Une piste**, formulée comme une proposition.
+
+| Peu utile | Utile |
+|---|---|
+| « C'est faux » | « Avec 100, pas de remise. La consigne dit à partir de 100 : `>=` ? » |
+| « Tu n'as pas réfléchi » | « Que se passe-t-il si la liste est vide ? » |
+| « Refais tout » | « Ce calcul apparaît trois fois : une fonction ? » |
+
+Parle du **code**, pas de la personne. Une question ouvre la discussion, car tu as peut-être manqué quelque chose. Et signale aussi ce qui est réussi.
 
 <div class="jeu-quiz" data-id="pro2q2" data-bonne="1" data-oui="Oui : un cas précis et une piste." data-non="La personne doit pouvoir reproduire le problème.">
 <p><strong>À toi :</strong> quel commentaire est le plus utile ?</p>
@@ -42,7 +77,18 @@ Un bon commentaire vise le code, pas la personne : il dit **le cas qui échoue**
 
 ### Ta responsabilité
 
-Le code que tu livres est le tien, quelle que soit son origine. Si tu ne peux pas l'expliquer ligne par ligne, il n'est pas prêt. Ne colle jamais de secret ni de donnée d'entreprise dans un outil extérieur sans autorisation.
+Un assistant peut écrire une fonction en quelques secondes. Cela ne change pas qui répond du résultat : **la personne qui le livre**.
+
+Avant d'intégrer un code que tu n'as pas écrit :
+
+1. **lis-le** ligne par ligne, et cherche ce que tu ne comprends pas ;
+2. **essaie-le** avec les limites ;
+3. vérifie qu'il respecte la consigne, et pas une consigne voisine ;
+4. vérifie que les bibliothèques et fonctions citées **existent** : un outil peut en inventer.
+
+Si tu ne peux pas expliquer une ligne, le travail n'est pas terminé. C'est aussi ainsi qu'on apprend au lieu de recopier.
+
+**Confidentialité.** Ne colle jamais dans un service extérieur un mot de passe, une donnée de client ou du code d'entreprise sans autorisation : une fois envoyé, tu n'en as plus la maîtrise.
 
 <div class="jeu-quiz" data-id="pro2q3" data-bonne="2" data-oui="Oui." data-non="Ni confiance aveugle, ni rejet automatique.">
 <p><strong>À toi :</strong> un assistant te propose une fonction. Que fais-tu ?</p>

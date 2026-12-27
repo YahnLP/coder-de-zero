@@ -10,7 +10,9 @@ Réponds à la question pour ouvrir l'étape suivante.
 
 ### Un composant
 
-Un **composant** est une fonction qui renvoie un morceau d'écran, écrit en **JSX**. Ses réglages sont les **props**.
+Modifier une grande page élément par élément devient vite ingérable. **React** propose de la découper en **composants**, des briques réutilisables : un bouton, une fiche, une liste.
+
+Un composant est une **fonction** qui rend un morceau d'écran. On l'écrit en **JSX**, une notation qui ressemble à du HTML à l'intérieur du code.
 
 ```tsx
 function Salut({ nom }: { nom: string }) {
@@ -18,6 +20,15 @@ function Salut({ nom }: { nom: string }) {
 }
 // utilisation : <Salut nom="Ada" />
 ```
+
+| Morceau | Sens |
+|---|---|
+| `Salut` | le nom, avec une **majuscule** |
+| `{ nom }` | la valeur reçue, appelée **prop** |
+| `{ nom: string }` | son type |
+| `{nom}` dans le JSX | « insère ici la valeur » |
+
+Le même composant sert plusieurs fois : `<Salut nom="Ada" />` puis `<Salut nom="Bob" />`. C'est une fonction avec des paramètres, écrite comme une balise.
 
 <div class="jeu-quiz" data-id="reactq1" data-bonne="0" data-oui="Oui." data-non="Sans elles, on lirait le mot « nom ».">
 <p><strong>À toi :</strong> à quoi servent les accolades dans {nom} ?</p>
@@ -33,11 +44,25 @@ function Salut({ nom }: { nom: string }) {
 
 ### Une liste
 
-On transforme un tableau en éléments avec `map`. Chaque élément reçoit une `key` unique, pour que React le reconnaisse.
+Les données arrivent souvent sous forme de tableau. Plutôt que d'écrire un élément par ligne, on **transforme** chaque donnée en morceau d'écran avec `map` (semaine 12).
 
 ```tsx
-{noms.map((n) => <li key={n}>{n}</li>)}
+const noms = ["Ada", "Bob"];
+
+function Liste() {
+  return (
+    <ul>
+      {noms.map((n) => <li key={n}>{n}</li>)}
+    </ul>
+  );
+}
 ```
+
+Cela produit une liste de deux éléments. Ajoute un nom au tableau, une ligne apparaît.
+
+**La `key`** est une étiquette unique pour chaque élément. Quand la liste change, React sait ainsi lequel a été ajouté, retiré ou déplacé, comme des dossards dans une course.
+
+Choisis quelque chose de stable, comme un identifiant. Le numéro de place convient mal dès que l'on supprime ou réordonne.
 
 <div class="jeu-quiz" data-id="reactq2" data-bonne="1" data-oui="Oui." data-non="Pense à deux éléments qui changent de place.">
 <p><strong>À toi :</strong> à quoi sert key ?</p>
@@ -53,12 +78,27 @@ On transforme un tableau en éléments avec `map`. Chaque élément reçoit une 
 
 ### L'état
 
-Une variable ordinaire ne rafraîchit pas l'écran. L'**état** le fait :
+Une variable ordinaire peut changer sans que l'écran bouge : React ne le sait pas. L'**état** est une mémoire que React surveille.
 
 ```tsx
-const [n, setN] = useState(0);
-<button onClick={() => setN(n + 1)}>{n}</button>
+import { useState } from "react";
+
+function Compteur() {
+  const [n, setN] = useState(0);
+  return <button onClick={() => setN(n + 1)}>{n}</button>;
+}
 ```
+
+`useState(0)` crée une valeur qui commence à 0, et rend deux choses :
+
+| Nom | Rôle |
+|---|---|
+| `n` | la valeur actuelle |
+| `setN` | la fonction qui la change |
+
+Au clic, `setN(n + 1)` enregistre la nouvelle valeur, puis React **rappelle le composant** et met l'écran à jour.
+
+Tu ne modifies plus la page toi-même : tu changes l'état, l'affichage suit. C'est la méthode de la semaine 14, automatisée.
 
 <div class="jeu-quiz" data-id="reactq3" data-bonne="2" data-oui="Oui." data-non="Modifier la variable ne prévient pas React.">
 <p><strong>À toi :</strong> que faut-il appeler pour que l&#x27;écran change ?</p>
@@ -74,7 +114,24 @@ const [n, setN] = useState(0);
 
 ### Ne pas modifier, remplacer
 
-Pour un tableau en état, on en fournit un **nouveau** : `setListe([...liste, x])`. Quand deux composants partagent une valeur, l'état monte dans leur parent.
+Pour savoir si un tableau a changé, React regarde s'il s'agit **d'un autre tableau**. Si tu modifies l'ancien, il croit que rien ne s'est passé (semaine 6 : deux noms, une seule liste).
+
+```
+liste.push(x);
+setListe(liste);            // même tableau : écran inchangé
+
+setListe([...liste, x]);    // nouveau tableau : écran mis à jour
+```
+
+`...liste` recopie tous les éléments dans le nouveau.
+
+| Pour | Écris |
+|---|---|
+| ajouter | `[...liste, x]` |
+| retirer | `liste.filter((e) => e !== x)` |
+| modifier | `liste.map((e) => e === ancien ? nouveau : e)` |
+
+**Partager un état.** Si deux composants ont besoin de la même valeur, place l'état dans leur **parent**. Il la leur transmet en props, avec une fonction pour demander un changement.
 
 <div class="jeu-quiz" data-id="reactq4" data-bonne="0" data-oui="Oui : c&#x27;est le même tableau." data-non="React compare l&#x27;ancien et le nouveau.">
 <p><strong>À toi :</strong> liste.push(x) puis setListe(liste) :</p>

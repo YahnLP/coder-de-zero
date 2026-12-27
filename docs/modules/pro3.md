@@ -10,7 +10,21 @@ Réponds à la question pour ouvrir l'étape suivante.
 
 ### Le ticket
 
-Un **ticket** décrit un bogue ou un besoin. Avant de coder : reproduire, savoir ce qui est attendu, et **demander** ce qui n'est pas dit.
+Dans une équipe, les demandes ne se font pas de mémoire : chacune est notée dans un **ticket**, une fiche qui décrit un bogue à corriger ou un besoin.
+
+Ton travail commence **avant** de coder :
+
+1. **Reproduire** : obtenir le bogue toi-même.
+2. **Préciser** ce qui est attendu.
+3. **Demander** ce qui manque, au lieu de supposer.
+
+| Ticket vague | Ticket exploitable |
+|---|---|
+| « La recherche ne marche pas » | « Je tape "dune" : aucun résultat, alors que "Dune" existe » |
+
+Le second donne la saisie, le résultat obtenu et le résultat attendu : la cause (les majuscules) se devine déjà.
+
+Comme un médecin, on ne prescrit pas avant d'avoir compris le symptôme. Une bonne question fait gagner des heures.
 
 <div class="jeu-quiz" data-id="pro3q1" data-bonne="1" data-oui="Oui : sans cas précis, on corrige au hasard." data-non="Il faut pouvoir reproduire.">
 <p><strong>À toi :</strong> le ticket dit « la recherche ne marche pas ». Que fais-tu d&#x27;abord ?</p>
@@ -26,7 +40,24 @@ Un **ticket** décrit un bogue ou un besoin. Avant de coder : reproduire, savoir
 
 ### Un petit changement
 
-On modifie **le moins possible**, on teste le cas du ticket, puis les cas qui marchaient déjà.
+Tu interviens dans un programme que d'autres ont écrit et qui fonctionne en grande partie. La règle : **toucher le moins possible**.
+
+La méthode :
+
+1. lancer les tests existants : quel est l'état de départ ?
+2. écrire un essai qui **montre le bogue** ;
+3. corriger ;
+4. vérifier que cet essai réussit ;
+5. relancer **tous** les autres.
+
+| Tentation | Risque |
+|---|---|
+| réécrire au passage | casser ce qui marchait |
+| corriger trois sujets ensemble | relecture confuse, retour arrière difficile |
+
+Un changement, un commit, un message qui cite le ticket.
+
+Si tu repères un autre problème, **note-le** dans un nouveau ticket : il ne sera pas oublié, et ta correction reste claire.
 
 <div class="jeu-quiz" data-id="pro3q2" data-bonne="1" data-oui="Oui : un changement, un sujet." data-non="La relecture doit rester simple.">
 <p><strong>À toi :</strong> pendant ta correction, tu repères un autre problème. Que fais-tu ?</p>
@@ -42,7 +73,24 @@ On modifie **le moins possible**, on teste le cas du ticket, puis les cas qui ma
 
 ### L'équipe
 
-Beaucoup d'équipes avancent par courtes périodes (**sprints**, méthode Scrum) avec un point quotidien : ce que j'ai fait, ce que je fais, ce qui me bloque.
+Un développeur travaille rarement seul. Beaucoup d'équipes s'organisent selon **Scrum** :
+
+| Mot | Sens |
+|---|---|
+| **sprint** | une période courte, souvent deux semaines, avec des objectifs |
+| **point quotidien** | quelques minutes, debout, chaque jour |
+| **démonstration** | à la fin, on montre ce qui fonctionne |
+| **rétrospective** | on cherche comment mieux travailler |
+
+Au point quotidien, trois choses :
+
+- ce que j'ai fait ;
+- ce que je vais faire ;
+- ce qui me **bloque**.
+
+Dire « je suis bloqué » n'est pas un aveu de faiblesse : c'est ce qui permet à quelqu'un de t'aider. Arrive avec des éléments : ce que tu voulais, ce que tu observes, ce que tu as essayé.
+
+Une bonne habitude : chercher seul un temps raisonnable, puis demander.
 
 <div class="jeu-quiz" data-id="pro3q3" data-bonne="1" data-oui="Oui : dire tôt, avec ce qui a été essayé." data-non="Un blocage caché coûte plus cher.">
 <p><strong>À toi :</strong> tu es bloqué depuis deux heures. Au point quotidien, tu dis :</p>

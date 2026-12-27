@@ -10,7 +10,9 @@ Réponds à la question pour ouvrir l'étape suivante.
 
 ### Annoncer les types
 
-TypeScript est du JavaScript avec des **types** :
+En JavaScript, une erreur de type passe souvent inaperçue : `"3" * 2` donne 6, `"3" + 2` donne « 32 ». On la découvre tard, parfois chez l'utilisateur.
+
+**TypeScript** est du JavaScript auquel on ajoute des **types**, vérifiés **avant** l'exécution, comme en Java.
 
 ```ts
 function saluer(nom: string, fois: number): string {
@@ -18,7 +20,15 @@ function saluer(nom: string, fois: number): string {
 }
 ```
 
-Si l'appel ne respecte pas les types, le programme est refusé **avant** de s'exécuter.
+| Morceau | Sens |
+|---|---|
+| `nom: string` | `nom` doit être un texte |
+| `fois: number` | `fois` doit être un nombre |
+| `): string` | la fonction rend un texte |
+
+`saluer("Ada", 2)` est accepté. `saluer(3, 2)` est refusé, avec un message qui désigne l'argument fautif.
+
+TypeScript est ensuite traduit en JavaScript ordinaire. Souvent, il devine seul : `let age = 20;` est déjà compris comme un nombre.
 
 <div class="jeu-quiz" data-id="tsq1" data-bonne="1" data-oui="Oui : l&#x27;erreur est vue avant." data-non="3 n&#x27;est pas un texte.">
 <p><strong>À toi :</strong> que fait TypeScript avec saluer(3, 2) ?</p>
@@ -34,14 +44,30 @@ Si l'appel ne respecte pas les types, le programme est refusé **avant** de s'ex
 
 ### Décrire un objet
 
-Une **interface** décrit les propriétés attendues :
+Un formulaire précise quelles rubriques remplir, et lesquelles sont facultatives. Une **interface** fait de même pour un objet.
 
 ```ts
 interface Eleve {
   nom: string;
-  note?: number; // le ? : peut manquer
+  note?: number;
 }
+
+const ada: Eleve = { nom: "Ada", note: 15 };
+const bob: Eleve = { nom: "Bob" };       // accepté : note est facultative
 ```
+
+| Écriture | Sens |
+|---|---|
+| `nom: string` | obligatoire, un texte |
+| `note?: number` | peut être absente |
+
+TypeScript refuse alors :
+
+- `{ note: 12 }` : il manque `nom` ;
+- `ada.nmo` : cette rubrique n'existe pas (faute de frappe repérée) ;
+- `{ nom: "Cy", note: "douze" }` : mauvais type.
+
+L'éditeur peut aussi proposer les rubriques pendant que tu tapes.
 
 <div class="jeu-quiz" data-id="tsq2" data-bonne="0" data-oui="Oui." data-non="Le point d&#x27;interrogation marque ce qui peut manquer.">
 <p><strong>À toi :</strong> que signifie note?: number ?</p>
@@ -57,13 +83,29 @@ interface Eleve {
 
 ### Plusieurs possibilités
 
-`string | number` veut dire l'un **ou** l'autre. Teste le type avant d'utiliser ce qui n'appartient qu'à l'un :
+Une valeur peut parfois être de deux sortes : un identifiant saisi en texte ou en nombre. La barre `|` veut dire « **ou** ».
 
 ```ts
-if (typeof x === "string") { x.toUpperCase(); }
+function afficher(x: string | number): string {
+  if (typeof x === "string") {
+    return x.toUpperCase();      // ici, x est forcément un texte
+  }
+  return x.toFixed(2);           // ici, forcément un nombre
+}
 ```
 
-De même, `find` renvoie parfois `undefined` : TypeScript t'oblige à le prévoir.
+`typeof` demande le type de la valeur. Dans chaque branche, TypeScript sait ce qu'il reste comme possibilité.
+
+Même principe quand une recherche peut échouer :
+
+```ts
+const trouve = [1, 2, 3].find((n) => n > 5);    // number | undefined
+if (trouve !== undefined) {
+  console.log(trouve + 1);
+}
+```
+
+Sans le `if`, le programme est refusé. C'est une protection contre l'une des pannes les plus fréquentes : utiliser une valeur qui n'existe pas.
 
 <div class="jeu-quiz" data-id="tsq3" data-bonne="1" data-oui="Oui." data-non="Que se passe-t-il si le nom n&#x27;existe pas ?">
 <p><strong>À toi :</strong> pourquoi tester article === undefined ?</p>
@@ -79,15 +121,24 @@ De même, `find` renvoie parfois `undefined` : TypeScript t'oblige à le prévoi
 
 ### Le type en paramètre
 
-Une fonction **générique** garde le type reçu :
+Comment écrire « rends le premier élément » pour des textes **et** des nombres, sans perdre l'information sur le type ?
+
+Une fonction **générique** reçoit le type comme un paramètre, noté `<T>` :
 
 ```ts
 function premier<T>(liste: T[]): T {
   return liste[0];
 }
+
+const a = premier(["x", "y"]);    // T = string, a est un texte
+const b = premier([4, 5]);        // T = number, b est un nombre
 ```
 
-Ici `any` est refusé : il éteindrait la vérification.
+`T[]` se lit « un tableau de `T` ». La fonction promet de rendre un élément **du même type**.
+
+C'est une boîte sur mesure : tu choisis ce qu'on y met, et tu récupères la même chose.
+
+**Et `any` ?** Ce type accepte tout et ne vérifie plus rien. C'est débrancher l'alarme pour ne plus l'entendre : les exercices le refusent.
 
 <div class="jeu-quiz" data-id="tsq4" data-bonne="2" data-oui="Oui : T devient string." data-non="T prend le type des éléments.">
 <p><strong>À toi :</strong> premier([&quot;a&quot;, &quot;b&quot;]) renvoie une valeur de type :</p>

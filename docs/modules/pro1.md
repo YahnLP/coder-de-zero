@@ -10,7 +10,9 @@ Réponds à la question pour ouvrir l'étape suivante.
 
 ### Une branche par tâche
 
-On ne travaille pas directement sur la branche principale. On en crée une par tâche :
+Plusieurs personnes écrivent le même programme. Si chacune modifie directement la version principale, un travail à moitié fini casse celui des autres.
+
+Une **branche** est une copie de travail parallèle. La branche principale reste saine pendant que tu travailles dans la tienne, comme un brouillon avant de recopier au propre.
 
 ```
 git switch -c ajout-recherche
@@ -18,6 +20,15 @@ git add .
 git commit -m "Ajoute la recherche par titre"
 git push -u origin ajout-recherche
 ```
+
+| Commande | Effet |
+|---|---|
+| `git switch -c nom` | crée la branche et s'y place |
+| `git add .` | choisit les changements du dossier |
+| `git commit -m` | les enregistre avec une légende |
+| `git push -u origin nom` | envoie la branche sur le serveur |
+
+**Une branche = un sujet.** Une branche courte se relit et se fusionne facilement ; une branche qui vit des semaines accumule les conflits.
 
 <div class="jeu-quiz" data-id="pro1q1" data-bonne="0" data-oui="Oui : la version principale reste saine." data-non="Pense à la version que les autres utilisent.">
 <p><strong>À toi :</strong> pourquoi créer une branche ?</p>
@@ -33,7 +44,21 @@ git push -u origin ajout-recherche
 
 ### La demande de fusion
 
-La **demande de fusion** (*pull request* ou *merge request*) montre tes changements à l'équipe avant de les intégrer. Elle dit ce qui change, pourquoi, et comment le vérifier.
+Ta branche est prête. Avant de l'intégrer, tu la **proposes** : c'est la **demande de fusion** (*pull request* sur GitHub, *merge request* sur GitLab). L'équipe voit les lignes changées, commente, puis accepte.
+
+Comme un article relu avant publication : un second regard repère ce que l'auteur ne voit plus.
+
+Une bonne description répond à trois questions :
+
+| Question | Exemple |
+|---|---|
+| Qu'est-ce qui change ? | Ajout de la recherche par titre |
+| Pourquoi ? | La liste devient trop longue |
+| Comment vérifier ? | Chercher un titre présent, puis un absent |
+
+Si l'on te demande des modifications, ajoute des commits sur **la même branche** : la demande se met à jour.
+
+Les remarques portent sur le code, pas sur toi. C'est aussi l'une des meilleures façons d'apprendre.
 
 <div class="jeu-quiz" data-id="pro1q2" data-bonne="1" data-oui="Oui : quoi, et comment vérifier." data-non="La personne qui relit doit savoir quoi essayer.">
 <p><strong>À toi :</strong> quelle description aide le mieux la personne qui relit ?</p>
@@ -49,7 +74,9 @@ La **demande de fusion** (*pull request* ou *merge request*) montre tes changeme
 
 ### Le conflit
 
-Si deux personnes changent les mêmes lignes, Git ne choisit pas à leur place. Il montre les deux versions :
+Git sait réunir des changements faits à des **endroits différents**. Mais si deux personnes modifient **les mêmes lignes**, il ne peut pas choisir : c'est un **conflit**. Rien n'est perdu.
+
+Git écrit les deux versions dans le fichier :
 
 ```
 <<<<<<< HEAD
@@ -59,7 +86,21 @@ version de l'autre
 >>>>>>> nom-de-branche
 ```
 
-Tu écris le bon résultat, tu **retires les trois marques**, tu testes, puis tu valides.
+| Marque | Sens |
+|---|---|
+| `<<<<<<< HEAD` | début de la version de ta branche actuelle |
+| `=======` | séparation |
+| `>>>>>>>` | fin de la version qui arrive |
+
+Pour le résoudre :
+
+1. **comprendre** ce que voulait chaque changement ;
+2. écrire le bon résultat, parfois un mélange des deux ;
+3. **supprimer les trois marques** ;
+4. tester ;
+5. `git add` puis `git commit`.
+
+En cas de doute, demande à la personne qui a écrit l'autre version.
 
 <div class="jeu-quiz" data-id="pro1q3" data-bonne="2" data-oui="Oui : les deux personnes avaient une raison." data-non="L&#x27;autre version répondait aussi à un besoin.">
 <p><strong>À toi :</strong> que faire face à un conflit ?</p>
