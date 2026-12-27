@@ -43,7 +43,7 @@ nav:
     - "Mission 6. Rendre la monnaie": genie/monnaie.html
     - "Mission 7. L'étagère en désordre": genie/tri.html
     - Passerelle vers Python: passerelle.md
-  - Phases 0 et 1:
+  - "Python : S01 à S10":
     - "S01. Instructions et affichage": semaines/s01.md
     - "S02. Variables, saisie et types": semaines/s02.md
     - "S03. Conditions": semaines/s03.md
@@ -54,14 +54,14 @@ nav:
     - "S08. Fichiers et erreurs": semaines/s08.md
     - "S09. Tests, débogage et versions": semaines/s09.md
     - "S10. Projet de synthèse : gestionnaire de tâches": semaines/s10.md
-  - Phase 2 (JavaScript):
+  - "JavaScript : S11 à S16":
     - "S11. Nouvelle syntaxe, mêmes idées": semaines/s11.md
     - "S12. Tableaux et objets": semaines/s12.md
     - "S13. HTML et CSS essentiels": semaines/s13.md
     - "S14. Événements et interface": semaines/s14.md
     - "S15. Données et asynchrone": semaines/s15.md
     - "S16. Tests et publication": semaines/s16.md
-  - Phase 3 (Java et SQL):
+  - "Java, SQL, POO : S17 à S24":
     - "S17. Types et compilation": semaines/s17.md
     - "S18. Classes et objets": semaines/s18.md
     - "S19. Interfaces et composition": semaines/s19.md
@@ -72,14 +72,14 @@ nav:
     - "S22. Lire et réorganiser du code": semaines/s22.md
     - "S23. Bases de données et SQL": semaines/s23.md
     - "S24. Projet de synthèse : la bibliothèque": semaines/s24.md
-  - Phase 4 (autres logiques):
+  - "Autres logiques : S25 à S30":
     - "S25. SQL avancé": semaines/s25.md
     - "S26. Programmation fonctionnelle": semaines/s26.md
     - "S27. C : mémoire et pointeurs": semaines/s27.md
     - "S28. Algorithmes et coût": semaines/s28.md
     - "S29. Réseau : client et serveur": semaines/s29.md
     - "S30. Sécurité de base": semaines/s30.md
-  - Phase 5 (autonomie):
+  - "Autonomie : S31 à S38":
     - "S31. Choisir un langage et lire sa documentation": semaines/s31.md
     - "S32. Six programmes de découverte": semaines/s32.md
     - "S33. Cahier des charges": semaines/s33.md
