@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le génie : Mission 6 : rendre la monnaie</title>
+<link rel="stylesheet" href="genie.css">
+</head>
+<body>
+<p><a href="../">Retour au parcours</a></p>
+<h1>Mission 6 : rendre la monnaie</h1>
+<p>Le génie tient la caisse. Il a des billets de 10 et de 5, des pièces de 2 et de 1. Il doit rendre la somme exacte avec <strong>le moins de billets et de pièces possible</strong>.</p><p>À chaque tour, il relit tes étapes depuis le début et fait <strong>seulement la première</strong> qui s'applique.</p>
+<p>Le génie fait exactement ce que tu écris, dans l'ordre. Chaque condition est vérifiée au moment où il arrive dessus.</p>
+<label for="libre">Écris d'abord ta consigne avec tes mots (le génie ne la lit pas).</label>
+<textarea id="libre" rows="4"></textarea>
+<div id="regles"></div>
+<button id="lancer">Au travail, génie</button>
+<div id="resultat" aria-live="polite" tabindex="-1"></div>
+<script id="moteur">
+class Echec extends Error {}
+const exiger = (c, m) => { if (!c) throw new Echec(m); };
+function passer(situations, regles) {
+  const reussies = [];
+  for (const s of situations) {
+    const recit = [];
+    try { s.jouer(regles, recit); }
+    catch (e) {
+      if (!(e instanceof Echec)) throw e;
+      return {reussies, echec: {nom: s.nom, recit, message: e.message}};
+    }
+    reussies.push(s.nom);
+  }
+  return {reussies, echec: null};
+}
+
+const ACTIONS = {d10:"donner un billet de 10", d5:"donner un billet de 5", d2:"donner une pièce de 2", d1:"donner une pièce de 1", fini:"m'arrêter"};
+function rendre(regles, recit, somme) {
+  let reste = somme, donnes = 0;
+  recit.push("Je dois rendre " + somme + " euros.");
+  for (let tour = 0; tour < 300; tour++) {
+    let agi = false;
+    for (const e of regles.boucle) {
+      const vrai = e.si === "toujours" || (e.si === "zero" ? reste === 0 : reste >= Number(e.si.slice(1)));
+      if (!vrai) continue;
+      agi = true;
+      recit.push("Je fais ceci : " + ACTIONS[e.action] + ".");
+      if (e.action === "fini") { exiger(reste === 0, "Je m'arrête alors qu'il manque " + reste + " euros au client."); return donnes; }
+      const v = Number(e.action.slice(1));
+      exiger(v <= reste, "Je donne " + v + " euros alors qu'il ne reste que " + reste + " à rendre. Le patron paie la différence.");
+      reste -= v; donnes++;
+      break;
+    }
+    exiger(agi, "Aucune étape ne s'applique, et tu ne m'as pas dit de m'arrêter. Je reste figé.");
+  }
+  throw new Echec("Je répète sans jamais m'arrêter.");
+}
+const minimum = s => { let n = 0; for (const v of [10, 5, 2, 1]) { n += Math.floor(s / v); s %= v; } return n; };
+const cas = (nom, somme) => ({nom, jouer: (r, recit) => { const n = rendre(r, recit, somme); exiger(n <= minimum(somme), "J'ai donné " + n + " billets et pièces là où " + minimum(somme) + " suffisaient. La caisse se vide de sa petite monnaie."); }});
+const SITUATIONS = [cas("Un euro", 1), cas("Rien à rendre", 0), cas("Trois euros", 3), cas("Huit euros", 8), cas("Dix-huit euros", 18), cas("Une grosse somme", 997)];
+const MISSION = {
+  cle: "genie-monnaie",
+  evenements: {boucle: "Répète, jusqu'à ce que tu t'arrêtes"},
+  conditions: {boucle: {toujours:"toujours", zero:"s'il ne reste rien à rendre", m10:"s'il reste au moins 10", m5:"s'il reste au moins 5", m2:"s'il reste au moins 2", m1:"s'il reste au moins 1"}},
+  actions: {boucle: ACTIONS},
+  eprouver: r => passer(SITUATIONS, r),
+  bilan: "Prendre d'abord la plus grande valeur possible, puis recommencer : c'est un algorithme dit glouton. Il convient à ces valeurs-ci, pas forcément à toutes."
+};
+</script>
+<script src="genie.js"></script>
+</body>
+</html>
