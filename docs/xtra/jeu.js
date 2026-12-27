@@ -115,6 +115,8 @@
       monde(w[0], w[1], faites(w[2], w[3]) + (java && objetsFait() ? 1 : 0), w[3] - w[2] + 1 + (java ? 1 : 0), cible, i + 2);
     });
     z.append(carte);
+    var poo = el("a", "jeu-cta", "La POO : programmation orientée objet" + (objetsFait() ? " (terminée)" : " (semaine 19 bis)"));
+    poo.href = racine + suiteObjets(); z.append(poo);
     var du = aRevoir().length;
     if (du) { var rv = el("a", "jeu-cta", "Réviser : " + du + " question(s)"); rv.href = racine + "reviser/"; z.append(rv); }
     var att = el("a", "jeu-cta", "Mon attestation"); att.href = racine + "attestation/"; z.append(att);
