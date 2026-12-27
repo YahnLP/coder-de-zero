@@ -1,4 +1,4 @@
-# Semaine 19 bis : les objets
+# La programmation orientée objet (POO)
 
 **Objectif.** Regrouper des données et des actions dans des objets, et savoir quand hériter ou assembler. Semaine obligatoire, entre la [semaine 19](../semaines/s19.md) et la [semaine 20](../semaines/s20.md).
 
