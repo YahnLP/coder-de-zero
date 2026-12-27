@@ -56,3 +56,23 @@
 .jeu-certificat td,.jeu-certificat th{padding:.3rem .5rem;border-bottom:1px solid rgba(127,127,127,.35)}
 .jeu-nom{font-size:1.4rem;font-weight:800}
 @media print{.md-header,.md-footer,.md-sidebar,.md-tabs,.jeu-sans-impression,#jeu-toasts,.md-content__inner>h1,.md-content__inner>p{display:none!important}}
+
+.atelier{margin:.6rem 0 1rem}
+.atelier select,.atelier textarea{font:inherit;width:100%;padding:.4rem;border:1px solid var(--md-default-fg-color--lighter);border-radius:.4rem;background:var(--md-default-bg-color);color:var(--md-default-fg-color)}
+.atelier textarea{font-family:var(--md-code-font-family,monospace)}
+.atelier-editeur{border:1px solid var(--md-default-fg-color--lighter);border-radius:.4rem;overflow:hidden;background:#fff;color:#111;margin:.4rem 0}
+.atelier-editeur .cm-editor{font-size:16px;max-height:24rem}
+.atelier-editeur .cm-content{min-height:8rem}
+.atelier-ligne{background:#ffe08a}
+.atelier-barre{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0}
+.atelier-barre .jeu-bouton{margin:0}
+.atelier .jeu-bouton:disabled{opacity:.5}
+.atelier-juste{font-weight:700;color:#0a8f6c}
+.atelier-faux{font-weight:700;color:#d43f3f}
+.atelier-retour pre,.atelier-trace pre{white-space:pre-wrap;background:var(--md-code-bg-color);padding:.5rem;border-radius:.4rem;margin:.2rem 0 .6rem}
+.atelier-explication{white-space:pre-line}
+.atelier-trace table{width:100%;border-collapse:collapse;margin:.3rem 0}
+.atelier-trace caption{text-align:left;font-weight:700}
+.atelier-trace th,.atelier-trace td{border:1px solid var(--md-default-fg-color--lightest);padding:.2rem .5rem;text-align:left;font-family:var(--md-code-font-family,monospace);word-break:break-all}
+.atelier .jeu-bouton.atelier-principal{background:#0a8f6c;border-color:#0a8f6c;color:#fff}
+.atelier .jeu-bouton{padding:.3rem .8rem}

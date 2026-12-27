@@ -1,10 +1,19 @@
 # Démarrer
 
-Les missions du génie se jouent dans le navigateur. L'installation ci-dessous sert à partir de la semaine 1.
+**Tu peux commencer sans rien installer.** Sous chaque exercice en Python, JavaScript ou SQL, le bouton « Coder ici, dans la page » ouvre un éditeur.
 
-Il suffit d'un ordinateur (Windows, macOS ou Linux). Aucune connaissance préalable.
+| Bouton | Ce qu'il fait |
+|---|---|
+| Vérifier | lance les tests et valide l'exercice |
+| Pas à pas | déroule un programme Python ligne par ligne, avec ses variables |
+| Recommencer | revient au programme de départ |
+| Télécharger | enregistre ton fichier sur ton appareil |
 
-**Il faut un ordinateur pour coder.** Les missions et les leçons se lisent sur téléphone, pas les exercices.
+Ton code reste dans le navigateur de cet appareil. Le premier lancement de Python télécharge plusieurs mégaoctets.
+
+## Sur ton ordinateur
+
+Savoir installer un langage et lancer un programme fait partie du métier : fais-le pendant les premières semaines. C'est **obligatoire** pour Java (semaine 17) et C. La suite demande un ordinateur sous Windows, macOS ou Linux.
 
 ### 1. Installer Python
 

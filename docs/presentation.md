@@ -40,7 +40,7 @@ Tu seras souvent bloqué. C'est une partie normale du métier, pas le signe que 
 
 ## Ce qu'il te faut
 
-- Un ordinateur (Windows, macOS ou Linux). Les missions se jouent dans le navigateur ; les installations viennent ensuite ([page Démarrer](demarrer.md)).
+- Un ordinateur (Windows, macOS ou Linux). Les missions se jouent dans le navigateur ; les exercices Python, JavaScript et SQL aussi. Les installations viennent ensuite ([page Démarrer](demarrer.md)).
 - Une connexion pour télécharger les outils et lire les documentations, souvent en anglais.
 - Personne d'autre n'est nécessaire : les exercices et l'épreuve finale se vérifient seul. Un binôme ou un formateur est un plus.
 
@@ -59,3 +59,7 @@ Tu ne seras pas expert de chaque langage rencontré : l'expérience vient avec l
 
 !!! warning "Durées à valider"
     Ces durées sont des estimations : aucun apprenant n'a encore suivi le parcours.
+
+## Logiciels libres utilisés
+
+La page de code repose sur [Pyodide](https://github.com/pyodide/pyodide) (MPL 2.0), [CodeMirror](https://github.com/codemirror/dev) (MIT) et [friendly-traceback](https://github.com/friendly-traceback/friendly-traceback) (MIT) avec ses dépendances stack_data, executing, asttokens et pure_eval (MIT).

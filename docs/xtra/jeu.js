@@ -8,7 +8,11 @@
   var NIVEAUX = [[0,"Curieux"],[200,"Apprenti"],[600,"Bricoleur"],[1200,"Bâtisseur"],[2200,"Artisan du code"],[3500,"Développeur"],[5000,"Polyglotte"],[6500,"Autonome"]];
   function lire(c) { try { return localStorage.getItem(c); } catch (e) { return null; } }
   function ecrire(c, v) { try { localStorage.setItem(c, v); } catch (e) {} }
-  var etat = {quiz: {}, ex: {}, sem: {}, jours: [], attaques: {}, tenace: false, chaine: [], nom: ""};
+  var etat = {quiz: {}, rev: {}, ex: {}, sem: {}, jours: [], attaques: {}, tenace: false, chaine: [], nom: ""};
+  // Révisions espacées : une question réussie revient après 1, 3, 7, 21 puis 60 jours
+  var DELAIS = [1, 3, 7, 21, 60];
+  function programmer(id, rang) { etat.rev[id] = {n: rang, d: Date.now() + DELAIS[rang] * 86400000}; }
+  function aRevoir() { return Object.keys(etat.quiz).filter(function (id) { return !etat.rev[id] || etat.rev[id].d <= Date.now(); }); }
   try { Object.assign(etat, JSON.parse(lire("cdz")) || {}); } catch (e) {}
   function sauver() { ecrire("cdz", JSON.stringify(etat)); }
   function jour() { var d = new Date().toLocaleDateString("fr-CA"); if (etat.jours.indexOf(d) < 0) etat.jours.push(d); }
@@ -111,6 +115,8 @@
       monde(w[0], w[1], faites(w[2], w[3]) + (java && objetsFait() ? 1 : 0), w[3] - w[2] + 1 + (java ? 1 : 0), cible, i + 2);
     });
     z.append(carte);
+    var du = aRevoir().length;
+    if (du) { var rv = el("a", "jeu-cta", "Réviser : " + du + " question(s)"); rv.href = racine + "reviser/"; z.append(rv); }
     var att = el("a", "jeu-cta", "Mon attestation"); att.href = racine + "attestation/"; z.append(att);
     z.append(el("h2", "", "Tes badges"));
     var g = el("div", "jeu-badges");
@@ -148,7 +154,7 @@
           q.querySelectorAll("button[data-choix]").forEach(function (x) { x.classList.remove("juste", "faux"); });
           b.classList.add(bon ? "juste" : "faux");
           retour.textContent = bon ? q.dataset.oui : q.dataset.non + " Essaie encore.";
-          if (bon && !etat.quiz[q.dataset.id]) gagner(function () { etat.quiz[q.dataset.id] = 1; });
+          if (bon && !etat.quiz[q.dataset.id]) gagner(function () { etat.quiz[q.dataset.id] = 1; programmer(q.dataset.id, 0); });
           maj();
         };
       });
@@ -157,6 +163,7 @@
     liste[liste.length - 1].after(tout);
     maj();
   }
+  window.Jeu = {valider: function () {}};
   // Page d'une semaine : explications, onglets, boutons de réussite
   function semaine(n, module) {
     var art = document.querySelector(".md-content__inner"), h1 = art && art.querySelector("h1");
@@ -175,12 +182,18 @@
       var zone = el("div", "jeu-valider"), champ = el("input"), ok = el("button", "jeu-bouton", "Valider mon code"), msg = el("p");
       var dossier = module || cle;
       champ.type = "text"; champ.placeholder = "CDZ-..."; champ.setAttribute("aria-label", "Code du correcteur"); ok.type = "button";
-      msg.textContent = n === 38 ? "Vérifie ton sujet avec la commande indiquée, puis colle ici le code affiché." : "Lance python verifier.py " + dossier + ", puis colle ici le code affiché.";
+      msg.textContent = n === 38 ? "Vérifie ton sujet avec la commande indiquée, puis colle ici le code affiché." : "Les exercices réussis dans la page se valident seuls. Si tu codes sur ton ordinateur, lance python verifier.py " + dossier + " puis colle ici le code.";
       var statuts = function () {
         art.querySelectorAll(".jeu-statut").forEach(function (s) {
           var fait = !!etat.ex[s.dataset.ex]; s.classList.toggle("fait", fait);
           s.textContent = fait ? "Exercice validé par le correcteur" : "Pas encore validé (+20 XP)";
         });
+      };
+      window.Jeu.valider = function (d, numero, total) {
+        var id = d + "/ex" + numero;
+        if (etat.ex[id]) return;
+        gagner(function () { etat.ex[id] = 1; window.Sceau.ajouter(etat.chaine, "code", d, window.Sceau.creerCode(d, Math.pow(2, numero - 1), total)); });
+        statuts();
       };
       ok.onclick = function () {
         var c = window.Sceau.lireCode(champ.value);
@@ -269,6 +282,42 @@
     function maj() { b.textContent = etat.passerelle ? "Passerelle terminée" : "J'ai terminé la passerelle"; b.classList.toggle("fait", !!etat.passerelle); a.hidden = !etat.passerelle; }
     b.onclick = function () { etat.passerelle = true; jour(); sauver(); maj(); };
     maj(); art.append(b, a);
+  }
+  // Page de révision : les questions reviennent, tirées des leçons
+  function reviser() {
+    var z = document.getElementById("revisions");
+    if (!z) return;
+    var file = aRevoir().sort(function () { return Math.random() - .5; }).slice(0, 10), pages = {};
+    function charger(id) {
+      var s = id.match(/^s(\d\d)/), url = racine + (s ? "semaines/s" + s[1] + "/" : "modules/objets/");
+      pages[url] = pages[url] || fetch(url).then(function (r) { return r.text(); }).then(function (t) { return new DOMParser().parseFromString(t, "text/html"); });
+      return pages[url].then(function (d) { return d.querySelector('.jeu-quiz[data-id="' + id + '"]'); });
+    }
+    function suivante() {
+      var id = file.shift();
+      if (!id) { z.replaceChildren(el("p", "", "Rien d'autre à revoir aujourd'hui. Reviens dans quelques jours.")); return; }
+      charger(id).then(function (modele) {
+        if (!modele) return suivante();
+        var q = document.importNode(modele, true), retour = q.querySelector(".jeu-retour"), faute = false;
+        var suite = el("button", "jeu-bouton", "Question suivante"); suite.type = "button"; suite.hidden = true; suite.onclick = suivante;
+        var choix = Array.from(q.querySelectorAll("button[data-choix]")).sort(function () { return Math.random() - .5; });
+        choix.forEach(function (b) {
+          b.classList.remove("juste", "faux"); q.insertBefore(b, retour);
+          b.onclick = function () {
+            var bon = b.dataset.choix === q.dataset.bonne;
+            b.classList.add(bon ? "juste" : "faux");
+            retour.textContent = bon ? q.dataset.oui : q.dataset.non + " Essaie encore.";
+            if (!bon) { faute = true; return; }
+            // Une erreur ramène la question au début de la série
+            programmer(id, faute || !etat.rev[id] ? 0 : Math.min(etat.rev[id].n + 1, DELAIS.length - 1)); jour(); sauver();
+            suite.hidden = false; choix.forEach(function (c) { c.disabled = true; });
+          };
+        });
+        retour.textContent = "";
+        z.replaceChildren(q, suite);
+      }, function () { z.replaceChildren(el("p", "", "Impossible de charger la question : vérifie ta connexion.")); });
+    }
+    suivante();
   }
   // Épreuve finale : tirer un sujet dans un langage pas encore connu
   function tirage() {
@@ -423,6 +472,7 @@
     if (/modules\/objets(\/|\.html)/.test(location.pathname)) semaine(19, "objets");
     peindre();
     tirage();
+    reviser();
     attestation();
     verification();
   }
