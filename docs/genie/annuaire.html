@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le génie : Mission 3 : un nom parmi un million</title>
+<link rel="stylesheet" href="genie.css">
+</head>
+<body>
+<p><a href="../">Retour au parcours</a></p>
+<h1>Mission 3 : un nom parmi un million</h1>
+<p>Le génie cherche un nom dans un annuaire <strong>classé par ordre alphabétique</strong>, un nom par page. Il n'a de patience que pour 25 pages.</p>
+<p>Le génie fait exactement ce que tu écris, dans l'ordre. Chaque condition est vérifiée au moment où il arrive dessus.</p>
+<label for="libre">Écris d'abord ta consigne avec tes mots (le génie ne la lit pas).</label>
+<textarea id="libre" rows="4"></textarea>
+<div id="regles"></div>
+<button id="lancer">Au travail, génie</button>
+<div id="resultat" aria-live="polite" tabindex="-1"></div>
+<script id="moteur">
+class Echec extends Error {}
+const exiger = (c, m) => { if (!c) throw new Echec(m); };
+function passer(situations, regles) {
+  const reussies = [];
+  for (const s of situations) {
+    const recit = [];
+    try { s.jouer(regles, recit); }
+    catch (e) {
+      if (!(e instanceof Echec)) throw e;
+      return {reussies, echec: {nom: s.nom, recit, message: e.message}};
+    }
+    reussies.push(s.nom);
+  }
+  return {reussies, echec: null};
+}
+
+const ACTIONS = {premiere:"ouvrir la première page restante", milieu:"ouvrir la page du milieu des pages restantes", trouve:"annoncer : je l'ai trouvé", absent:"annoncer : il n'est pas dans l'annuaire", page:"barrer cette page et toutes celles d'avant", suite:"barrer cette page et toutes celles d'après"};
+// Annuaire trié : la page i porte le nom de rang 2*i ; un rang impair est un nom absent.
+function chercher(regles, recit, pages, cherche) {
+  let debut = 0, fin = pages - 1, vue = null, ouvertures = 0;
+  for (let tour = 0; tour < 100; tour++) {
+    const avant = [debut, fin, ouvertures].join();
+    for (const e of regles.boucle) {
+      const nom = vue === null ? null : 2 * vue;
+      const vrai = {toujours: true, egal: nom === cherche, plusTot: nom !== null && nom < cherche, plusTard: nom !== null && nom > cherche, vide: debut > fin}[e.si];
+      if (!vrai) continue;
+      recit.push("Je fais ceci : " + ACTIONS[e.action] + ".");
+      if (e.action === "premiere" || e.action === "milieu") {
+        exiger(debut <= fin, "Il ne reste aucune page à ouvrir, et tu ne m'as pas dit quoi faire.");
+        vue = e.action === "premiere" ? debut : Math.floor((debut + fin) / 2);
+        ouvertures++;
+        exiger(ouvertures <= 25, "J'ai ouvert 25 pages sur " + pages.toLocaleString("fr") + " et j'abandonne. Il y a sûrement plus malin que de les feuilleter.");
+        recit.push("Page " + (vue + 1).toLocaleString("fr") + " : le nom vient " + (2 * vue === cherche ? "exactement : c'est lui" : 2 * vue < cherche ? "avant le nom cherché" : "après le nom cherché") + ".");
+      } else if (e.action === "trouve") {
+        exiger(vue !== null && 2 * vue === cherche, "J'annonce une trouvaille, mais ce n'est pas le bon nom.");
+        return true;
+      } else if (e.action === "absent") {
+        exiger(cherche % 2 !== 0 || cherche < 0 || cherche >= 2 * pages, "J'annonce son absence alors qu'il est dans l'annuaire.");
+        return false;
+      } else {
+        exiger(vue !== null, "Barrer quelle page ? Je n'en ai ouvert aucune.");
+        if (e.action === "page") debut = Math.max(debut, vue + 1); else fin = Math.min(fin, vue - 1);
+      }
+    }
+    exiger([debut, fin, ouvertures].join() !== avant, "Je tourne en rond : un tour entier sans rien ouvrir, barrer ni annoncer.");
+  }
+  throw new Echec("Cent tours et toujours rien. Je tourne en rond.");
+}
+const cas = (nom, pages, cherche) => ({nom, jouer: (r, recit) => { recit.push("Annuaire de " + pages.toLocaleString("fr") + " pages."); chercher(r, recit, pages, cherche); }});
+const SITUATIONS = [
+  cas("Un petit annuaire", 5, 4),
+  cas("Le nom absent", 5, 5),
+  cas("Après tous les autres", 5, 99),
+  cas("Un million, au début", 1000000, 6),
+  cas("Un million, à la fin", 1000000, 1999998),
+  cas("Un million, quelque part", 1000000, 1234566),
+  cas("Un million, absent", 1000000, 777777)
+];
+const MISSION = {
+  cle: "genie-annuaire",
+  evenements: {boucle: "Répète, jusqu'à ce que tu aies annoncé quelque chose"},
+  conditions: {boucle: {toujours:"toujours", egal:"si le nom lu est celui que je cherche", plusTot:"si le nom lu vient avant celui que je cherche", plusTard:"si le nom lu vient après celui que je cherche", vide:"s'il ne reste aucune page"}},
+  actions: {boucle: ACTIONS},
+  eprouver: r => passer(SITUATIONS, r),
+  bilan: "Au plus une vingtaine de pages sur un million : tu viens de découvrir la recherche dichotomique, un algorithme."
+};
+</script>
+<script src="genie.js"></script>
+</body>
+</html>

@@ -16,7 +16,11 @@ markdown_extensions:
 nav:
   - Accueil: index.md
   - Démarrer: demarrer.md
-  - "Essai : le génie": genie/bibliotheque.html
+  - "Avant le code : le génie":
+    - "Mission 1. La bibliothèque": genie/bibliotheque.html
+    - "Mission 2. Le portier": genie/portier.html
+    - "Mission 3. Un nom parmi un million": genie/annuaire.html
+    - "Mission 4. Le client change d'avis": genie/changement.html
   - Phases 0 et 1:
     - "S01. Instructions et affichage": semaines/s01.md
     - "S02. Variables, saisie et types": semaines/s02.md

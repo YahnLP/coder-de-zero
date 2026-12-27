@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le génie : Mission 2 : le portier du concert</title>
+<link rel="stylesheet" href="genie.css">
+</head>
+<body>
+<p><a href="../">Retour au parcours</a></p>
+<h1>Mission 2 : le portier du concert</h1>
+<p>Le génie garde la porte. Il n'a aucune mémoire, sauf son carnet et son compteur, et seulement si tu lui dis de s'en servir.</p>
+<p>Le génie fait exactement ce que tu écris, dans l'ordre. Chaque condition est vérifiée au moment où il arrive dessus.</p>
+<label for="libre">Écris d'abord ta consigne avec tes mots (le génie ne la lit pas).</label>
+<textarea id="libre" rows="4"></textarea>
+<div id="regles"></div>
+<button id="lancer">Au travail, génie</button>
+<div id="resultat" aria-live="polite" tabindex="-1"></div>
+<script id="moteur">
+class Echec extends Error {}
+const exiger = (c, m) => { if (!c) throw new Echec(m); };
+function passer(situations, regles) {
+  const reussies = [];
+  for (const s of situations) {
+    const recit = [];
+    try { s.jouer(regles, recit); }
+    catch (e) {
+      if (!(e instanceof Echec)) throw e;
+      return {reussies, echec: {nom: s.nom, recit, message: e.message}};
+    }
+    reussies.push(s.nom);
+  }
+  return {reussies, echec: null};
+}
+
+// personne : [nom, numéro de billet ou null, invitée ?]
+function soiree(regles, recit, places, file) {
+  const carnet = new Set(), entres = [];
+  let compteur = 0;
+  for (const [nom, billet, invite] of file) {
+    recit.push(nom + (billet ? " présente le billet " + billet + "." : " arrive sans billet."));
+    for (const e of regles.porte) {
+      const vrai = {toujours: true, sansBillet: !billet, dejaNote: billet && carnet.has(billet), pleine: compteur >= places, invite: !!invite}[e.si];
+      if (!vrai) continue;
+      recit.push("Je fais ceci : " + ACTIONS[e.action] + ".");
+      if (e.action === "noter") { exiger(billet, "Noter quel numéro ? Cette personne n'a pas de billet."); carnet.add(billet); }
+      else if (e.action === "compter") compteur++;
+      else { if (e.action === "entrer") entres.push(nom); break; }
+    }
+  }
+  return entres;
+}
+const ACTIONS = {renvoyer:"renvoyer la personne et passer à la suivante", noter:"noter le numéro du billet dans mon carnet", compter:"ajouter 1 à mon compteur", entrer:"laisser entrer la personne et passer à la suivante"};
+function attendu(regles, recit, places, file, noms, message) {
+  const entres = soiree(regles, recit, places, file);
+  const trop = entres.filter(n => !noms.includes(n)), manque = noms.filter(n => !entres.includes(n));
+  exiger(!trop.length, message + " Sont entrés à tort : " + trop.join(", ") + ".");
+  exiger(!manque.length, message + " Restés dehors : " + manque.join(", ") + ".");
+}
+const cas = (nom, places, file, noms, message) => ({nom, jouer: (r, recit) => attendu(r, recit, places, file, noms, message)});
+const SITUATIONS = [
+  cas("Un billet valable", 3, [["Ada", 1]], ["Ada"], "Un billet en règle doit suffire."),
+  cas("Sans billet", 3, [["Bob", null]], [], "Le concert n'est pas gratuit."),
+  cas("La photocopie", 9, [["Ada", 1], ["Zed", 1]], ["Ada"], "Un même billet ne sert qu'une fois."),
+  cas("La salle est petite", 2, [["Ada", 1], ["Bob", 2], ["Cyd", 3]], ["Ada", "Bob"], "La salle a 2 places."),
+  cas("Les refusés ne prennent pas de place", 2, [["Ada", 1], ["Zed", 1], ["Yan", null], ["Bob", 2]], ["Ada", "Bob"], "La salle a 2 places et les refusés sont dehors.")
+];
+const MISSION = {
+  cle: "genie-portier",
+  evenements: {porte: "Pour chaque personne qui se présente"},
+  conditions: {porte: {toujours:"toujours", sansBillet:"si la personne n'a pas de billet", dejaNote:"si le numéro de son billet est dans mon carnet", pleine:"si la salle est pleine"}},
+  actions: {porte: ACTIONS},
+  eprouver: r => passer(SITUATIONS, r),
+  bilan: "Ton génie se souvient (le carnet, le compteur) et décide. Tu viens de gérer un état."
+};
+</script>
+<script src="genie.js"></script>
+</body>
+</html>
