@@ -36,5 +36,35 @@
    "entree": "0",
    "sortie": "pair"
   }
+ ],
+ "ex4": [
+  {
+   "entree": "2",
+   "sortie": "2\n4\n6\n8\n10\n12\n14\n16\n18\n20"
+  }
+ ],
+ "ex5": [
+  {
+   "entree": "2024",
+   "sortie": "oui"
+  },
+  {
+   "entree": "1900",
+   "sortie": "non"
+  },
+  {
+   "entree": "2000",
+   "sortie": "oui"
+  }
+ ],
+ "ex6": [
+  {
+   "entree": "5\n7\n0",
+   "sortie": "12"
+  },
+  {
+   "entree": "0",
+   "sortie": "0"
+  }
  ]
 }

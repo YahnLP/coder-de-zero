@@ -20,5 +20,27 @@
    "entree": "vis 5\nclou 2\nvis -1\nfin",
    "sortie": "clou 2\nvis 4"
   }
+ ],
+ "ex4": [
+  {
+   "entree": "a b a c b",
+   "sortie": "a b c"
+  }
+ ],
+ "ex5": [
+  {
+   "entree": "10 11",
+   "sortie": "10.5"
+  },
+  {
+   "entree": "4",
+   "sortie": "4.0"
+  }
+ ],
+ "ex6": [
+  {
+   "entree": "Ada 36\nBob 41\nfin",
+   "sortie": "Bob"
+  }
  ]
 }

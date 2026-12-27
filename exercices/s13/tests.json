@@ -20,5 +20,27 @@
    "entree": "<b>a & b</b>",
    "sortie": "&lt;b&gt;a &amp; b&lt;/b&gt;"
   }
+ ],
+ "ex4": [
+  {
+   "entree": "page.html\nAccueil",
+   "sortie": "<a href=\"page.html\">Accueil</a>"
+  }
+ ],
+ "ex5": [
+  {
+   "entree": "Ada 15\nfin",
+   "sortie": "<tr><td>Ada</td><td>15</td></tr>"
+  }
+ ],
+ "ex6": [
+  {
+   "entree": "!Feu",
+   "sortie": "<p class=\"alerte\">Feu</p>"
+  },
+  {
+   "entree": "Bonjour",
+   "sortie": "<p>Bonjour</p>"
+  }
  ]
 }
