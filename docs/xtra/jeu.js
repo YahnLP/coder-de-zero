@@ -7,16 +7,17 @@
   var NIVEAUX = [[0,"Curieux"],[200,"Apprenti"],[600,"Bricoleur"],[1200,"Bâtisseur"],[2200,"Artisan du code"],[3500,"Développeur"],[5000,"Polyglotte"],[6500,"Autonome"]];
   function lire(c) { try { return localStorage.getItem(c); } catch (e) { return null; } }
   function ecrire(c, v) { try { localStorage.setItem(c, v); } catch (e) {} }
-  var etat = {ex: {}, sem: {}, jours: [], attaques: {}, tenace: false};
+  var etat = {quiz: {}, ex: {}, sem: {}, jours: [], attaques: {}, tenace: false};
   try { Object.assign(etat, JSON.parse(lire("cdz")) || {}); } catch (e) {}
   function sauver() { ecrire("cdz", JSON.stringify(etat)); }
   function jour() { var d = new Date().toLocaleDateString("fr-CA"); if (etat.jours.indexOf(d) < 0) etat.jours.push(d); }
   var num = function (n) { return "s" + String(n).padStart(2, "0"); };
-  var validee = function (n) { return etat.sem[num(n)] >= 12; };
+  var seuil = function (n) { return n <= 24 ? 14 : 12; };
+  var validee = function (n) { return etat.sem[num(n)] >= seuil(n); };
   var faites = function (a, b) { var k = 0; for (var i = a; i <= b; i++) if (validee(i)) k++; return k; };
   var missions = function () { return CLES.filter(function (m) { return lire(m[0] + "-reussi") === "oui"; }).length; };
   var nbEx = function () { return Object.keys(etat.ex).length; };
-  var xp = function () { return missions() * 100 + nbEx() * 20 + faites(1, 38) * 50; };
+  var xp = function () { return Object.keys(etat.quiz).length * 5 + missions() * 100 + nbEx() * 20 + faites(1, 38) * 50; };
   function niveau() {
     var x = xp(), i = 0;
     while (i + 1 < NIVEAUX.length && x >= NIVEAUX[i + 1][0]) i++;
@@ -105,6 +106,39 @@
     });
     z.append(g);
   }
+  // Leçon en petites étapes : une question ouvre la suivante
+  function etapes(art) {
+    var liste = Array.from(art.querySelectorAll(".jeu-etape"));
+    if (!liste.length) return;
+    var tout = el("button", "jeu-bouton", "Afficher toute la leçon"); tout.type = "button";
+    function maj() {
+      var ouvert = true;
+      liste.forEach(function (e) {
+        var q = e.querySelector(".jeu-quiz");
+        e.hidden = !ouvert;
+        if (q && !etat.quiz[q.dataset.id]) ouvert = false;
+      });
+      tout.hidden = !liste.some(function (e) { return e.hidden; });
+    }
+    liste.forEach(function (e, i) {
+      e.prepend(el("small", "jeu-num", "Étape " + (i + 1) + " sur " + liste.length));
+      var q = e.querySelector(".jeu-quiz"), retour = q.querySelector(".jeu-retour");
+      q.querySelectorAll("button").forEach(function (b) {
+        if (etat.quiz[q.dataset.id] && b.dataset.choix === q.dataset.bonne) b.classList.add("juste");
+        b.onclick = function () {
+          var bon = b.dataset.choix === q.dataset.bonne;
+          q.querySelectorAll("button").forEach(function (x) { x.classList.remove("juste", "faux"); });
+          b.classList.add(bon ? "juste" : "faux");
+          retour.textContent = bon ? q.dataset.oui : q.dataset.non + " Essaie encore.";
+          if (bon && !etat.quiz[q.dataset.id]) gagner(function () { etat.quiz[q.dataset.id] = 1; });
+          maj();
+        };
+      });
+    });
+    tout.onclick = function () { liste.forEach(function (e) { e.hidden = false; }); tout.hidden = true; };
+    liste[liste.length - 1].after(tout);
+    maj();
+  }
   // Page d'une semaine : explications, onglets, boutons de réussite
   function semaine(n) {
     var art = document.querySelector(".md-content__inner"), h1 = art && art.querySelector("h1");
@@ -119,6 +153,7 @@
       b.onclick = function () { gagner(function () { if (etat.ex[id]) delete etat.ex[id]; else etat.ex[id] = 1; }); maj(); };
       maj(); fin.after(b);
     });
+    etapes(art);
     var groupes = {}, ordre = [], courant = null;
     Array.from(art.children).forEach(function (e) {
       if (e.tagName === "H2") {
@@ -131,12 +166,12 @@
     function valider(parent) {
       var d = el("div", "jeu-valider"), l = el("label", "", "Ma note sur 20 "), c = el("input"), b = el("button", "jeu-bouton", "Valider la semaine (+50 XP)"), r = el("p");
       c.type = "number"; c.min = 0; c.max = 20; c.value = etat.sem[cle] === undefined ? "" : etat.sem[cle]; l.append(c); b.type = "button";
-      r.textContent = validee(n) ? "Semaine validée." : "Il faut au moins 12 sur 20.";
+      r.textContent = validee(n) ? "Semaine validée." : "Il faut au moins " + seuil(n) + " sur 20.";
       b.onclick = function () {
         var v = Number(c.value);
         if (c.value === "" || v < 0 || v > 20) { r.textContent = "Entre une note de 0 à 20."; return; }
         gagner(function () { etat.sem[cle] = v; });
-        r.textContent = v >= 12 ? "Semaine validée." : "Pas encore : revois ce qui bloque, puis reviens.";
+        r.textContent = v >= seuil(n) ? "Semaine validée." : "Pas encore : revois ce qui bloque, puis reviens.";
       };
       d.append(l, b, r); parent.append(d);
     }
