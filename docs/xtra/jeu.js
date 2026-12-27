@@ -186,7 +186,7 @@
       var zone = el("div", "jeu-valider"), champ = el("input"), ok = el("button", "jeu-bouton", "Valider mon code"), msg = el("p");
       var dossier = module || cle;
       champ.type = "text"; champ.placeholder = "CDZ-..."; champ.setAttribute("aria-label", "Code du correcteur"); ok.type = "button";
-      msg.textContent = n === 38 ? "Vérifie ton sujet avec la commande indiquée, puis colle ici le code affiché." : "Les exercices réussis dans la page se valident seuls. Si tu codes sur ton ordinateur, lance python verifier.py " + dossier + " puis colle ici le code.";
+      msg.textContent = n === 38 ? "Vérifie ton sujet avec la commande indiquée, puis colle ici le code affiché." : "Inutile si tu codes dans la page : la validation est automatique. Sur ordinateur, lance python verifier.py " + dossier + " puis colle ici le code affiché.";
       var statuts = function () {
         art.querySelectorAll(".jeu-statut").forEach(function (s) {
           var fait = !!etat.ex[s.dataset.ex]; s.classList.toggle("fait", fait);
@@ -211,8 +211,8 @@
         champ.value = ""; msg.textContent = nouveaux.length + " exercice(s) enregistré(s).";
         statuts();
       };
-      var titre = Array.from(art.querySelectorAll("h3")).find(function (h) { return /^Exercice/.test(h.textContent); });
-      zone.append(el("strong", "", "Valide tes exercices"), msg, champ, ok); titre.before(zone); statuts();
+      var tous = art.querySelectorAll(".jeu-statut");
+      zone.append(el("strong", "", "Tu as codé sur ton ordinateur ?"), msg, champ, ok); tous[tous.length - 1].after(zone); statuts();
     }
     var groupes = {}, ordre = [], courant = null;
     Array.from(art.children).forEach(function (e) {
