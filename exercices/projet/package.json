@@ -1,0 +1,6 @@
+{
+  "name": "ma-bibliotheque",
+  "private": true,
+  "scripts": { "start": "node serveur.js" },
+  "dependencies": { "express": "^5.0.0" }
+}

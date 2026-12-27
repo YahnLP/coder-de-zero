@@ -114,9 +114,33 @@ def essayer(nom, cas, ext):
 
 
 dossier = racine / a.dossier / a.semaine
+
+
+def essayer_etape(nom):
+    """Projet complet : un serveur est démarré et interrogé ; renvoie le message d'échec."""
+    try:
+        r = subprocess.run(["node", "--no-warnings", str(racine / "outils" / "projet" / "essai.js"), nom[2:], str(dossier)],
+                           capture_output=True, text=True, encoding="utf-8", timeout=60)
+    except FileNotFoundError:
+        return "node est introuvable : voir la page du projet"
+    except subprocess.TimeoutExpired:
+        return "le serveur ne répond pas (réponse oubliée ou boucle infinie ?)"
+    message = r.stderr.strip()
+    if "Cannot find module 'express'" in message or "Cannot find module 'jsdom'" in message:
+        return "lance d'abord « npm ci » à la racine du parcours"
+    return "" if r.returncode == 0 else (message.splitlines() or ["erreur"])[0]
+
+
 if any(dossier.glob("*.html")):
     sys.exit("Ces exercices se vérifient dans la page du module (bouton « Vérifier ») : ils ont besoin d'un navigateur.")
 for nom, cas in tous.items():
+    if a.semaine == "projet":
+        echec = essayer_etape(nom)
+        reussis += not echec
+        if not echec:
+            reussites.append(nom)
+        print(nom, "REUSSI" if not echec else "A REVOIR : " + echec)
+        continue
     versions = [e for e in LANGAGES if (dossier / (nom + "." + e)).is_file()] or ["py"]
     if a.commande:
         versions = [a.extension]
