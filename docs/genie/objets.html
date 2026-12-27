@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le génie : Mission bonus : la télécommande universelle</title>
+<link rel="stylesheet" href="genie.css">
+</head>
+<body>
+<h1>Mission bonus : la télécommande universelle</h1>
+<p>Tu veux un seul bouton « bonne nuit ». Le génie tient la télécommande, et la maison recevra bientôt <strong>des appareils que tu ne connais pas encore</strong>.</p>
+<p>Le génie fait exactement ce que tu écris, dans l'ordre. Chaque condition est vérifiée au moment où il arrive dessus.</p>
+<label for="libre">Écris d'abord ta consigne avec tes mots (le génie ne la lit pas).</label>
+<textarea id="libre" rows="4"></textarea>
+<div id="regles"></div>
+<button id="lancer">Au travail, génie</button>
+<div id="resultat" aria-live="polite" tabindex="-1"></div>
+<script id="moteur">
+class Echec extends Error {}
+const exiger = (c, m) => { if (!c) throw new Echec(m); };
+function passer(situations, regles) {
+  const reussies = [];
+  for (const s of situations) {
+    const recit = [];
+    try { s.jouer(regles, recit); }
+    catch (e) {
+      if (!(e instanceof Echec)) throw e;
+      return {reussies, echec: {nom: s.nom, recit, message: e.message}};
+    }
+    reussies.push(s.nom);
+  }
+  return {reussies, echec: null};
+}
+
+const GESTES = {lumiere:"couper la lumière", son:"couper le son", volet:"descendre le volet"};
+const ORDRE = {dire:"lui dire : « éteins-toi », à sa façon", ...GESTES};
+const Maj = s => s[0].toUpperCase() + s.slice(1);
+const NOMS = {lampe:"la lampe", radio:"la radio", volet:"le volet", ventilateur:"le ventilateur"};
+const PROPRE = {lampe:"lumiere", radio:"son", volet:"volet", ventilateur:"pales"};
+function geste(a, action, recit) {
+  const bon = PROPRE[a.type] === action;
+  exiger(bon, "Je veux " + GESTES[action] + " sur " + NOMS[a.type] + ". Il n'a pas ce bouton : je casse quelque chose.");
+  exiger(a.allume, Maj(NOMS[a.type]) + " est déjà dans l'état demandé : je recommence pour rien et je dérègle tout.");
+  a.allume = false;
+  recit.push(Maj(NOMS[a.type]) + " : c'est fait.");
+}
+function maison(regles, recit, types) {
+  const appareils = types.map(type => ({type, allume: true}));
+  for (const a of appareils) {
+    recit.push("Appareil suivant : " + NOMS[a.type] + ".");
+    for (const e of regles.telecommande) {
+      if (e.si !== "toujours" && e.si !== a.type) continue;
+      recit.push("La télécommande : " + ORDRE[e.action] + ".");
+      if (e.action !== "dire") { geste(a, e.action, recit); continue; }
+      if (a.type === "ventilateur") { exiger(a.allume, "Le ventilateur est déjà arrêté."); a.allume = false; recit.push("Le ventilateur sait quoi faire : il arrête ses pales."); continue; }
+      exiger(regles[a.type].length, Maj(NOMS[a.type]) + " reçoit « éteins-toi » mais ne sait pas ce que cela veut dire : tu ne lui as rien appris.");
+      for (const x of regles[a.type]) geste(a, x.action, recit);
+    }
+  }
+  const reste = appareils.filter(a => a.allume).map(a => NOMS[a.type]);
+  exiger(!reste.length, "Tu es couché, et ceci fonctionne toujours : " + reste.join(", ") + ".");
+}
+const cas = (nom, types) => ({nom, jouer: (r, recit) => maison(r, recit, types)});
+const SITUATIONS = [cas("Une lampe", ["lampe"]), cas("Une radio", ["radio"]), cas("Un volet", ["volet"]), cas("Deux lampes", ["lampe","lampe"]), cas("Toute la maison", ["radio","volet","lampe"]), cas("Un nouvel appareil, livré avec son mode d'emploi intégré", ["lampe","ventilateur"])];
+const seul = {toujours:"toujours"};
+const MISSION = {
+  cle: "genie-objets",
+  evenements: {telecommande:"Télécommande : pour chaque appareil", lampe:"Lampe : quand on me dit « éteins-toi »", radio:"Radio : quand on me dit « éteins-toi »", volet:"Volet : quand on me dit « éteins-toi »"},
+  conditions: {telecommande:{toujours:"toujours", lampe:"si c'est une lampe", radio:"si c'est une radio", volet:"si c'est un volet"}, lampe:seul, radio:seul, volet:seul},
+  actions: {telecommande:ORDRE, lampe:GESTES, radio:GESTES, volet:GESTES},
+  eprouver: r => passer(SITUATIONS, r),
+  bilan: "La télécommande donne le même ordre à tous, et chaque objet sait comment obéir : c'est le polymorphisme. Un nouvel appareil s'ajoute sans toucher à la télécommande."
+};
+</script>
+<script src="genie.js"></script>
+<script src="../xtra/textes.js"></script>
+<script src="../xtra/jeu.js"></script>
+</body>
+</html>

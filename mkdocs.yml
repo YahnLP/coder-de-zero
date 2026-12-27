@@ -69,6 +69,9 @@ nav:
     - "S22. Lire et réorganiser du code": semaines/s22.md
     - "S23. Bases de données et SQL": semaines/s23.md
     - "S24. Projet de synthèse : la bibliothèque": semaines/s24.md
+  - "Module bonus : les objets":
+    - "Mission bonus. La télécommande": genie/objets.html
+    - Leçon et exercices: modules/objets.md
   - Phase 4 (autres logiques):
     - "S25. SQL avancé": semaines/s25.md
     - "S26. Programmation fonctionnelle": semaines/s26.md

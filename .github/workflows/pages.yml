@@ -23,7 +23,7 @@ jobs:
           distribution: temurin
           java-version: "21"
       - run: pip install mkdocs-material
-      - run: for s in exercices/s* exercices/passerelle; do python verifier.py "${s##*/}" --dossier corriges; done
+      - run: for s in exercices/s* exercices/passerelle exercices/objets; do python verifier.py "${s##*/}" --dossier corriges; done
       - run: python verifier.py entrainement --dossier corriges --commande "go run {}" --extension go
       - run: mkdocs build --strict
       - uses: actions/upload-pages-artifact@v3
