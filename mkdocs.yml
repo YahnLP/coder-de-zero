@@ -89,12 +89,10 @@ nav:
     - "S37. Publication et documentation": semaines/s37.md
     - "S38. Épreuve finale": semaines/s38.md
     - Entraînement final: entrainement-final.md
-  - "Prêt pour l'entreprise":
-    - Vue d'ensemble: metiers.md
+  - "Pratiques d'équipe":
     - Git en équipe: modules/pro1.md
     - Relire du code: modules/pro2.md
     - Répondre à un ticket: modules/pro3.md
-    - Décrocher l'entretien: modules/pro4.md
   - Réviser: reviser.md
   - "Attestation":
     - Mon attestation: attestation.md

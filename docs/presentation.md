@@ -60,10 +60,6 @@ Tu ne seras pas expert de chaque langage rencontré : l'expérience vient avec l
 !!! warning "Durées à valider"
     Ces durées sont des estimations : aucun apprenant n'a encore suivi le parcours.
 
-## Vers l'emploi
-
-Quatre modules [Prêt pour l'entreprise](metiers.md) complètent le code : Git en équipe, relecture, tickets et entretien.
-
 ## Logiciels libres utilisés
 
 La page de code repose sur [Pyodide](https://github.com/pyodide/pyodide) (MPL 2.0), [CodeMirror](https://github.com/codemirror/dev) (MIT) et [friendly-traceback](https://github.com/friendly-traceback/friendly-traceback) (MIT) avec ses dépendances stack_data, executing, asttokens et pure_eval (MIT).
