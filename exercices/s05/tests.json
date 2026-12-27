@@ -32,5 +32,43 @@
    "entree": "0",
    "sortie": "pair"
   }
+ ],
+ "ex4": [
+  {
+   "entree": "1\n5\n3",
+   "sortie": "5"
+  },
+  {
+   "entree": "9\n2\n9",
+   "sortie": "9"
+  }
+ ],
+ "ex5": [
+  {
+   "entree": "2",
+   "sortie": "oui"
+  },
+  {
+   "entree": "9",
+   "sortie": "non"
+  },
+  {
+   "entree": "1",
+   "sortie": "non"
+  },
+  {
+   "entree": "13",
+   "sortie": "oui"
+  }
+ ],
+ "ex6": [
+  {
+   "entree": "10",
+   "sortie": "2 3 5 7"
+  },
+  {
+   "entree": "2",
+   "sortie": "2"
+  }
  ]
 }

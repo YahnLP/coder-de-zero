@@ -1,0 +1,1 @@
+longueur = int(input())

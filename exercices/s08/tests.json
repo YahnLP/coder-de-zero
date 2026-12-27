@@ -20,5 +20,35 @@
    "entree": "",
    "sortie": "0"
   }
+ ],
+ "ex4": [
+  {
+   "entree": "a\nb\nfin",
+   "sortie": "2"
+  },
+  {
+   "entree": "fin",
+   "sortie": "0"
+  }
+ ],
+ "ex5": [
+  {
+   "entree": "3\nx\n4\nfin",
+   "sortie": "7 1"
+  },
+  {
+   "entree": "fin",
+   "sortie": "0 0"
+  }
+ ],
+ "ex6": [
+  {
+   "entree": "7\n2",
+   "sortie": "3"
+  },
+  {
+   "entree": "7\n0",
+   "sortie": "impossible"
+  }
  ]
 }

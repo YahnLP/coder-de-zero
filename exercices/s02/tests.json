@@ -32,5 +32,31 @@
    "entree": "120",
    "sortie": "2 0"
   }
+ ],
+ "ex4": [
+  {
+   "entree": "3\n4",
+   "sortie": "14"
+  },
+  {
+   "entree": "10\n0",
+   "sortie": "20"
+  }
+ ],
+ "ex5": [
+  {
+   "entree": "chat\nchien",
+   "sortie": "chien chat"
+  }
+ ],
+ "ex6": [
+  {
+   "entree": "2000\n2026",
+   "sortie": "36"
+  },
+  {
+   "entree": "2020\n2020",
+   "sortie": "10"
+  }
  ]
 }

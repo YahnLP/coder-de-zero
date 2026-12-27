@@ -16,5 +16,23 @@
    "entree": "",
    "sortie": "10080"
   }
+ ],
+ "ex4": [
+  {
+   "entree": "",
+   "sortie": "********\n*      *\n********"
+  }
+ ],
+ "ex5": [
+  {
+   "entree": "",
+   "sortie": "Total : 47"
+  }
+ ],
+ "ex6": [
+  {
+   "entree": "",
+   "sortie": "3\n2\n1\nPartez"
+  }
  ]
 }
