@@ -1,0 +1,18 @@
+{
+ "ex1": [
+  {
+   "entree": "vis 5 clou 2 vis -1 fin",
+   "sortie": "clou 2\nvis 4"
+  }
+ ],
+ "ex2": [
+  {
+   "entree": "21",
+   "sortie": "42"
+  },
+  {
+   "entree": "x",
+   "sortie": "invalide"
+  }
+ ]
+}

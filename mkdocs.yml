@@ -41,5 +41,14 @@ nav:
     - "S14. Événements et interface": semaines/s14.md
     - "S15. Données et asynchrone": semaines/s15.md
     - "S16. Tests et publication": semaines/s16.md
+  - Phase 3 (Java et SQL):
+    - "S17. Types et compilation": semaines/s17.md
+    - "S18. Classes et objets": semaines/s18.md
+    - "S19. Interfaces et composition": semaines/s19.md
+    - "S20. Collections et exceptions": semaines/s20.md
+    - "S21. Tests automatisés": semaines/s21.md
+    - "S22. Lire et réorganiser du code": semaines/s22.md
+    - "S23. Bases de données et SQL": semaines/s23.md
+    - "S24. Projet de synthèse : la bibliothèque": semaines/s24.md
   - Évaluation: evaluation.md
   - Suite du parcours: suite.md

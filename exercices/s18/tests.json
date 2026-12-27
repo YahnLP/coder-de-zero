@@ -1,0 +1,14 @@
+{
+ "ex1": [
+  {
+   "entree": "Dune",
+   "sortie": "true\nfalse"
+  }
+ ],
+ "ex2": [
+  {
+   "entree": "Dune",
+   "sortie": "Dune"
+  }
+ ]
+}

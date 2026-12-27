@@ -1,0 +1,18 @@
+{
+ "ex1": [
+  {
+   "entree": "roman",
+   "sortie": "21"
+  },
+  {
+   "entree": "revue",
+   "sortie": "7"
+  }
+ ],
+ "ex2": [
+  {
+   "entree": "Dune Ada",
+   "sortie": "Dune pour Ada"
+  }
+ ]
+}

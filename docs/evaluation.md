@@ -19,5 +19,9 @@ Seuil de réussite : 12 sur 20.
 
 Ajouter au gestionnaire en JavaScript une priorité à chaque tâche et lister les urgentes en premier. Même barème que la phase 1, seuil de 12 sur 20.
 
+## Épreuve de fin de phase 3 (45 minutes, sans IA ni corrigés)
+
+Ajouter à la bibliothèque la réservation d'un livre sorti, avec ses tests. Même barème que la phase 1, seuil de 12 sur 20.
+
 !!! note
     Les corrigés sont publics : seule une modification en direct et une explication orale prouvent l'acquisition.
