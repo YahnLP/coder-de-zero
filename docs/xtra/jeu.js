@@ -293,7 +293,7 @@
     if (!z) return;
     var file = aRevoir().sort(function () { return Math.random() - .5; }).slice(0, 10), pages = {};
     function charger(id) {
-      var s = id.match(/^s(\d\d)/), p = id.match(/^(pro\d|react|ts|web|api)(?=q)/), url = racine + (s ? "semaines/s" + s[1] + "/" : "modules/" + (p ? p[0] : "objets") + "/");
+      var s = id.match(/^s(\d\d)/), p = id.match(/^(pro\d|projet|react|ts|web|api)(?=q)/), url = racine + (s ? "semaines/s" + s[1] + "/" : "modules/" + (p ? p[0] : "objets") + "/");
       pages[url] = pages[url] || fetch(url).then(function (r) { return r.text(); }).then(function (t) { return new DOMParser().parseFromString(t, "text/html"); });
       return pages[url].then(function (d) { return d.querySelector('.jeu-quiz[data-id="' + id + '"]'); });
     }
@@ -370,7 +370,7 @@
       return b.total[id] && k === b.total[id] && b.notes[id] >= 14;
     }).length;
     res.push(["Pratiques d'équipe", faitsPro, pro.length, exPro]);
-    var web = ["web", "ts", "react", "api"], exWeb = 0;
+    var web = ["web", "ts", "react", "api", "projet"], exWeb = 0;
     var faitsWeb = web.filter(function (id) {
       var k = Object.keys(b.ex).filter(function (x) { return x.split("/")[0] === id; }).length;
       exWeb += k;
@@ -487,7 +487,7 @@
     if (/\/passerelle(\/|\.html)/.test(location.pathname)) passerelle();
     var s = location.pathname.match(/semaines\/s(\d\d)(\/|\.html)/);
     if (s) semaine(Number(s[1]));
-    var md = location.pathname.match(/modules\/(objets|pro\d|react|(?:ts|web|api)(?=\/|\.html))(\/|\.html)/);
+    var md = location.pathname.match(/modules\/(objets|pro\d|projet|react|(?:ts|web|api)(?=\/|\.html))(\/|\.html)/);
     if (md) semaine(19, md[1]);
     peindre();
     tirage();

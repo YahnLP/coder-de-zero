@@ -29,6 +29,11 @@ jobs:
       - run: for s in exercices/final_*; do python verifier.py "${s##*/}" --dossier corriges; done
       - run: python verifier.py objets --dossier corriges --langage java
       - run: node outils/essai.mjs
+      - name: Image Docker du projet
+        run: |
+          docker build -t bibliotheque corriges/projet
+          docker run -d -p 3000:3000 bibliotheque
+          curl -sf --retry 10 --retry-delay 2 --retry-all-errors http://localhost:3000/api/livres
       - run: mkdocs build --strict
       - run: pip install playwright && playwright install --with-deps chromium && python outils/essai-web.py
       - uses: actions/upload-pages-artifact@v3

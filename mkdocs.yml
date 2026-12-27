@@ -98,6 +98,7 @@ nav:
     - TypeScript: modules/ts.md
     - React: modules/react.md
     - API et connexion: modules/api.md
+    - Projet complet: modules/projet.md
   - Réviser: reviser.md
   - "Attestation":
     - Mon attestation: attestation.md

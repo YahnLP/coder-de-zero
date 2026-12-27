@@ -1,0 +1,37 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Ma bibliothèque</title>
+<h1>Ma bibliothèque</h1>
+<form id="ajout">
+  <input id="titre" aria-label="Titre">
+  <button>Ajouter</button>
+</form>
+<ul id="livres"></ul>
+<script>
+  const liste = document.querySelector("#livres");
+  const champ = document.querySelector("#titre");
+
+  async function afficher() {
+    const reponse = await fetch("/api/livres");
+    const livres = await reponse.json();
+    liste.replaceChildren(...livres.map((livre) => {
+      const ligne = document.createElement("li");
+      ligne.textContent = livre.titre; // jamais innerHTML
+      return ligne;
+    }));
+  }
+
+  document.querySelector("#ajout").addEventListener("submit", async (evenement) => {
+    evenement.preventDefault();
+    const reponse = await fetch("/api/livres", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ titre: champ.value }),
+    });
+    if (reponse.ok) champ.value = "";
+    await afficher();
+  });
+
+  afficher();
+</script>
