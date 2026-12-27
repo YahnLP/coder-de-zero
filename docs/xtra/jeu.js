@@ -119,6 +119,7 @@
     poo.href = racine + suiteObjets(); z.append(poo);
     var du = aRevoir().length;
     if (du) { var rv = el("a", "jeu-cta", "Réviser : " + du + " question(s)"); rv.href = racine + "reviser/"; z.append(rv); }
+    var pro = el("a", "jeu-cta", "Prêt pour l'entreprise : " + ["pro1", "pro2", "pro3", "pro4"].filter(function (m) { return etat.sem[m] >= 14; }).length + " / 4"); pro.href = racine + "metiers/"; z.append(pro);
     var att = el("a", "jeu-cta", "Mon attestation"); att.href = racine + "attestation/"; z.append(att);
     z.append(el("h2", "", "Tes badges"));
     var g = el("div", "jeu-badges");
@@ -170,7 +171,7 @@
   function semaine(n, module) {
     var art = document.querySelector(".md-content__inner"), h1 = art && art.querySelector("h1");
     if (!h1) return;
-    var cle = module || num(n), t = module ? window.OBJETS : window.SEMAINES[n - 1];
+    var cle = module || num(n), t = module ? (module === "objets" ? window.OBJETS : window.PRO[module]) : window.SEMAINES[n - 1];
     h1.after(explications(["Pourquoi ?", "En clair", "Comment faire"], t));
     Array.from(art.querySelectorAll("h3")).filter(function (h) { return /^Exercice/.test(h.textContent); }).forEach(function (h, i) {
       var id = cle + "/ex" + (i + 1), fin = h;
@@ -291,7 +292,7 @@
     if (!z) return;
     var file = aRevoir().sort(function () { return Math.random() - .5; }).slice(0, 10), pages = {};
     function charger(id) {
-      var s = id.match(/^s(\d\d)/), url = racine + (s ? "semaines/s" + s[1] + "/" : "modules/objets/");
+      var s = id.match(/^s(\d\d)/), p = id.match(/^pro\d/), url = racine + (s ? "semaines/s" + s[1] + "/" : "modules/" + (p ? p[0] : "objets") + "/");
       pages[url] = pages[url] || fetch(url).then(function (r) { return r.text(); }).then(function (t) { return new DOMParser().parseFromString(t, "text/html"); });
       return pages[url].then(function (d) { return d.querySelector('.jeu-quiz[data-id="' + id + '"]'); });
     }
@@ -361,6 +362,13 @@
       });
       res.push([w[0], ok, ids.length, s31(w) ? null : exos]);
     });
+    var pro = ["pro1", "pro2", "pro3"], exPro = 0;
+    var faitsPro = pro.filter(function (id) {
+      var k = Object.keys(b.ex).filter(function (x) { return x.split("/")[0] === id; }).length;
+      exPro += k;
+      return b.total[id] && k === b.total[id] && b.notes[id] >= 14;
+    }).length;
+    res.push(["Prêt pour l'entreprise", faitsPro, pro.length, exPro]);
     function s31(w) { return w[2] >= 31; }
     return res;
   }
@@ -471,7 +479,8 @@
     if (/\/passerelle(\/|\.html)/.test(location.pathname)) passerelle();
     var s = location.pathname.match(/semaines\/s(\d\d)(\/|\.html)/);
     if (s) semaine(Number(s[1]));
-    if (/modules\/objets(\/|\.html)/.test(location.pathname)) semaine(19, "objets");
+    var md = location.pathname.match(/modules\/(objets|pro\d)(\/|\.html)/);
+    if (md) semaine(19, md[1]);
     peindre();
     tirage();
     reviser();

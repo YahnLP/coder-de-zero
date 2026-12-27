@@ -1,0 +1,44 @@
+{
+ "ex1": [
+  {
+   "entree": "100",
+   "sortie": "95"
+  },
+  {
+   "entree": "20",
+   "sortie": "15"
+  }
+ ],
+ "ex2": [
+  {
+   "entree": "Ajoute la recherche par titre",
+   "sortie": "ok"
+  },
+  {
+   "entree": "fix",
+   "sortie": "à revoir"
+  },
+  {
+   "entree": "Mise à jour",
+   "sortie": "à revoir"
+  },
+  {
+   "entree": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "sortie": "à revoir"
+  }
+ ],
+ "ex3": [
+  {
+   "entree": "thé",
+   "sortie": "3"
+  },
+  {
+   "entree": "chocolat",
+   "sortie": "4"
+  },
+  {
+   "entree": "café",
+   "sortie": "2"
+  }
+ ]
+}
