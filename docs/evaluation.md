@@ -23,5 +23,9 @@ Ajouter au gestionnaire en JavaScript une priorité à chaque tâche et lister l
 
 Ajouter à la bibliothèque la réservation d'un livre sorti, avec ses tests. Même barème que la phase 1, seuil de 12 sur 20.
 
+## Épreuve de fin de phase 4 (45 minutes, sans IA ni corrigés)
+
+Ajouter une recherche à l'API locale, sans injection possible, avec ses tests. Même barème que la phase 1, seuil de 12 sur 20. L'épreuve finale est décrite en semaine 38.
+
 !!! note
     Les corrigés sont publics : seule une modification en direct et une explication orale prouvent l'acquisition.

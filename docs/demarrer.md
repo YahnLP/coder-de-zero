@@ -25,6 +25,10 @@ Installer Node.js (version LTS) depuis [nodejs.org](https://nodejs.org/). Le mê
 
 Installer un JDK récent (version 17 ou plus), par exemple depuis [adoptium.net](https://adoptium.net/). La semaine 23 (SQL) n'a besoin que de Python.
 
+## Semaine 27
+
+Installer le compilateur C `gcc` (sous Windows, par exemple avec [MSYS2](https://www.msys2.org/)).
+
 ## La méthode de travail
 
 1. Essayer seul au moins 20 minutes.

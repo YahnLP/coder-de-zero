@@ -1,11 +1,15 @@
 """Correcteur : python verifier.py s01 [--dossier corriges]"""
-import argparse, json, subprocess, sys, tempfile
+import argparse, json, os, shlex, subprocess, sys, tempfile
 from pathlib import Path
 
 p = argparse.ArgumentParser()
 p.add_argument("semaine")
 p.add_argument("--dossier", default="exercices")
+p.add_argument("--commande", help="commande d'un autre langage, {} = le fichier")
+p.add_argument("--extension")
 a = p.parse_args()
+if bool(a.commande) != bool(a.extension):
+    sys.exit("--commande et --extension vont ensemble")
 racine = Path(__file__).resolve().parent
 tests = racine / "exercices" / a.semaine / "tests.json"
 if not tests.is_file():
@@ -34,7 +38,21 @@ for nom, cas in tous.items():
     if (dossier / (nom + ".sql")).is_file():
         commande = [sys.executable, "-c", SQL, str(dossier / (nom + ".sql"))]
     message = ""
-    for c in cas:
+    if a.commande:
+        programme = dossier / (nom + "." + a.extension)
+        commande = [m.replace("{}", str(programme)) for m in shlex.split(a.commande, posix=os.name != "nt")]
+    compile_dir = tempfile.TemporaryDirectory()
+    if not a.commande and (dossier / (nom + ".c")).is_file():
+        binaire = str(Path(compile_dir.name) / "programme.exe")
+        try:
+            r = subprocess.run(["gcc", "-std=c11", str(dossier / (nom + ".c")), "-o", binaire],
+                               capture_output=True, text=True)
+            commande = [binaire]
+            if r.returncode != 0:
+                message = next((x for x in r.stderr.splitlines() if "error" in x), "erreur de compilation")
+        except FileNotFoundError:
+            message = "gcc est introuvable : voir la page Démarrer"
+    for c in [] if message else cas:
         with tempfile.TemporaryDirectory() as temp:
             try:
                 r = subprocess.run(
@@ -58,6 +76,7 @@ for nom, cas in tous.items():
             message = f"saisie {c['entree']!r} : attendu {c['sortie']!r}, obtenu {obtenu!r}"
         if message:
             break
+    compile_dir.cleanup()
     reussis += not message
     print(nom, "REUSSI" if not message else "A REVOIR : " + message)
 print(f"{reussis}/{len(tous)} exercices réussis")

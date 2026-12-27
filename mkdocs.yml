@@ -50,5 +50,20 @@ nav:
     - "S22. Lire et réorganiser du code": semaines/s22.md
     - "S23. Bases de données et SQL": semaines/s23.md
     - "S24. Projet de synthèse : la bibliothèque": semaines/s24.md
+  - Phase 4 (autres logiques):
+    - "S25. SQL avancé": semaines/s25.md
+    - "S26. Programmation fonctionnelle": semaines/s26.md
+    - "S27. C : mémoire et pointeurs": semaines/s27.md
+    - "S28. Algorithmes et coût": semaines/s28.md
+    - "S29. Réseau : client et serveur": semaines/s29.md
+    - "S30. Sécurité de base": semaines/s30.md
+  - Phase 5 (autonomie):
+    - "S31. Choisir un langage et lire sa documentation": semaines/s31.md
+    - "S32. Six programmes de découverte": semaines/s32.md
+    - "S33. Cahier des charges": semaines/s33.md
+    - "S34. Première version": semaines/s34.md
+    - "S35. Données et erreurs": semaines/s35.md
+    - "S36. Tests et revue": semaines/s36.md
+    - "S37. Publication et documentation": semaines/s37.md
+    - "S38. Épreuve finale": semaines/s38.md
   - Évaluation: evaluation.md
-  - Suite du parcours: suite.md
