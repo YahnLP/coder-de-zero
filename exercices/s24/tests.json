@@ -1,0 +1,8 @@
+{
+ "ex1": [
+  {
+   "entree": "preter 7 Ada preter 7 Bob rendre 7 preter 7 Bob rendre 8 fin",
+   "sortie": "ok\nindisponible\nok\nok\nerreur"
+  }
+ ]
+}

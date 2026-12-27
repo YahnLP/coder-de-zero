@@ -19,7 +19,7 @@ Un parcours en ligne pour débutant complet : apprendre à construire des progra
 </svg>
 </figure>
 
-Compter 8 à 10 heures par semaine. Les semaines 1 à 10 (Python) et 11 à 16 (JavaScript) sont disponibles ; la [suite](suite.md) est en préparation.
+Compter 8 à 10 heures par semaine. Les semaines 1 à 10 (Python) et 11 à 16 (JavaScript) et 17 à 24 (Java, SQL) sont disponibles ; la [suite](suite.md) est en préparation.
 
 !!! warning "Statut : à valider"
     Le contenu et le rythme n'ont pas encore été essayés avec des apprenants.

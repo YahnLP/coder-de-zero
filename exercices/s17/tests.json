@@ -1,0 +1,32 @@
+{
+ "ex1": [
+  {
+   "entree": "2 3",
+   "sortie": "5"
+  },
+  {
+   "entree": "10 -4",
+   "sortie": "6"
+  }
+ ],
+ "ex2": [
+  {
+   "entree": "3 4",
+   "sortie": "3.5"
+  },
+  {
+   "entree": "2 2",
+   "sortie": "2.0"
+  }
+ ],
+ "ex3": [
+  {
+   "entree": "sesame",
+   "sortie": "ok"
+  },
+  {
+   "entree": "autre",
+   "sortie": "refusé"
+  }
+ ]
+}

@@ -21,6 +21,10 @@ Au premier lancement, les exercices sont « A REVOIR » : c'est normal. Modifie 
 
 Installer Node.js (version LTS) depuis [nodejs.org](https://nodejs.org/). Le même correcteur lance les fichiers JavaScript : `python verifier.py s11`.
 
+## À partir de la semaine 17
+
+Installer un JDK récent (version 17 ou plus), par exemple depuis [adoptium.net](https://adoptium.net/). La semaine 23 (SQL) n'a besoin que de Python.
+
 ## La méthode de travail
 
 1. Essayer seul au moins 20 minutes.
