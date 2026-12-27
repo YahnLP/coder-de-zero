@@ -14,7 +14,9 @@ Cinq petites étapes. Réponds à la question pour ouvrir la suivante.
 
 ### Une classe, des objets
 
-Une **classe** décrit ce qu'un type de chose **sait** (ses données) et **fait** (ses méthodes). Un **objet** en est un exemplaire. La même idée existe dans de nombreux langages :
+Pense à un formulaire d'inscription vierge et à tous ceux qui ont été remplis. Le modèle vierge est la **classe** ; chaque formulaire rempli est un **objet**.
+
+Une classe décrit ce qu'un type de chose **sait** (ses données, les *attributs*) et ce qu'il **fait** (ses *méthodes*). La même idée s'écrit dans de nombreux langages :
 
 **Java**
 
@@ -44,6 +46,8 @@ class Lampe {
 }
 ```
 
+En Python, `__init__` prépare chaque nouvel objet, et `self` désigne **l'objet concerné**. JavaScript l'appelle `this`.
+
 <figure class="graphe diagramme">
 <svg viewBox="0 0 340 100" role="img" aria-label="Une classe et deux objets">
 <rect x="110" y="4" width="120" height="36" rx="8"/><text x="170.0" y="27.0">classe Lampe</text>
@@ -53,6 +57,8 @@ class Lampe {
 <rect x="190" y="62" width="130" height="36" rx="8"/><text x="255.0" y="85.0">lampe b</text>
 </svg>
 </figure>
+
+Éteindre une lampe n'éteint pas les autres : chaque objet a son propre état.
 
 <div class="jeu-quiz" data-id="objq1" data-bonne="0" data-oui="Oui : a et b sont deux objets distincts." data-non="Quel objet a-t-on éteint ?">
 <p><strong>À toi :</strong> qu'affiche ce programme ?</p>
@@ -76,7 +82,33 @@ print(b.allumee)</code></pre>
 
 ### L'objet garde ses règles
 
-L'**encapsulation** : on passe par les méthodes, qui refusent ce qui n'a pas de sens. Java l'impose avec `private` ; en Python, un nom commençant par `_` signale « ne pas toucher ».
+Sur un distributeur de billets, on ne plonge pas la main dans le coffre : on passe par les boutons, qui vérifient ce qu'on a le droit de faire.
+
+L'**encapsulation** applique ce principe : on ne modifie les données d'un objet que par ses **méthodes**, qui refusent ce qui n'a pas de sens.
+
+```python
+class Compte:
+    def __init__(self):
+        self._solde = 0
+
+    def retirer(self, montant):
+        if montant <= 0 or montant > self._solde:
+            return False
+        self._solde -= montant
+        return True
+
+c = Compte()
+print(c.retirer(50))     # False : solde insuffisant
+```
+
+`or` veut dire « ou ».
+
+| Langage | Comment protéger |
+|---|---|
+| Java | `private`, imposé par le compilateur |
+| Python | un nom commençant par `_`, une convention entre programmeurs |
+
+**L'intérêt :** la règle est écrite à un seul endroit. Personne ne peut l'oublier.
 
 <div class="jeu-quiz" data-id="objq2" data-bonne="0" data-oui="Oui : la méthode vérifie avant de modifier." data-non="Que ferait un montant négatif écrit directement ?">
 <p><strong>À toi :</strong> pourquoi ne pas modifier le solde d'un compte directement ?</p>
@@ -92,7 +124,7 @@ L'**encapsulation** : on passe par les méthodes, qui refusent ce qui n'a pas de
 
 ### Hériter
 
-Une classe peut **hériter** d'une autre : elle reçoit ce que sait faire la première, et peut ajouter ou **redéfinir**. À utiliser quand on peut dire « **est un** » : un chien est un animal.
+Deux classes partagent parfois l'essentiel. Plutôt que de recopier, l'une peut **hériter** de l'autre : elle reçoit tout ce que sait faire la première, puis **ajoute** ou **redéfinit**.
 
 ```javascript
 class Animal {
@@ -102,7 +134,13 @@ class Animal {
 class Chien extends Animal {
   cri() { return "Ouaf"; }
 }
+
+const rex = new Chien();
+console.log(rex.respire());    // oui : hérité
+console.log(rex.cri());        // Ouaf : redéfini
 ```
+
+`extends` signifie « étend ». `Chien` n'a pas écrit `respire`, il l'a pourtant.
 
 <figure class="graphe diagramme">
 <svg viewBox="0 0 340 106" role="img" aria-label="Chien et Chat héritent d&#x27;Animal">
@@ -114,6 +152,8 @@ class Chien extends Animal {
 <text x="170" y="70" class="petit">est un</text>
 </svg>
 </figure>
+
+**Le test à faire avant d'hériter :** peut-on dire « un X **est un** Y » ? Un chien est un animal : oui. Une voiture est un moteur : non.
 
 <div class="jeu-quiz" data-id="objq3" data-bonne="0" data-oui="Oui : respire est hérité, cri est redéfini." data-non="Chien redéfinit une seule des deux méthodes.">
 <p><strong>À toi :</strong> qu'affiche ce programme ?</p>
@@ -138,7 +178,22 @@ console.log(c.respire(), c.cri());</code></pre>
 
 ### Même ordre, réponses différentes
 
-C'est le **polymorphisme**, la télécommande de la mission. Celui qui donne l'ordre n'a pas à connaître le type exact.
+Tu appuies sur « marche » : la télévision s'allume, la chaîne hi-fi joue. La télécommande n'a pas besoin de savoir comment chaque appareil s'y prend.
+
+C'est le **polymorphisme** (« plusieurs formes ») : on donne le même ordre à des objets différents, et chacun répond à sa façon.
+
+```javascript
+class Chien { cri() { return "Ouaf"; } }
+class Chat  { cri() { return "Miaou"; } }
+
+for (const animal of [new Chien(), new Chat()]) {
+  console.log(animal.cri());
+}
+```
+
+L'affichage est `Ouaf`, puis `Miaou`.
+
+La boucle n'a aucun `if` pour reconnaître l'animal. Ajouter une vache demande d'écrire une classe `Vache`, sans toucher à la boucle.
 
 <figure class="graphe diagramme">
 <svg viewBox="0 0 340 100" role="img" aria-label="Le même ordre, chacun répond à sa façon">
@@ -149,6 +204,8 @@ C'est le **polymorphisme**, la télécommande de la mission. Celui qui donne l'o
 <rect x="194" y="66" width="144" height="36" rx="8"/><text x="266.0" y="89.0">radio : son</text>
 </svg>
 </figure>
+
+Tu as vu la même idée avec les interfaces en semaine 19.
 
 <div class="jeu-quiz" data-id="objq4" data-bonne="0" data-oui="Oui : chaque objet répond à sa façon." data-non="Regarde l&#x27;ordre dans la liste.">
 <p><strong>À toi :</strong> qu'affiche ce programme ?</p>
@@ -172,7 +229,29 @@ for a in [Chien(), Chat()]:
 
 ### Hériter ou assembler ?
 
-Si l'on peut dire « **a un** », on **compose** : une voiture a un moteur. L'héritage lie fortement deux classes ; en cas de doute, la composition est plus souple.
+Il y a deux façons de réutiliser une classe.
+
+| Relation | On dit | Exemple |
+|---|---|---|
+| héritage | « **est un** » | un livre audio est un livre |
+| composition | « **a un** » | une voiture a un moteur |
+
+En composition, un objet en **contient** un autre et lui demande de faire sa part :
+
+```python
+class Moteur:
+    def demarrer(self):
+        return "vroum"
+
+class Voiture:
+    def __init__(self):
+        self.moteur = Moteur()
+
+    def partir(self):
+        return self.moteur.demarrer()
+
+print(Voiture().partir())     # vroum
+```
 
 <figure class="graphe diagramme">
 <svg viewBox="0 0 340 80" role="img" aria-label="Une voiture contient un moteur">
@@ -181,6 +260,8 @@ Si l'on peut dire « **a un** », on **compose** : une voiture a un moteur. L'h�
 <rect x="100" y="34" width="140" height="32" rx="8"/><text x="170.0" y="55.0">Moteur</text>
 </svg>
 </figure>
+
+L'héritage lie fortement deux classes : un changement dans la mère se répercute sur toutes les filles. La composition permet de remplacer une pièce, par exemple un moteur électrique. **Dans le doute, compose.**
 
 <div class="jeu-quiz" data-id="objq5" data-bonne="1" data-oui="Oui : « est un »." data-non="Cherche la phrase avec « est un ».">
 <p><strong>À toi :</strong> laquelle de ces relations appelle un héritage ?</p>
