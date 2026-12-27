@@ -123,7 +123,7 @@
   function demarrer() {
     var m = location.pathname.match(/\/semaines\/s(\d\d)(\/|\.html)/), dossier;
     if (m) dossier = "s" + m[1];
-    else if (/\/modules\/objets(\/|\.html)/.test(location.pathname)) dossier = "objets";
+    else if ((m = location.pathname.match(/\/modules\/(\w+)(\/|\.html)/))) dossier = m[1];
     else if (/\/passerelle(\/|\.html)/.test(location.pathname)) dossier = "passerelle";
     else return;
     fetch(racine + "exos/" + dossier + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {

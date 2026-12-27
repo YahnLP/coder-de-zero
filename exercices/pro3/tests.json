@@ -1,0 +1,28 @@
+{
+ "ex1": [
+  {
+   "entree": "[{\"prix\":3,\"quantite\":2},{\"prix\":5,\"quantite\":1}]",
+   "sortie": "11"
+  },
+  {
+   "entree": "[{\"prix\":4,\"quantite\":0}]",
+   "sortie": "0"
+  }
+ ],
+ "ex2": [
+  {
+   "entree": "2\nAda Bo Cy",
+   "sortie": "Ada : inscrit\nBo : inscrit\nCy : complet"
+  },
+  {
+   "entree": "1\nAda",
+   "sortie": "Ada : inscrit"
+  }
+ ],
+ "ex3": [
+  {
+   "entree": "2026-03-01 2026-01-15",
+   "sortie": "reçues : 2026-03-01 2026-01-15\ntriées : 2026-01-15 2026-03-01"
+  }
+ ]
+}

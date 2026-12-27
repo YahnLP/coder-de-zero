@@ -40,6 +40,12 @@ window.SEMAINES = [
 ["Permettre à quelqu'un d'autre d'utiliser ton travail.","La notice dans la boîte.","Suis ta notice sur un autre ordinateur."],
 ["Montrer que tu sais te débrouiller dans l'inconnu.","Le permis de conduire sur une route jamais prise.","Comprends, change un détail, vérifie, recommence."]];
 // Mission : [à quoi ça sert, comment jouer, ce que tu viens d'apprendre]
+window.PRO = {
+  pro1: ["En entreprise, on code à plusieurs sur les mêmes fichiers.","Comme un document partagé, mais chacun prépare ses changements à part avant de les proposer.","Lis les étapes, puis résous de vrais conflits."],
+  pro2: ["On reçoit souvent du code écrit par d'autres, humains ou machines.","Relire, c'est chercher le cas qui fait échouer.","Essaie les limites : vide, zéro, valeur du seuil."],
+  pro3: ["La plupart du travail consiste à modifier un programme qui existe déjà.","Comme un réparateur : comprendre avant de démonter.","Reproduis, change peu, vérifie."],
+  pro4: ["Savoir faire ne suffit pas : il faut pouvoir le montrer.","Une preuve vaut mieux qu'une promesse.","Prépare tes projets et entraîne-toi à voix haute."]
+};
 window.OBJETS = ["Les grandes applications manipulent des milliers de choses : des clients, des livres, des véhicules. Les objets permettent de ne pas s'y perdre.","Une télécommande : un seul bouton, et chaque appareil réagit à sa façon.","Joue la mission, lis les étapes, puis écris les mêmes objets dans trois langages."];
 window.MISSIONS = {
 "genie-objets":["Que se passe-t-il quand un nouvel appareil arrive ? Découvre comment ne pas tout réécrire.","Apprends à chaque appareil à s'éteindre, puis donne ses ordres à la télécommande.","Donner le même ordre à des objets différents : le polymorphisme."],

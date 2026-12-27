@@ -1,0 +1,46 @@
+{
+ "ex1": [
+  {
+   "entree": "12 15 9",
+   "sortie": "12"
+  },
+  {
+   "entree": "",
+   "sortie": "aucune"
+  }
+ ],
+ "ex2": [
+  {
+   "entree": "poire kiwi poire abricot",
+   "sortie": "poire kiwi abricot"
+  },
+  {
+   "entree": "b a b",
+   "sortie": "b a"
+  }
+ ],
+ "ex3": [
+  {
+   "entree": "100",
+   "sortie": "90"
+  },
+  {
+   "entree": "99",
+   "sortie": "99"
+  },
+  {
+   "entree": "200",
+   "sortie": "180"
+  }
+ ],
+ "ex4": [
+  {
+   "entree": "pain\nlait",
+   "sortie": "pain\nlait"
+  },
+  {
+   "entree": "a\nb",
+   "sortie": "a\nb"
+  }
+ ]
+}
