@@ -1,0 +1,60 @@
+{
+ "ex1": [
+  {
+   "entree": "barre sur un écran de 360 px",
+   "sortie": "même ligne, aux deux bords",
+   "test": "const a=$(\".barre strong\").getBoundingClientRect(), b=$(\".barre a\").getBoundingClientRect(), n=$(\".barre\").getBoundingClientRect(); return (b.top < a.bottom ? \"même ligne\" : \"deux lignes\") + \", \" + (a.left - n.left < 20 && n.right - b.right < 20 ? \"aux deux bords\" : \"pas aux deux bords\");",
+   "largeur": 360
+  }
+ ],
+ "ex2": [
+  {
+   "entree": "écran de 900 px",
+   "sortie": "colonnes : 3",
+   "test": "const r=[...document.querySelectorAll(\"article\")].map(e=>e.getBoundingClientRect()); return \"colonnes : \" + new Set(r.map(x=>Math.round(x.left))).size;",
+   "largeur": 900
+  }
+ ],
+ "ex3": [
+  {
+   "entree": "téléphone de 360 px",
+   "sortie": "colonnes : 1",
+   "test": "const r=[...document.querySelectorAll(\"article\")].map(e=>e.getBoundingClientRect()); return \"colonnes : \" + new Set(r.map(x=>Math.round(x.left))).size;",
+   "largeur": 360
+  },
+  {
+   "entree": "ordinateur de 900 px",
+   "sortie": "colonnes : 3",
+   "test": "const r=[...document.querySelectorAll(\"article\")].map(e=>e.getBoundingClientRect()); return \"colonnes : \" + new Set(r.map(x=>Math.round(x.left))).size;",
+   "largeur": 900
+  }
+ ],
+ "ex4": [
+  {
+   "entree": "deux clics sur Ajouter",
+   "sortie": "2",
+   "test": "$(\"#plus\").click(); $(\"#plus\").click(); await attendre(); return $(\"#total\").textContent;",
+   "largeur": 360
+  }
+ ],
+ "ex5": [
+  {
+   "entree": "on envoie « Dune »",
+   "sortie": "Dune, champ vide, page non rechargée",
+   "test": "const envoyer=async v=>{ $(\"#titre\").value=v; const e=new Event(\"submit\",{cancelable:true,bubbles:true}); $(\"#ajout\").dispatchEvent(e); await attendre(); return e.defaultPrevented; }; const p=await envoyer(\"Dune\"); return [...document.querySelectorAll(\"#liste li\")].map(e=>e.textContent).join(\" | \") + ($(\"#titre\").value===\"\"?\", champ vide\":\", champ rempli\") + (p?\", page non rechargée\":\", page rechargée\");",
+   "largeur": 360
+  },
+  {
+   "entree": "on envoie un champ vide",
+   "sortie": "",
+   "test": "const envoyer=async v=>{ $(\"#titre\").value=v; const e=new Event(\"submit\",{cancelable:true,bubbles:true}); $(\"#ajout\").dispatchEvent(e); await attendre(); return e.defaultPrevented; }; await envoyer(\"\"); return [...document.querySelectorAll(\"#liste li\")].map(e=>e.textContent).join(\" | \");",
+   "largeur": 360
+  },
+  {
+   "entree": "on envoie « <b>Emma</b> »",
+   "sortie": "<b>Emma</b>",
+   "test": "const envoyer=async v=>{ $(\"#titre\").value=v; const e=new Event(\"submit\",{cancelable:true,bubbles:true}); $(\"#ajout\").dispatchEvent(e); await attendre(); return e.defaultPrevented; }; await envoyer(\"<b>Emma</b>\"); return [...document.querySelectorAll(\"#liste li\")].map(e=>e.textContent).join(\" | \");",
+   "largeur": 360
+  }
+ ]
+}

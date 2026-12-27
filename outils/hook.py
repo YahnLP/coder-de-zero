@@ -18,7 +18,7 @@ def on_post_build(config):
         exercices = {}
         for nom in cas:
             departs = {f.suffix[1:]: f.read_text(encoding="utf-8")
-                       for ext in ("py", "js", "sql", "ts", "tsx") for f in dossier.glob(f"{nom}.{ext}")}
+                       for ext in ("py", "js", "sql", "ts", "tsx", "html") for f in dossier.glob(f"{nom}.{ext}")}
             if departs:
                 exercices[nom] = {"departs": departs, "cas": cas[nom]}
         if exercices:

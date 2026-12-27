@@ -41,6 +41,8 @@ window.SEMAINES = [
 ["Montrer que tu sais te débrouiller dans l'inconnu.","Le permis de conduire sur une route jamais prise.","Comprends, change un détail, vérifie, recommence."]];
 // Mission : [à quoi ça sert, comment jouer, ce que tu viens d'apprendre]
 window.PRO = {
+  web: ["Une page est ce que les gens voient et touchent.","Comme une affiche qui se réorganise selon la taille du mur.","Change une règle, puis regarde l'aperçu."],
+  api: ["Les données partagées vivent sur un serveur, qui doit se méfier de tout.","Comme un guichet : on vérifie qui demande avant de donner.","Pour chaque requête : qui, quoi, et quel statut répondre."],
   ts: ["Dans un gros programme, une faute de type passe inaperçue jusqu'à la panne.","Comme une prise détrompeur : la mauvaise fiche n'entre pas.","Lis le message d'erreur, il dit ce qui était attendu."],
   react: ["Mettre à jour un écran à la main devient vite ingérable.","Comme un tableau d'affichage : tu changes les données, l'affichage suit.","Regarde l'aperçu sous ton code et clique dedans."],
   pro1: ["En entreprise, on code à plusieurs sur les mêmes fichiers.","Comme un document partagé, mais chacun prépare ses changements à part avant de les proposer.","Lis les étapes, puis résous de vrais conflits."],

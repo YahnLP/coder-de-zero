@@ -1,0 +1,14 @@
+<style>
+  body { margin: 0; font-family: sans-serif; }
+  article { border: 1px solid gray; padding: 8px; }
+  .catalogue { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  @media (min-width: 700px) {
+    .catalogue { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+
+<main class="catalogue">
+  <article>Dune</article>
+  <article>Emma</article>
+  <article>Ubik</article>
+</main>

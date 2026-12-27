@@ -1,0 +1,14 @@
+<style>
+  body { margin: 0; font-family: sans-serif; }
+</style>
+
+<p id="total">0</p>
+<button id="plus">Ajouter</button>
+
+<script>
+let total = 0;
+document.querySelector("#plus").addEventListener("click", () => {
+  total = total + 1;
+  document.querySelector("#total").textContent = total;
+});
+</script>

@@ -1,0 +1,21 @@
+<style>
+  body { margin: 0; font-family: sans-serif; }
+</style>
+
+<form id="ajout">
+  <input id="titre" aria-label="Titre">
+  <button>Ajouter</button>
+</form>
+<ul id="liste"></ul>
+
+<script>
+document.querySelector("#ajout").addEventListener("submit", (evenement) => {
+  evenement.preventDefault(); // sinon la page se recharge
+  const champ = document.querySelector("#titre");
+  if (champ.value === "") return;
+  const ligne = document.createElement("li");
+  ligne.textContent = champ.value; // jamais innerHTML avec une saisie
+  document.querySelector("#liste").append(ligne);
+  champ.value = "";
+});
+</script>

@@ -7,6 +7,7 @@ import {indentUnit} from "@codemirror/language";
 import {python} from "@codemirror/lang-python";
 import {javascript} from "@codemirror/lang-javascript";
 import {sql} from "@codemirror/lang-sql";
+import {html} from "@codemirror/lang-html";
 
 const marquer = StateEffect.define();
 const marque = StateField.define({
@@ -26,7 +27,7 @@ window.Editeur = {
     const vue = new EditorView({
       doc: code, parent,
       extensions: [basicSetup, keymap.of([indentWithTab]), indentUnit.of("    "),
-        ({py: python, js: javascript, sql, ts: () => javascript({typescript: true}), tsx: () => javascript({typescript: true, jsx: true})})[langage](), marque,
+        ({html, py: python, js: javascript, sql, ts: () => javascript({typescript: true}), tsx: () => javascript({typescript: true, jsx: true})})[langage](), marque,
         EditorView.contentAttributes.of({autocapitalize: "off", autocorrect: "off", spellcheck: "false", "aria-label": "Ton programme"}),
         EditorView.updateListener.of(u => { if (u.docChanged) modifie(u.state.doc.toString()); })]
     });

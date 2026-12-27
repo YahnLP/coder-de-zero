@@ -114,6 +114,8 @@ def essayer(nom, cas, ext):
 
 
 dossier = racine / a.dossier / a.semaine
+if any(dossier.glob("*.html")):
+    sys.exit("Ces exercices se vérifient dans la page du module (bouton « Vérifier ») : ils ont besoin d'un navigateur.")
 for nom, cas in tous.items():
     versions = [e for e in LANGAGES if (dossier / (nom + "." + e)).is_file()] or ["py"]
     if a.commande:
@@ -152,7 +154,7 @@ def _sceau(texte):
     return "CDZ-" + base64.b32encode(corps).decode().rstrip("=")
 
 
-if reussis and a.dossier == "exercices" and (a.semaine in ("objets", "passerelle") or a.semaine.startswith(("s", "final_", "pro", "ts", "react"))):
+if reussis and a.dossier == "exercices" and (a.semaine in ("objets", "passerelle") or a.semaine.startswith(("s", "final_", "pro", "ts", "react", "api"))):
     import time
     masque = sum(1 << (int(n[2:]) - 1) for n in reussites)
     print()
