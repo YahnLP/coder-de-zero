@@ -5,4 +5,5 @@ const input = () => lignes[position++] ?? "";
 
 
 // Écris calculerTotal(prix, quantite) : la quantité vaut 1 par défaut.
-const mots = input().split(" ").map(Number);
+const prix = Number(input());
+const quantite = input();

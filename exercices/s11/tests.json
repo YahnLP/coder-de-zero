@@ -77,15 +77,15 @@
  ],
  "ex7": [
   {
-   "entree": "5 3",
+   "entree": "5\n3",
    "sortie": "15"
   },
   {
-   "entree": "5",
+   "entree": "5\n-",
    "sortie": "5"
   },
   {
-   "entree": "7 0",
+   "entree": "7\n0",
    "sortie": "0"
   }
  ]

@@ -29,6 +29,7 @@ jobs:
       - run: for s in exercices/final_*; do python verifier.py "${s##*/}" --dossier corriges; done
       - run: python verifier.py objets --dossier corriges --langage java
       - run: node outils/relecture.mjs
+      - run: python outils/ordre.py
       - run: node outils/essai.mjs
       - name: Image Docker du projet
         run: |

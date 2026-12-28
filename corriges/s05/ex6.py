@@ -7,4 +7,6 @@ def est_premier(n):
     return True
 
 n = int(input())
-print(*[i for i in range(2, n + 1) if est_premier(i)])
+for i in range(2, n + 1):
+    if est_premier(i):
+        print(i, end=" ")
