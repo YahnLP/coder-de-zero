@@ -399,6 +399,17 @@ def aller_retour(a, b, aller, retour, ga="action", gb="neutre"):
     return f
 
 
+def trois_acteurs(d):
+    d.boite(4, 14, 96, 70, "client", "action", "téléphone")
+    d.boite(146, 14, 96, 70, "serveur", "neutre", "ton API")
+    d.boite(288, 14, 68, 70, "base", "donnee", "données")
+    d.fleche((104, 36), (142, 36))
+    d.fleche((142, 64), (104, 64))
+    d.fleche((246, 36), (284, 36))
+    d.fleche((284, 64), (246, 64))
+    d.texte(123, 104, "requête puis réponse", "petit accent")
+
+
 def splice(d):
     d.cases(106, 6, ["a", "b", "c"], genres={1: "erreur"})
     d.fleche((180, 76), (180, 104), label="splice(1, 1)", lx=236, ly=94)
@@ -754,6 +765,10 @@ FIGURES = {
  ("Le tri rapide", "Le pivot sépare les petites cartes des grandes.", tri_rapide),
  ("Trier avec une clé", "Les mêmes cartes, deux ordres différents.", tri_cle),
  ("La pile", "Dernier arrivé, premier sorti, comme des assiettes.", pile),
+],
+"modules/api": [
+ ("Le client et le serveur", "Le client demande, le serveur contrôle puis répond. Il est seul à toucher aux données.", trois_acteurs),
+ ("Le trajet d'une requête", "La fonction gerer reçoit la demande et choisit la réponse.", chaine(("GET /films/2", N, "requête"), ("gerer", A, "ton code"), ("200 Heidi", S, "réponse"), numeros=True)),
 ],
 "modules/graphes": [
  ("L'arbre", "Un seul point de départ, et jamais de boucle.", dossiers),
