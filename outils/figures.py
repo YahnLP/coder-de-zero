@@ -241,10 +241,10 @@ def tant_que(d):
 
 
 def appel(d):
-    d.boite(4, 34, 98, 48, "saluer()", "code", "l'appel")
-    d.boite(176, 8, 180, 96, 'def saluer():\n    print("Salut")', "code", "la définition")
-    d.fleche((106, 49), (172, 49), label="1. exécute", ly=41)
-    d.fleche((172, 70), (106, 70), label="2. revient", ly=88)
+    d.boite(4, 34, 98, 48, "double(4)", "code", "l'appel")
+    d.boite(176, 8, 180, 96, 'def double(n):\n    return n * 2', "code", "la définition")
+    d.fleche((106, 49), (172, 49), label="4", ly=41)
+    d.fleche((172, 70), (106, 70), label="8", ly=88)
     d.texte(262, 124, "zone claire : 4 espaces", "petit accent")
 
 
@@ -269,7 +269,7 @@ def fonction(d):
 
 
 def portee(d):
-    for x, titre, v in ((6, "dehors", "x = 1"), (188, "dans changer()", "x = 9")):
+    for x, titre, v in ((6, "dehors", "x = 1"), (188, "dans l'appel", "x = 9")):
         d.corps.append(f'<rect class="cadre" x="{x}" y="6" width="166" height="98" rx="14"/>')
         d.texte(x + 83, 30, titre, "titre")
         d.boite(x + 30, 46, 106, 42, v, "donnee")
@@ -552,12 +552,12 @@ FIGURES = {
  ("L'accumulateur", "Le total garde en mémoire le travail des tours précédents.", chaine("0", "1", "3", ("6", S), liens=["+1", "+2", "+3"])),
 ],
 "semaines/s05": [
- ("Les trois mots", "Procédures et fonctions sont les deux sortes de sous-programmes.", familles),
- ("Définir et appeler", "Définir range les ordres ; appeler les exécute, puis revient.", appel),
- ("Le paramètre", "La valeur donnée à l'appel prend le nom du paramètre.", paires((('"Ada"', "donnee", "argument"), ("saluer(nom)", C, "nom vaut \"Ada\""), "entre"))),
- ("Une valeur en retour", "return rend le résultat à celui qui a appelé.", fonction),
- ("Deux rôles", "La fonction rend une valeur à réutiliser ; la procédure produit un effet.", paires((("double(4)", C, "fonction"), ("8", S, "à réutiliser")), (("saluer()", C, "procédure"), ("Salut", A, "à l'écran")), entetes=("on appelle", "on obtient"))),
- ("La portée", "Une variable créée dans un sous-programme reste à l'intérieur.", portee),
+ ("La fonction, une machine", "Elle reçoit une valeur et renvoie un résultat.", fonction),
+ ("Définir et appeler", "Définir décrit le travail ; appeler l'exécute et récupère le résultat.", appel),
+ ("Les paramètres", "Les valeurs de l'appel prennent les noms des paramètres.", paires((("(3, 4)", "donnee", "les valeurs"), ("calculer_aire", C, "longueur, largeur")))),
+ ("Renvoyer ou afficher", "Seul return laisse au programme un résultat à réutiliser.", paires((("return n * 2", C), ("8 revient", S, "réutilisable")), (("print(n * 2)", C), ("8 à l'écran", N, "rien à reprendre")), entetes=("dans le bloc", "résultat"))),
+ ("La portée", "Une variable créée dans une fonction reste à l'intérieur.", portee),
+ ("Les trois mots", "Fonctions et procédures sont les deux sortes de sous-programmes.", familles),
 ],
 "semaines/s06": [
  ("La liste", "Chaque valeur occupe une case numérotée.", liste_noms),
