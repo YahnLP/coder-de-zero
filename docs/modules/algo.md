@@ -67,6 +67,45 @@ else:
 
 On s'arrête quand la valeur est trouvée, ou quand `bas` dépasse `haut`. Sur un million de valeurs, une vingtaine de regards suffisent, contre un million un par un.
 
+#### Un second exemple, pas à pas
+
+Douze valeurs triées, avec leur indice.
+
+| indice | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| valeur | 3 | 7 | 11 | 15 | 18 | 24 | 31 | 39 | 45 | 52 | 60 | 72 |
+
+**La méthode**, à répéter tant que `bas` ne dépasse pas `haut` :
+
+1. Calculer `milieu = (bas + haut) // 2` (la division entière coupe la virgule).
+2. Regarder la valeur à cet indice.
+3. Si c'est la cible, c'est **fini**.
+4. Si elle est trop petite, `bas = milieu + 1`. Si elle est trop grande, `haut = milieu - 1`.
+
+**On cherche 39.** Au départ, `bas = 0` et `haut = 11`.
+
+| Regard | `bas` | `haut` | `milieu` | Valeur | Décision |
+|---|---|---|---|---|---|
+| 1 | 0 | 11 | 5 | 24 | trop petit : `bas` devient 6 |
+| 2 | 6 | 11 | 8 | 45 | trop grand : `haut` devient 7 |
+| 3 | 6 | 7 | 6 | 31 | trop petit : `bas` devient 7 |
+| 4 | 7 | 7 | 7 | 39 | **trouvé** |
+
+Quatre regards au lieu de huit en lisant une case après l'autre.
+
+**On cherche 20, qui n'y est pas.**
+
+| Regard | `bas` | `haut` | `milieu` | Valeur | Décision |
+|---|---|---|---|---|---|
+| 1 | 0 | 11 | 5 | 24 | trop grand : `haut` devient 4 |
+| 2 | 0 | 4 | 2 | 11 | trop petit : `bas` devient 3 |
+| 3 | 3 | 4 | 3 | 15 | trop petit : `bas` devient 4 |
+| 4 | 4 | 4 | 4 | 18 | trop petit : `bas` devient 5 |
+
+Maintenant `bas` vaut 5 et `haut` vaut 4 : `bas` **dépasse** `haut`, il ne reste aucune case possible. La réponse est **absent**.
+
+Refais l'un des deux tableaux sur papier, avec une autre cible (7, puis 70), avant de coder.
+
 <div class="jeu-quiz" data-id="algoq2" data-bonne="0" data-oui="Oui : sans ordre, on ne sait pas quelle moitié garder." data-non="Comment saurais-tu de quel côté chercher ?">
 <p><strong>À toi :</strong> que faut-il pour utiliser la dichotomie ?</p>
 <button type="button" data-choix="0">des valeurs triées</button>

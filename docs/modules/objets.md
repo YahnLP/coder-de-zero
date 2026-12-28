@@ -4,7 +4,7 @@
 
 ## 1. Prévoir
 
-Joue d'abord la [mission : la télécommande universelle](../genie/objets.html).
+Joue d'abord la [mission : la télécommande universelle](../genie/objets.html), puis reviens ici : la leçon est juste en dessous.
 
 ## 2. Comprendre
 
