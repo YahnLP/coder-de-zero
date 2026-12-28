@@ -500,6 +500,18 @@ F
         print(*g)
     ```
 
+### Défi : L'arbre qui pousse
+
+Une fonction récursive dessine un arbre : chaque branche porte deux arbres plus petits.
+
+**Ce défi se fait sur ton ordinateur.** [Récupère le parcours](../demarrer.md#2-recuperer-les-exercices), puis ouvre un terminal dans `exercices/graphes/` et tape `python defi.py`. Une fenêtre de dessin s'ouvre : ferme-la pour terminer.
+
+Pour jouer, sans note ni correction. Quelques pistes :
+
+- Change l'angle et la réduction.
+- Colore les petites branches en vert.
+- Ajoute une troisième branche.
+
 ## 4. Créer
 
 Dessine le plan d'un lieu que tu connais sous forme de graphe, puis écris le programme qui indique l'itinéraire le plus court entre deux endroits. Ajoute un lieu inaccessible et vérifie la réponse.

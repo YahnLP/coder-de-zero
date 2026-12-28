@@ -56,9 +56,8 @@ Tu cherches une notion ? Voici où l'apprendre.
 | Recherche, récursivité, coût | [S28](semaines/s28.md), [Algorithmes](modules/algo.md) |
 | Bases de données et SQL | [S23](semaines/s23.md), [S25](semaines/s25.md) |
 | Réseau, sécurité | [S29](semaines/s29.md), [S30](semaines/s30.md) |
-
 | Déclencher une erreur (`raise`) | [S08](semaines/s08.md) |
-
+| Bibliothèque (import, pip) | [S05](semaines/s05.md) |
 | Liste chaînée | [Algorithmes](modules/algo.md) |
 
 ## JavaScript

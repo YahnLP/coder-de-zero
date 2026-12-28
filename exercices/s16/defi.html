@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8">
+<p id="score"></p>
+<canvas id="toile" width="300" height="220" style="border:1px solid #999"></canvas>
+<script>
+const toile = document.querySelector("#toile");
+const crayon = toile.getContext("2d");
+
+let score = 0, x = 130, y = 90;
+
+function dessiner() {
+  crayon.clearRect(0, 0, toile.width, toile.height);
+  crayon.fillStyle = "crimson";
+  crayon.fillRect(x, y, 40, 40);
+  document.querySelector("#score").textContent = "Score : " + score;
+}
+
+toile.addEventListener("click", (e) => {
+  if (e.offsetX >= x && e.offsetX <= x + 40 && e.offsetY >= y && e.offsetY <= y + 40) {
+    score++;
+    x = Math.random() * (toile.width - 40);
+    y = Math.random() * (toile.height - 40);
+    dessiner();
+  }
+});
+
+dessiner();
+</script>

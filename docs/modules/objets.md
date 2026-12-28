@@ -602,6 +602,18 @@ print(Livre(input(), int(input())))
 
 </details>
 
+### Défi : Le combat des monstres
+
+Chaque monstre est un objet : il porte ses points de vie et sait attaquer.
+
+**Ce défi se fait sur ton ordinateur.** [Récupère le parcours](../demarrer.md#2-recuperer-les-exercices), puis ouvre un terminal dans `exercices/objets/` et tape `python defi.py`.
+
+Pour jouer, sans note ni correction. Quelques pistes :
+
+- Ajoute un troisième monstre.
+- Crée une classe `Dragon` qui hérite de `Monstre` et crache du feu.
+- Ajoute du hasard avec `random.randint`.
+
 ## 4. Créer
 
 **D'abord la mission finale.** Maintenant que tu sais ce qu'est un objet, joue la [télécommande universelle](../genie/objets.html) : elle est demandée pour valider cette semaine.

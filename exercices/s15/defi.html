@@ -1,0 +1,24 @@
+<!doctype html>
+<meta charset="utf-8">
+<canvas id="toile" width="300" height="220" style="border:1px solid #999; max-width:100%"></canvas>
+<script>
+const toile = document.querySelector("#toile");
+const crayon = toile.getContext("2d");
+
+let x = 50, y = 50, vitesseX = 3, vitesseY = 2;
+
+function animer() {
+  crayon.clearRect(0, 0, toile.width, toile.height);
+  crayon.fillStyle = "teal";
+  crayon.beginPath();
+  crayon.arc(x, y, 12, 0, 2 * Math.PI);
+  crayon.fill();
+  x += vitesseX;
+  y += vitesseY;
+  if (x < 12 || x > toile.width - 12) vitesseX = -vitesseX;
+  if (y < 12 || y > toile.height - 12) vitesseY = -vitesseY;
+  requestAnimationFrame(animer);
+}
+
+animer();
+</script>
