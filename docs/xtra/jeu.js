@@ -22,7 +22,7 @@
   var faites = function (a, b) { var k = 0; for (var i = a; i <= b; i++) if (validee(i)) k++; return k; };
   // La semaine 19 bis (objets) demande la mission et la note
   var objetsFait = function () { return lire("genie-objets-reussi") === "oui" && etat.sem.objets >= 14; };
-  var suiteObjets = function () { return lire("genie-objets-reussi") === "oui" ? "modules/objets/" : "genie/objets.html"; };
+  var suiteObjets = function () { return "modules/objets/"; };
   var missions = function () { return CLES.filter(function (m) { return lire(m[0] + "-reussi") === "oui"; }).length; };
   var nbEx = function () { return Object.keys(etat.ex).length; };
   var bonusMission = function () { return lire("genie-objets-reussi") === "oui"; };
@@ -186,11 +186,13 @@
     var liste = Array.from(art.querySelectorAll(".jeu-etape"));
     if (!liste.length) return;
     var tout = el("button", "jeu-bouton", "Afficher toute la leçon"); tout.type = "button";
-    function maj() {
+    // Une étape déjà visible ne se referme jamais (après « Afficher toute la leçon » par exemple)
+    function maj(depart) {
       var ouvert = true;
       liste.forEach(function (e) {
         var q = e.querySelector(".jeu-quiz");
-        e.hidden = !ouvert;
+        if (depart) e.hidden = !ouvert;
+        else if (ouvert) e.hidden = false;
         if (q && !etat.quiz[q.dataset.id]) ouvert = false;
       });
       tout.hidden = !liste.some(function (e) { return e.hidden; });
@@ -215,7 +217,7 @@
     });
     tout.onclick = function () { liste.forEach(function (e) { e.hidden = false; }); tout.hidden = true; };
     liste[liste.length - 1].after(tout);
-    maj();
+    maj(true);
   }
   window.Jeu = {valider: function () {}};
   // Page d'une semaine : explications, onglets, boutons de réussite
@@ -326,7 +328,7 @@
     var r = document.getElementById("resultat");
     if (r && window.MISSIONS[cle]) { var d = el("div", "jeu-appris"); d.append(el("strong", "", "Ce que tu viens d'apprendre"), el("p", "", window.MISSIONS[cle][2])); r.append(d); }
     var i = CLES.findIndex(function (c) { return c[0] === cle; });
-    if (r && i < 0) { var suite = el("a", "jeu-cta", "Continuer : la leçon sur les objets"); suite.href = racine + "modules/objets/"; r.append(suite); }
+    if (r && i < 0) { var suite = el("a", "jeu-cta", "Retour à la leçon sur les objets, pour la valider"); suite.href = racine + "modules/objets/"; r.append(suite); }
     if (r && i === CLES.length - 1) { var pa = el("a", "jeu-cta", "Continuer : la passerelle vers le code"); pa.href = racine + "passerelle/"; r.append(pa); }
     if (r && i >= 0 && CLES[i + 1]) { var a = el("a", "jeu-cta", "Mission suivante : " + CLES[i + 1][2]); a.href = CLES[i + 1][1] + ".html"; r.append(a); }
     if (deja) return;

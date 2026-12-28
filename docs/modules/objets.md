@@ -4,11 +4,37 @@
 
 ## 1. Prévoir
 
-Joue d'abord la [mission : la télécommande universelle](../genie/objets.html), puis reviens ici : la leçon est juste en dessous.
+Sans connaître encore la syntaxe, lis ce programme et devine ce qu'il affiche. La leçon explique ensuite chaque ligne.
+
+```python
+class Compteur:
+    def __init__(self):
+        self.total = 0
+
+    def ajouter(self):
+        self.total = self.total + 1
+
+a = Compteur()
+b = Compteur()
+a.ajouter()
+a.ajouter()
+print(a.total, b.total)
+```
+
+<details markdown="1">
+<summary>Résultat</summary>
+
+```
+2 0
+```
+
+`a` et `b` sont deux compteurs distincts : ajouter à `a` ne change pas `b`.
+
+</details>
 
 ## 2. Comprendre
 
-Six petites étapes. Réponds à la question pour ouvrir la suivante.
+Huit petites étapes. Réponds à la question pour ouvrir la suivante.
 
 <div class="jeu-etape" markdown="1">
 
@@ -16,7 +42,88 @@ Six petites étapes. Réponds à la question pour ouvrir la suivante.
 
 Pense à un formulaire d'inscription vierge et à tous ceux qui ont été remplis. Le modèle vierge est la **classe** ; chaque formulaire rempli est un **objet**.
 
-Une classe décrit ce qu'un type de chose **sait** (ses données, les *attributs*) et ce qu'il **fait** (ses *méthodes*). La même idée s'écrit dans de nombreux langages :
+<figure class="graphe diagramme">
+<svg viewBox="0 0 360 163" role="img" aria-label="La classe. Un moule, plusieurs objets indépendants.">
+<rect class="ombre" x="95" y="7" width="170" height="46" rx="23"/><rect class="b question" x="95" y="4" width="170" height="46" rx="23"/><text class="t sur-question" x="180" y="25">classe Lampe</text><text class="petit sur-question" x="180" y="42">le moule</text><rect class="ombre" x="8" y="109" width="156" height="46" rx="9"/><rect class="b donnee" x="8" y="106" width="156" height="46" rx="9"/><text class="t sur-donnee" x="86" y="127">lampe a</text><text class="petit sur-donnee" x="86" y="144">objet</text><path class="f " d="M145 53L91.3 98.5"/><path class="pointe " d="M86 103L88.4 95.0L94.2 101.9Z"/><rect class="ombre" x="196" y="109" width="156" height="46" rx="9"/><rect class="b donnee" x="196" y="106" width="156" height="46" rx="9"/><text class="t sur-donnee" x="274" y="127">lampe b</text><text class="petit sur-donnee" x="274" y="144">objet</text><path class="f " d="M215 53L268.7 98.5"/><path class="pointe " d="M274 103L265.8 101.9L271.6 95.0Z"/>
+</svg>
+<figcaption><strong>Figure 1. La classe</strong> <span>Un moule, plusieurs objets indépendants.</span></figcaption>
+</figure>
+
+| Mot | Sens | Pour une lampe |
+|---|---|---|
+| **classe** | le modèle | `Lampe` |
+| **objet** | un exemplaire fabriqué avec ce modèle | la lampe du salon |
+| **attribut** | une donnée que l'objet garde | `allumee` |
+| **méthode** | une fonction qui appartient à la classe | `eteindre` |
+
+Chaque objet a **ses propres valeurs** : éteindre une lampe n'éteint pas les autres.
+
+<div class="jeu-quiz" data-id="objn1" data-bonne="1" data-oui="Oui : c&#x27;est une donnée gardée par l&#x27;objet." data-non="Est-ce une donnée ou une action ?">
+<p><strong>À toi :</strong> dans une classe <code>Chien</code>, le nom de chaque chien est :</p>
+<button type="button" data-choix="0">une méthode</button>
+<button type="button" data-choix="1">un attribut</button>
+<button type="button" data-choix="2">une classe</button>
+<p class="jeu-retour" role="status"></p>
+</div>
+
+</div>
+
+<div class="jeu-etape" markdown="1">
+
+### Écrire une classe en Python : `__init__` et `self`
+
+On construit la classe en trois temps.
+
+**1. Fabriquer un objet.** On écrit le nom de la classe suivi de parenthèses.
+
+```python
+class Lampe:
+    pass                  # classe vide pour l'instant
+
+salon = Lampe()           # un objet
+```
+
+**2. `__init__` : préparer l'objet neuf.** C'est une méthode au nom réservé (deux tirets bas de chaque côté). Python l'appelle **tout seul** au moment de `Lampe(...)`. On y crée les attributs. On l'appelle le **constructeur**.
+
+**3. `self` : « l'objet dont on parle ».** C'est le premier paramètre de chaque méthode. Tu **ne le donnes pas** à l'appel : Python le remplit avec l'objet placé avant le point.
+
+```python
+class Lampe:
+    def __init__(self, piece):
+        self.piece = piece            # attribut : gardé dans l'objet
+        self.allumee = True
+
+    def eteindre(self):
+        self.allumee = False
+
+salon = Lampe("salon")                # self = salon, piece = "salon"
+cuisine = Lampe("cuisine")            # self = cuisine
+salon.eteindre()                      # self = salon
+print(salon.allumee, cuisine.allumee)   # False True
+```
+
+| Tu écris | Python fait |
+|---|---|
+| `Lampe("salon")` | crée un objet vide, puis `__init__(objet, "salon")` |
+| `salon.eteindre()` | `Lampe.eteindre(salon)` |
+
+**Sans `self.`**, `allumee = False` ne créerait qu'une variable locale, perdue à la fin de la méthode.
+
+<div class="jeu-quiz" data-id="objn2" data-bonne="1" data-oui="Oui : l&#x27;objet placé avant le point." data-non="Regarde ce qui est écrit avant le point.">
+<p><strong>À toi :</strong> dans <code>salon.eteindre()</code>, que vaut <code>self</code> ?</p>
+<button type="button" data-choix="0">la classe Lampe</button>
+<button type="button" data-choix="1">l'objet salon</button>
+<button type="button" data-choix="2">rien, il faut le donner</button>
+<p class="jeu-retour" role="status"></p>
+</div>
+
+</div>
+
+<div class="jeu-etape" markdown="1">
+
+### La même classe dans trois langages
+
+L'idée est identique partout ; seule l'écriture change.
 
 **Java**
 
@@ -46,16 +153,13 @@ class Lampe {
 }
 ```
 
-En Python, `__init__` prépare chaque nouvel objet, et `self` désigne **l'objet concerné**. JavaScript l'appelle `this`.
+| Idée | Python | Java | JavaScript |
+|---|---|---|---|
+| préparer l'objet | `__init__` | le constructeur, au nom de la classe | `constructor` |
+| l'objet en cours | `self` | `this` (souvent sous-entendu) | `this` |
+| créer | `Lampe()` | `new Lampe()` | `new Lampe()` |
 
-<figure class="graphe diagramme">
-<svg viewBox="0 0 360 163" role="img" aria-label="La classe. Un moule, plusieurs objets indépendants.">
-<rect class="ombre" x="95" y="7" width="170" height="46" rx="23"/><rect class="b question" x="95" y="4" width="170" height="46" rx="23"/><text class="t sur-question" x="180" y="25">classe Lampe</text><text class="petit sur-question" x="180" y="42">le moule</text><rect class="ombre" x="8" y="109" width="156" height="46" rx="9"/><rect class="b donnee" x="8" y="106" width="156" height="46" rx="9"/><text class="t sur-donnee" x="86" y="127">lampe a</text><text class="petit sur-donnee" x="86" y="144">objet</text><path class="f " d="M145 53L91.3 98.5"/><path class="pointe " d="M86 103L88.4 95.0L94.2 101.9Z"/><rect class="ombre" x="196" y="109" width="156" height="46" rx="9"/><rect class="b donnee" x="196" y="106" width="156" height="46" rx="9"/><text class="t sur-donnee" x="274" y="127">lampe b</text><text class="petit sur-donnee" x="274" y="144">objet</text><path class="f " d="M215 53L268.7 98.5"/><path class="pointe " d="M274 103L265.8 101.9L271.6 95.0Z"/>
-</svg>
-<figcaption><strong>Figure 1. La classe</strong> <span>Un moule, plusieurs objets indépendants.</span></figcaption>
-</figure>
-
-Éteindre une lampe n'éteint pas les autres : chaque objet a son propre état.
+Ici, la valeur de départ est toujours la même : Java et JavaScript l'écrivent directement sur la ligne de l'attribut.
 
 <div class="jeu-quiz" data-id="objq1" data-bonne="0" data-oui="Oui : a et b sont deux objets distincts." data-non="Quel objet a-t-on éteint ?">
 <p><strong>À toi :</strong> qu'affiche ce programme ?</p>
@@ -646,7 +750,9 @@ console.log(new Chat("Tigrou").parler());
 
 ## 4. Créer
 
-Un zoo ou un parc de véhicules dans le langage de ton choix : au moins trois classes, un héritage, une composition, et une boucle qui donne le même ordre à tous. Écris trois tests avant le code. Ajoute ensuite une quatrième classe sans modifier la boucle.
+**D'abord la mission finale.** Maintenant que tu sais ce qu'est un objet, joue la [télécommande universelle](../genie/objets.html) : elle est demandée pour valider cette semaine.
+
+**Puis ton projet.** Un zoo ou un parc de véhicules dans le langage de ton choix : au moins trois classes, un héritage, une composition, et une boucle qui donne le même ordre à tous. Écris trois tests avant le code. Ajoute ensuite une quatrième classe sans modifier la boucle.
 
 ## 5. Se noter sur 20
 

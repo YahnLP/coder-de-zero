@@ -494,19 +494,63 @@ def carte(d, x, y, valeur, enseigne, etat=""):
     d._voit(y + 66)
 
 
-def tri_cartes(d):
-    jeu = {5: "coeur", 2: "pique", 9: "carreau", 1: "trefle"}
-    etapes = [("départ", [5, 2, 9, 1], 0, ()), ("passage 1", [1, 2, 9, 5], 1, (0, 3)),
-              ("passage 2", [1, 2, 9, 5], 2, ()), ("passage 3", [1, 2, 5, 9], 4, (2, 3))]
-    notes = [("rien n'est", "trié"), ("1 et 5", "échangés"), ("2 est déjà", "à sa place"), ("5 et 9", "échangés")]
-    for r, ((nom, valeurs, triees, bouge), note) in enumerate(zip(etapes, notes)):
-        y = 22 + r * 90
-        d.texte(98, y - 8, nom, "titre")
-        for i, v in enumerate(valeurs):
-            carte(d, 8 + i * 48, y, v, jeu[v], "bouge" if i in bouge else "triee" if i < triees else "")
-        for k, ligne in enumerate(note):
-            d.texte(278, y + 26 + k * 18, ligne, "petit")
-    d.texte(180, 376, "vert : trié ; orange : vient d'être échangé", "petit accent")
+JEU = {5: "coeur", 2: "pique", 9: "carreau", 1: "trefle"}
+
+
+def rangees(lignes, legende):
+    """Rangées (titre, paquets, triées, déplacées, note) : des cartes en un ou plusieurs paquets."""
+    def f(d):
+        for r, (titre, paquets, triees, bouge, note) in enumerate(lignes):
+            y = 22 + r * 90
+            x, rang = 8, 0
+            d.texte(98, y - 8, titre, "titre")
+            for paquet in paquets:
+                for c in paquet:
+                    valeur, enseigne = c if isinstance(c, tuple) else (c, JEU[c])
+                    carte(d, x, y, valeur, enseigne, "bouge" if rang in bouge else "triee" if rang in triees else "")
+                    x, rang = x + 46, rang + 1
+                x += 12
+            for k, ligne in enumerate(note.split("\n")):
+                d.texte(296, y + 26 + k * 18, ligne, "petit")
+        d.texte(180, 22 + len(lignes) * 90, legende, "petit accent")
+    return f
+
+
+tri_cartes = rangees((
+    ("départ", [[5, 2, 9, 1]], (), (), "rien n'est\ntrié"),
+    ("passage 1", [[1, 2, 9, 5]], (), (0, 3), "1 et 5\néchangés"),
+    ("passage 2", [[1, 2, 9, 5]], (0, 1), (), "2 est déjà\nà sa place"),
+    ("passage 3", [[1, 2, 5, 9]], (0, 1), (2, 3), "5 et 9\néchangés"),
+), "vert : trié ; orange : vient d'être échangé")
+tri_insertion = rangees((
+    ("départ", [[5], [2, 9, 1]], (0,), (), "5 seul est\nrangé"),
+    ("on glisse 2", [[2, 5], [9, 1]], (1,), (0,), "2 passe\navant 5"),
+    ("on glisse 9", [[2, 5, 9], [1]], (0, 1), (2,), "9 reste\nen place"),
+    ("on glisse 1", [[1, 2, 5, 9]], (1, 2, 3), (0,), "1 passe\nen tête"),
+), "vert : rangé ; orange : carte glissée")
+tri_bulles = rangees((
+    ("départ", [[5, 2, 9, 1]], (), (), "on compare\nles voisines"),
+    ("passage 1", [[2, 5, 1, 9]], (3,), (), "9 est arrivé\nau bout"),
+    ("passage 2", [[2, 1, 5, 9]], (2, 3), (), "5 est à\nsa place"),
+    ("passage 3", [[1, 2, 5, 9]], (0, 1, 2, 3), (), "tout est\ntrié"),
+), "vert : place définitive")
+tri_fusion = rangees((
+    ("départ", [[5, 2, 9, 1]], (), (), ""),
+    ("on coupe", [[5, 2], [9, 1]], (), (), "deux\nmoitiés"),
+    ("on coupe encore", [[5], [2], [9], [1]], (), (), "cartes\nseules"),
+    ("on fusionne", [[2, 5], [1, 9]], (), (), "paires\ntriées"),
+    ("on fusionne", [[1, 2, 5, 9]], (0, 1, 2, 3), (), "tout est\ntrié"),
+), "couper, puis réunir dans l'ordre")
+tri_rapide = rangees((
+    ("départ", [[5, 2, 9, 1]], (), (0,), "pivot : 5"),
+    ("on répartit", [[2, 1], [5], [9]], (2, 3), (), "petits, 5,\ngrands"),
+    ("pivot : 2", [[1], [2], [5], [9]], (0, 1, 2, 3), (), "tout est\ntrié"),
+), "orange : pivot ; vert : place définitive")
+tri_cle = rangees((
+    ("départ", [[(9, "coeur"), (5, "pique"), (1, "coeur"), (2, "pique")]], (), (), "en désordre"),
+    ("par valeur", [[(1, "coeur"), (2, "pique"), (5, "pique"), (9, "coeur")]], (), (), "clé :\nvaleur"),
+    ("par enseigne", [[(2, "pique"), (5, "pique"), (1, "coeur"), (9, "coeur")]], (), (), "clé :\nenseigne,\nvaleur"),
+), "la clé décide de l'ordre")
 
 
 def pile(d):
@@ -704,6 +748,11 @@ FIGURES = {
  ("Le tableau", "L'indice donne un accès direct à la case.", lambda d: d.cases(76, 6, ["4", "17", "9", "2"], w=49)),
  ("La recherche dichotomique", "Sur des valeurs triées, on écarte la moitié à chaque regard.", milieu),
  ("Le tri par sélection", "À chaque passage, la plus petite carte restante prend sa place.", tri_cartes),
+ ("Le tri par insertion", "Chaque carte est glissée à sa place dans la partie déjà rangée.", tri_insertion),
+ ("Le tri à bulles", "Des échanges entre voisines font remonter les plus grandes.", tri_bulles),
+ ("Le tri fusion", "On coupe jusqu'aux cartes seules, puis on fusionne dans l'ordre.", tri_fusion),
+ ("Le tri rapide", "Le pivot sépare les petites cartes des grandes.", tri_rapide),
+ ("Trier avec une clé", "Les mêmes cartes, deux ordres différents.", tri_cle),
  ("La pile", "Dernier arrivé, premier sorti, comme des assiettes.", pile),
 ],
 "modules/graphes": [
