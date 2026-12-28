@@ -21,10 +21,10 @@ def semaines(a, b):
 
 
 ETAPES = [
-    ("Bases avec Python (semaines 1 à 10)", semaines(1, 10)),
+    ("Bases avec Python et objets (1 à 10)", semaines(1, 10) + ["modules/objets"]),
     ("Structures et algorithmes de base", ["modules/algo"]),
     ("Web avec JavaScript (11 à 16)", semaines(11, 16)),
-    ("Java, SQL et objets (17 à 24)", semaines(17, 24) + ["modules/objets"]),
+    ("Java et SQL (17 à 24)", semaines(17, 24)),
     ("Autres logiques (25 à 30)", semaines(25, 30)),
     ("Autonomie et projet (31 à 38)", semaines(31, 38)),
     ("Pratiques d'équipe", ["modules/pro1", "modules/pro2", "modules/pro3"]),

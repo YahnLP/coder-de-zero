@@ -564,6 +564,15 @@ tri_cle = rangees((
 ), "la clé décide de l'ordre")
 
 
+def insertion_maillon(d):
+    d.boite(14, 14, 76, 46, "12")
+    d.boite(270, 14, 76, 46, "7")
+    d.boite(142, 100, 76, 46, "9", "action", "nouveau")
+    d.fleche((94, 37), (266, 37), label="ancien lien, remplacé", ly=28)
+    d.fleche((52, 64), (52, 123), (138, 123), label="2", lx=38, ly=96)
+    d.fleche((222, 123), (308, 123), (308, 65), label="1", lx=322, ly=96)
+
+
 def pile(d):
     for i, (t, g) in enumerate((("C", "question"), ("B", "donnee"), ("A", "donnee"))):
         d.boite(112, 34 + i * 46, 136, 38, t, g)
@@ -665,6 +674,7 @@ FIGURES = {
 "semaines/s08": [
  ("Écrire ou ajouter", "Le mode choisi à l'ouverture décide du sort de l'ancien contenu.", paires((("ancien", N, 'mode "w"'), ("nouveau", X, "l'ancien est perdu")), (("ancien", N, 'mode "a"'), ("ancien + ajout", S, "tout est gardé")), entetes=("avant", "après"))),
  ("Rattraper une erreur", "Si l'essai échoue, le programme passe par except sans s'arrêter.", arbre(("try", A, "on essaie"), ("on continue", S), ("except", X, "on réagit"), ("réussi", "erreur"))),
+ ("Le trajet d'une erreur", "Lancée dans la fonction, elle remonte à celui qui l'a appelée.", chaine(("retirer", X, "raise"), ("appelant", Q, "except"), ("suite", S), numeros=True)),
 ],
 "semaines/s09": [
  ("Le test", "Un test compare ce qu'on obtient à ce qu'on attendait.", comparer),
@@ -764,6 +774,8 @@ FIGURES = {
  ("Le tri fusion", "On coupe jusqu'aux cartes seules, puis on fusionne dans l'ordre.", tri_fusion),
  ("Le tri rapide", "Le pivot sépare les petites cartes des grandes.", tri_rapide),
  ("Trier avec une clé", "Les mêmes cartes, deux ordres différents.", tri_cle),
+ ("La liste chaînée", "Chaque maillon garde une valeur et le lien vers le suivant.", chaine(("12", "donnee", "tête"), ("7", "donnee"), ("30", "donnee"), ("None", N, "fin"))),
+ ("Insérer sans décaler", "Deux liens changent, aucune valeur ne bouge.", insertion_maillon),
  ("La pile", "Dernier arrivé, premier sorti, comme des assiettes.", pile),
 ],
 "modules/api": [

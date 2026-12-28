@@ -60,5 +60,21 @@
    "entree": "chat chat",
    "sortie": "miaou\nmiaou"
   }
+ ],
+ "ex6": [
+  {
+   "entree": "",
+   "sortie": "Ouaf"
+  }
+ ],
+ "ex7": [
+  {
+   "entree": "Dune\nHerbert",
+   "sortie": "Dune par Herbert"
+  },
+  {
+   "entree": "Emma\nAusten",
+   "sortie": "Emma par Austen"
+  }
  ]
 }
