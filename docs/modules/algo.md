@@ -555,6 +555,8 @@ le programme affiche
 
 Écris le **tri fusion** complet, avec ta fonction de l'exercice 5, puis mesure son temps et celui du tri par insertion sur 100, 1 000 et 10 000 valeurs au hasard. Explique l'écart à voix haute.
 
+Pour aller plus loin : le module [Arbres et graphes](graphes.md).
+
 ## 5. Se noter sur 20
 
 | Critère | Points |

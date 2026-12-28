@@ -98,6 +98,7 @@ nav:
     - Entraînement final: entrainement-final.md
   - "Algorithmes de base":
     - Structures et algorithmes: modules/algo.md
+    - Arbres et graphes (avancé): modules/graphes.md
   - "Pratiques d'équipe":
     - Git en équipe: modules/pro1.md
     - Relire du code: modules/pro2.md
