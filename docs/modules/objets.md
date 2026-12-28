@@ -58,7 +58,7 @@ Pense à un formulaire d'inscription vierge et à tous ceux qui ont été rempli
 
 Chaque objet a **ses propres valeurs** : éteindre une lampe n'éteint pas les autres.
 
-<div class="jeu-quiz" data-id="objn1" data-bonne="1" data-oui="Oui : c&#x27;est une donnée gardée par l&#x27;objet." data-non="Est-ce une donnée ou une action ?">
+<div class="jeu-quiz" data-id="objq6" data-bonne="1" data-oui="Oui : c&#x27;est une donnée gardée par l&#x27;objet." data-non="Est-ce une donnée ou une action ?">
 <p><strong>À toi :</strong> dans une classe <code>Chien</code>, le nom de chaque chien est :</p>
 <button type="button" data-choix="0">une méthode</button>
 <button type="button" data-choix="1">un attribut</button>
@@ -109,7 +109,7 @@ print(salon.allumee, cuisine.allumee)   # False True
 
 **Sans `self.`**, `allumee = False` ne créerait qu'une variable locale, perdue à la fin de la méthode.
 
-<div class="jeu-quiz" data-id="objn2" data-bonne="1" data-oui="Oui : l&#x27;objet placé avant le point." data-non="Regarde ce qui est écrit avant le point.">
+<div class="jeu-quiz" data-id="objq7" data-bonne="1" data-oui="Oui : l&#x27;objet placé avant le point." data-non="Regarde ce qui est écrit avant le point.">
 <p><strong>À toi :</strong> dans <code>salon.eteindre()</code>, que vaut <code>self</code> ?</p>
 <button type="button" data-choix="0">la classe Lampe</button>
 <button type="button" data-choix="1">l'objet salon</button>
@@ -400,7 +400,7 @@ print(Point(1, 2))            # Point(x=1, y=2)
 
 Enfin, `@staticmethod` marque une méthode qui ne lit aucun objet : elle n'a pas de `self`.
 
-<div class="jeu-quiz" data-id="objetsn1" data-bonne="1" data-oui="Oui : print l&#x27;appelle pour obtenir le texte." data-non="Regarde ce qu&#x27;elle renvoie.">
+<div class="jeu-quiz" data-id="objq8" data-bonne="1" data-oui="Oui : print l&#x27;appelle pour obtenir le texte." data-non="Regarde ce qu&#x27;elle renvoie.">
 <p><strong>À toi :</strong> à quoi sert <code>__str__</code> ?</p>
 <button type="button" data-choix="0">à créer l'objet</button>
 <button type="button" data-choix="1">à choisir le texte affiché</button>

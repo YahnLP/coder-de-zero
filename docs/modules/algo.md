@@ -205,7 +205,7 @@ def trier_bulles(v):
 
 Simple à comprendre, mais lent : on l'étudie, on ne l'utilise presque jamais.
 
-<div class="jeu-quiz" data-id="algon1" data-bonne="1" data-oui="Oui : le 4 a voyagé jusqu&#x27;au bout." data-non="Compare les voisines de gauche à droite, une seule fois.">
+<div class="jeu-quiz" data-id="algoq10" data-bonne="1" data-oui="Oui : le 4 a voyagé jusqu&#x27;au bout." data-non="Compare les voisines de gauche à droite, une seule fois.">
 <p><strong>À toi :</strong> après le premier passage sur <code>4 3 2 1</code>, qu'obtiens-tu ?</p>
 <button type="button" data-choix="0"><code>1 2 3 4</code></button>
 <button type="button" data-choix="1"><code>3 2 1 4</code></button>
@@ -277,7 +277,7 @@ def trier_rapide(v):
 
 Comme le tri fusion, il est **récursif** et rapide en général. Il devient lent si le pivot est toujours la plus petite ou la plus grande valeur.
 
-<div class="jeu-quiz" data-id="algon2" data-bonne="0" data-oui="Oui : les valeurs plus petites que 5." data-non="À gauche vont les plus petites que le pivot.">
+<div class="jeu-quiz" data-id="algoq11" data-bonne="0" data-oui="Oui : les valeurs plus petites que 5." data-non="À gauche vont les plus petites que le pivot.">
 <p><strong>À toi :</strong> avec le pivot <code>5</code> dans <code>5 8 3 9 1</code>, quelles valeurs vont à sa gauche ?</p>
 <button type="button" data-choix="0"><code>3</code> et <code>1</code></button>
 <button type="button" data-choix="1"><code>8</code> et <code>9</code></button>

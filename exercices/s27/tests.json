@@ -42,5 +42,33 @@
    "entree": "a",
    "sortie": "1"
   }
+ ],
+ "ex5": [
+  {
+   "entree": "10",
+   "sortie": "30"
+  },
+  {
+   "entree": "1",
+   "sortie": "0"
+  },
+  {
+   "entree": "7",
+   "sortie": "12"
+  }
+ ],
+ "ex6": [
+  {
+   "entree": "Dune 600",
+   "sortie": "Dune:600:4"
+  },
+  {
+   "entree": "Emma 450",
+   "sortie": "Emma:450:4"
+  },
+  {
+   "entree": "Germinal 590",
+   "sortie": "Germinal:590:8"
+  }
  ]
 }

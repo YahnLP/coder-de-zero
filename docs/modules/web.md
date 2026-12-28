@@ -147,6 +147,35 @@ bouton.addEventListener("click", () => {
 
 </div>
 
+<div class="jeu-etape" markdown="1">
+
+### Une page utilisable par tout le monde
+
+Une page est **accessible** quand on peut l'utiliser sans la voir, ou sans souris.
+
+```html
+<label for="prenom">Prénom</label>
+<input id="prenom" type="text">
+<button type="button">Valider</button>
+```
+
+- Chaque champ a un `label` relié par `for` et `id`.
+- Utilise un vrai `button` : il s'active au clavier. Un `div` cliquable, non.
+- Chaque image utile a un texte `alt`.
+- Le texte doit bien **contraster** avec le fond, et la couleur ne doit pas être le seul signal.
+
+Essaie ta page avec la seule touche **Tab**.
+
+<div class="jeu-quiz" data-id="webq5" data-bonne="1" data-oui="Oui : il fonctionne aussi au clavier." data-non="Lequel s&#x27;atteint avec la touche Tab ?">
+<p><strong>À toi :</strong> quel élément choisir pour une action à cliquer ?</p>
+<button type="button" data-choix="0">un <code>div</code></button>
+<button type="button" data-choix="1">un <code>button</code></button>
+<button type="button" data-choix="2">une image</button>
+<p class="jeu-retour" role="status"></p>
+</div>
+
+</div>
+
 ## 3. S'entraîner
 
 Écris la page dans l'éditeur : l'aperçu montre le résultat. La vérification se fait **dans la page** (elle a besoin d'un navigateur).

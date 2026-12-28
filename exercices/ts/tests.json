@@ -64,5 +64,19 @@
    "entree": "a b trois",
    "sortie": "TROIS\n4"
   }
+ ],
+ "ex6": [
+  {
+   "entree": "Ada Bob Cyd\nBob",
+   "sortie": "1"
+  },
+  {
+   "entree": "Ada\nZoé",
+   "sortie": "absent"
+  },
+  {
+   "entree": "a b\na",
+   "sortie": "0"
+  }
  ]
 }
