@@ -56,3 +56,30 @@ Tu cherches une notion ? Voici où l'apprendre.
 | Bases de données et SQL | [S23](semaines/s23.md), [S25](semaines/s25.md) |
 | Réseau, sécurité | [S29](semaines/s29.md), [S30](semaines/s30.md) |
 
+## JavaScript
+
+| Notion | Où |
+|---|---|
+| Types, conversions, conditions, boucles | [S11](semaines/s11.md) |
+| Paramètres et valeurs par défaut | [S11](semaines/s11.md) |
+| Tableaux, reduce, Set, textes | [S12](semaines/s12.md) |
+| Données, asynchrone, modules, dates | [S15](semaines/s15.md) |
+
+## Java
+
+| Notion | Où |
+|---|---|
+| Types, texte, saisie, conditions, boucles | [S17](semaines/s17.md) |
+| Méthodes, paramètres, surcharge | [S17](semaines/s17.md) |
+| Classes, constructeurs, static | [S18](semaines/s18.md) |
+| Interfaces, héritage, enum, record | [S19](semaines/s19.md) |
+| Collections, génériques, exceptions | [S20](semaines/s20.md) |
+
+## SQL
+
+| Notion | Où |
+|---|---|
+| Tables, contraintes, clés | [S23](semaines/s23.md) |
+| SELECT, filtres, UPDATE, DELETE | [S23](semaines/s23.md) |
+| Regroupements, jointures | [S25](semaines/s25.md) |
+| Sous-requêtes, index, transactions | [S25](semaines/s25.md) |
