@@ -102,7 +102,7 @@ N'installe pas tout d'un coup.
 | Semaine 9 | [Git](https://git-scm.com/downloads) et un compte [GitHub](https://github.com/) | garder et partager ton code |
 | Semaine 11 | [Node.js](https://nodejs.org/) 24 | JavaScript, TypeScript, React, projet |
 | Semaine 17 | [JDK](https://adoptium.net/) 17 ou plus | Java |
-| Semaine 27 | `gcc` (sous Windows avec [MSYS2](https://www.msys2.org/)) | C |
+| Semaine 27 (conseillé) | `gcc` (sous Windows avec [MSYS2](https://www.msys2.org/)) | C |
 | Semaines 31 à 38 | [Go](https://go.dev/dl/), [Ruby](https://www.ruby-lang.org/fr/downloads/) ou le langage choisi | autonomie |
 | Projet complet, facultatif | [Docker](https://docs.docker.com/get-started/get-docker/) | emballer l'application |
 
@@ -125,4 +125,4 @@ Tu ne seras pas expert de chaque langage rencontré : l'expérience vient avec l
 
 ## Logiciels libres utilisés
 
-La page de code repose sur [Pyodide](https://github.com/pyodide/pyodide) (MPL 2.0), [CodeMirror](https://github.com/codemirror/dev) (MIT) et [friendly-traceback](https://github.com/friendly-traceback/friendly-traceback) (MIT) avec ses dépendances stack_data, executing, asttokens et pure_eval (MIT).
+La page de code repose sur [Pyodide](https://github.com/pyodide/pyodide) (MPL 2.0), [CodeMirror](https://github.com/codemirror/dev) (MIT) et [friendly-traceback](https://github.com/friendly-traceback/friendly-traceback) (MIT) avec ses dépendances stack_data, executing, asttokens et pure_eval (MIT). Le C est compilé par [Clang/LLVM](https://llvm.org/) (Apache 2.0 avec exception LLVM), dans sa version WebAssembly de [YoWASP](https://github.com/YoWASP/clang) (ISC).

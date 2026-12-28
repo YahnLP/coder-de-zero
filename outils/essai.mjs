@@ -3,6 +3,8 @@ import fs from "fs";
 import {executer as executerTs} from "./ts.mjs";
 import {loadPyodide} from "../node_modules/pyodide/pyodide.mjs";
 await import("../docs/xtra/js-executer.js");
+const {runClang} = await import("@yowasp/clang");
+const c_ = await import("../docs/xtra/c-executer.mjs");
 const py = await loadPyodide();
 await py.loadPackage("sqlite3").catch(() => {});
 py.FS.mkdirTree("/atelier");
@@ -13,7 +15,7 @@ const atelier = py.pyimport("atelier");
 let n = 0, ko = 0;
 for (const d of fs.readdirSync("exercices").sort()) {
   const tests = JSON.parse(fs.readFileSync(`exercices/${d}/tests.json`));
-  for (const [ex, cas] of Object.entries(tests)) for (const ext of ["py", "js", "sql", "ts", "tsx"]) {
+  for (const [ex, cas] of Object.entries(tests)) for (const ext of ["py", "js", "sql", "ts", "tsx", "c"]) {
     const f = `corriges/${d}/${ex}.${ext}`;
     if (!fs.existsSync(f)) continue;
     const code = fs.readFileSync(f, "utf8"); let ok, detail;
@@ -24,6 +26,8 @@ for (const d of fs.readdirSync("exercices").sort()) {
       // Une page neuve par essai, comme avec verifier.py
       ok = true;
       for (const c of cas) { const r = await executerTs(code, f, c.entree); if (r.erreur || r.sortie.trimEnd() !== c.sortie) { ok = false; detail = JSON.stringify(r) + " attendu " + c.sortie; break; } }
+    } else if (ext === "c") {
+      const r = c_.juger(await c_.compiler(runClang, code), cas); ok = r.ok && !r.avertissements.length; detail = JSON.stringify(r);
     } else { const r = JSON.parse(atelier.verifier(code, `${ex}.${ext}`, JSON.stringify(cas))); ok = r.ok; detail = r.court; }
     n++; if (!ok) { ko++; console.log(f, detail.slice(0, 300)); }
   }

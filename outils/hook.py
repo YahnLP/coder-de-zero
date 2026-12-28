@@ -58,7 +58,7 @@ def on_post_build(config):
         exercices = {}
         for nom in cas:
             departs = {f.suffix[1:]: f.read_text(encoding="utf-8")
-                       for ext in ("py", "js", "sql", "ts", "tsx", "html") for f in dossier.glob(f"{nom}.{ext}")}
+                       for ext in ("py", "js", "sql", "ts", "tsx", "html", "c") for f in dossier.glob(f"{nom}.{ext}")}
             if departs:
                 exercices[nom] = {"departs": departs, "cas": cas[nom]}
         if exercices:
@@ -67,6 +67,10 @@ def on_post_build(config):
     shutil.copy(RACINE / "aide.py", site / "xtra" / "aide.py")
 
     vendor = site / "vendor"
+    clang = RACINE / "node_modules" / "@yowasp" / "clang"
+    if not clang.is_dir():
+        raise SystemExit("Atelier : lance d'abord « npm ci ».")
+    shutil.copytree(clang / "gen", vendor / "clang", dirs_exist_ok=True)
     (vendor / "pyodide").mkdir(parents=True, exist_ok=True)
     source = RACINE / "node_modules" / "pyodide"
     if not source.is_dir():
