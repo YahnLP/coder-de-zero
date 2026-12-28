@@ -15,10 +15,9 @@
 .md-typeset a.jeu-monde.fini{border-color:#22c7a9;background:rgba(34,199,169,.12)}
 .jeu-monde span{font-size:.72rem;opacity:.8}
 .jeu-badge{text-align:center;padding:.7rem;border-radius:1rem;border:2px dashed rgba(127,127,127,.4);opacity:.6}
-.jeu-badge i{display:block;width:2.4rem;height:2.4rem;margin:0 auto .3rem;background:#999;clip-path:polygon(50% 0,63% 35%,100% 38%,71% 61%,81% 98%,50% 77%,19% 98%,29% 61%,0 38%,37% 35%)}
+.jeu-badge .jeu-logo{display:block;width:2.6rem;height:2.6rem;margin:0 auto .3rem}
 .jeu-badge strong,.jeu-badge span{display:block;font-size:.72rem}
 .jeu-badge.obtenu{opacity:1;border:2px solid #ffb300;background:rgba(255,213,74,.15)}
-.jeu-badge.obtenu i{background:linear-gradient(135deg,#ffd54a,#ff8f00)}
 .jeu-pourquoi{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));margin:1rem 0}
 .jeu-pourquoi>div{border-radius:.9rem;padding:.7rem .9rem;background:rgba(139,92,246,.12);border-left:.3rem solid #8b5cf6}
 .jeu-pourquoi p{margin:.2rem 0 0}
@@ -77,3 +76,15 @@
 .atelier .jeu-bouton.atelier-principal{background:#0a8f6c;border-color:#0a8f6c;color:#fff}
 .atelier .jeu-bouton{padding:.3rem .8rem}
 @media (min-width:62rem){.jeu-carte{grid-template-columns:repeat(auto-fit,minmax(8rem,1fr))}}
+.jeu-medailles{display:inline-flex;flex:none;align-items:center;gap:.15rem;margin:0 .2rem;padding:.15rem .3rem;border:0;border-radius:2rem;background:rgba(127,127,127,.22);color:inherit;font:inherit;font-size:.65rem;font-weight:700;cursor:pointer}
+.jeu-medailles .jeu-logo{width:1.1rem;height:1.1rem;box-shadow:0 0 0 1px #fff;border-radius:50%}
+.jeu-medailles span{margin-left:.15rem}
+.jeu-droite{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:.3rem}
+/* Petit écran : seulement les derniers logos, le compteur dit le total */
+@media (max-width:29.99em){.md-header__title{visibility:hidden;min-width:0;margin:0}.md-header .jeu-puce{margin:0}.jeu-medailles .jeu-logo:not(:nth-last-child(2)){display:none}.jeu-medailles{font-size:.6rem}}
+@media (min-width:30em) and (max-width:76.24em){.jeu-medailles .jeu-logo:nth-last-child(n+6){display:none}}
+#jeu-panneau{position:fixed;top:3rem;right:.5rem;width:min(32rem,calc(100vw - 1rem));max-height:calc(100vh - 4rem);overflow:auto;box-sizing:border-box;z-index:15;padding:1rem;border:2px solid #8b5cf6;border-radius:1rem;background:var(--md-default-bg-color,Canvas);color:var(--md-default-fg-color,CanvasText);box-shadow:0 .5rem 2rem rgba(0,0,0,.35);font-size:15px}
+#jeu-panneau .jeu-badges{grid-template-columns:repeat(auto-fill,minmax(5.5rem,1fr));gap:.5rem}
+#jeu-panneau>strong{display:block;margin-bottom:.6rem}
+.jeu-toast .jeu-logo{width:2.2rem;height:2.2rem;float:left;margin-right:.6rem}
+@media print{.jeu-medailles,#jeu-panneau{display:none!important}}

@@ -38,12 +38,59 @@
     return [["Premier duel","Réussir une mission",missions() >= 1],["Dompteur de génie","Réussir les 7 missions",missions() >= 7],["Tenace","Réussir après 5 attaques",etat.tenace],["Architecte d'objets","Réussir la semaine 19 bis",objetsFait()],["Premier pas","Valider un exercice",nbEx() >= 1],["Lancé","10 exercices",nbEx() >= 10],["Infatigable","50 exercices",nbEx() >= 50],["Régulier","Travailler 3 jours différents",etat.jours.length >= 3]]
       .concat(MONDES.map(function (m) { return ["Monde " + m[0], "Valider les semaines " + m[2] + " à " + m[3], faites(m[2], m[3]) === m[3] - m[2] + 1 && (m[2] !== 17 || objetsFait())]; }));
   }
+  // Un logo par badge, dans le même ordre que badges() : [couleur, tracé]
+  var LOGOS = [
+    ["#e11d48","M13 3 6 13.5h5L10 21l8-11h-5z"],                                   // éclair
+    ["#d97706","M4 8l4.5 4L12 5.5l3.5 6.5L20 8l-2 10H6z"],                         // couronne
+    ["#0f766e","M3 19 9.5 7l3.5 6 2.5-3.5L21 19z"],                                // sommet
+    ["#7c3aed","M12 3l8 4.5v9L12 21l-8-4.5v-9zM6.5 8.7 12 11.8l5.5-3.1L12 5.6zM11 13.5 6 10.7v4.7l5 2.8zm2 0v4.7l5-2.8v-4.7z"], // cube
+    ["#16a34a","M9.5 18 3.5 12l2.5-2.5 3.5 3.5L18 4.5 20.500 7z"],                    // coche
+    ["#2563eb","M12 2c4 3 5 7 4 12l3 4v3l-5-3h-4l-5 3v-3l3-4C7 9 8 5 12 2zm0 6a2 2 0 100 4 2 2 0 000-4z"], // fusée
+    ["#db2777","M7 7.500c2.500 0 3.700 1.700 5 3 1.300-1.300 2.500-3 5-3a4.500 4.500 0 110 9c-2.500 0-3.700-1.700-5-3-1.300 1.300-2.500 3-5 3a4.500 4.500 0 110-9zm0 2.500a2 2 0 100 4c1 0 1.800-.8 2.800-2-1-1.200-1.800-2-2.800-2zm10 0c-1 0-1.800.8-2.800 2 1 1.200 1.800 2 2.8 2a2 2 0 100-4z"], // infini
+    ["#0891b2","M7 3h2v2h6V3h2v2h3v16H4V5h3zm-1 7v9h12v-9zm2 2h3v3H8z"],           // calendrier
+    ["#1d4ed8","M3 15h8v5H3zm10 0h8v5h-8zM8 8h8v5H8z"],                            // briques : les fondations
+    ["#ca8a04","M12 3a9 9 0 110 18 9 9 0 010-18zm-6.800 8h3.300c.1-1.900.5-3.600 1.100-4.900A7 7 0 005.200 11zm0 2a7 7 0 004.400 4.900c-.6-1.300-1-3-1.100-4.900zm5.300 0c.2 3.500 1 5.500 1.5 5.800.5-.3 1.300-2.300 1.500-5.800zm0-2h3c-.2-3.500-1-5.500-1.500-5.800-.5.3-1.300 2.300-1.5 5.800zm5 2c-.1 1.900-.5 3.600-1.100 4.900a7 7 0 004.400-4.9zm3.3-2a7 7 0 00-4.400-4.900c.6 1.300 1 3 1.100 4.900z"], // globe
+    ["#c2410c","M12 3c4.400 0 8 1.300 8 3s-3.600 3-8 3-8-1.300-8-3 3.600-3 8-3zM4 9c1.500 1.300 4.500 2 8 2s6.500-.7 8-2v3c0 1.700-3.600 3-8 3s-8-1.300-8-3zm0 6c1.500 1.300 4.500 2 8 2s6.500-.7 8-2v3c0 1.700-3.600 3-8 3s-8-1.300-8-3z"], // base de données
+    ["#9333ea","M4 4h6v2a2 2 0 104 0V4h6v6h-2a2 2 0 100 4h2v6h-6v-2a2 2 0 10-4 0v2H4v-6h2a2 2 0 100-4H4z"], // puzzle
+    ["#0369a1","M12 2a10 10 0 110 20 10 10 0 010-20zm0 2a8 8 0 100 16 8 8 0 000-16zm4.500 3.500-3 6-6 3 3-6zM12 11a1 1 0 100 2 1 1 0 000-2z"] // boussole
+  ];
+  function logo(i, obtenu) {
+    var NS = "http://www.w3.org/2000/svg", s = document.createElementNS(NS, "svg"), c = document.createElementNS(NS, "circle"), p = document.createElementNS(NS, "path");
+    s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("class", "jeu-logo"); s.setAttribute("aria-hidden", "true");
+    c.setAttribute("cx", 12); c.setAttribute("cy", 12); c.setAttribute("r", 12); c.setAttribute("fill", obtenu ? LOGOS[i][0] : "#8a8a93");
+    p.setAttribute("d", LOGOS[i][1]); p.setAttribute("fill", "#fff"); p.setAttribute("fill-rule", "evenodd"); p.setAttribute("transform", "translate(4.2 4.2) scale(.65)");
+    s.append(c, p); return s;
+  }
+  function liste() {
+    var g = el("div", "jeu-badges");
+    badges().forEach(function (b, i) {
+      var d = el("div", "jeu-badge" + (b[2] ? " obtenu" : ""));
+      d.append(logo(i, b[2]), el("strong", "", b[0]), el("span", "", b[2] ? "Obtenu" : b[1]));
+      g.append(d);
+    });
+    return g;
+  }
+  // La barre du haut : les logos gagnés, et un appui ouvre la liste complète
+  function medailles() {
+    var z = el("button", "jeu-medailles"); z.type = "button"; z.setAttribute("aria-expanded", "false");
+    z.onclick = function () {
+      var p = document.getElementById("jeu-panneau");
+      if (p) return fermer();
+      p = el("div"); p.id = "jeu-panneau"; p.setAttribute("role", "dialog"); p.setAttribute("aria-label", "Mes badges");
+      var x = el("button", "jeu-bouton", "Fermer"); x.type = "button"; x.onclick = fermer;
+      p.append(el("strong", "", "Mes badges"), liste(), x); document.body.append(p);
+      z.setAttribute("aria-expanded", "true"); x.focus();
+    };
+    function fermer() { var p = document.getElementById("jeu-panneau"); if (p) p.remove(); z.setAttribute("aria-expanded", "false"); z.focus(); }
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && document.getElementById("jeu-panneau")) fermer(); });
+    return z;
+  }
   function el(nom, classe, texte) { var e = document.createElement(nom); if (classe) e.className = classe; if (texte !== undefined) e.textContent = texte; return e; }
   function barre(part) { var b = el("div", "jeu-barre"), i = el("i"); i.style.width = Math.round(part * 100) + "%"; b.append(i); return b; }
-  function toast(titre, texte) {
+  function toast(titre, texte, image) {
     var z = document.getElementById("jeu-toasts");
     if (!z) { z = el("div"); z.id = "jeu-toasts"; z.setAttribute("role", "status"); document.body.append(z); }
-    var t = el("div", "jeu-toast"); t.append(el("strong", "", titre), el("span", "", texte)); z.append(t);
+    var t = el("div", "jeu-toast"); if (image) t.append(image); t.append(el("strong", "", titre), el("span", "", texte)); z.append(t);
     setTimeout(function () { t.remove(); }, 4500);
   }
   function confettis() {
@@ -63,13 +110,20 @@
     var apres = niveau(), gain = apres.xp - avant.xp;
     if (gain > 0) toast("+" + gain + " XP", "Total : " + apres.xp + " XP");
     if (apres.rang > avant.rang) { toast("Niveau " + apres.rang, "Tu deviens : " + apres.nom); confettis(); }
-    badges().forEach(function (b, i) { if (b[2] && !b0[i]) { toast("Nouveau badge : " + b[0], b[1]); confettis(); } });
+    badges().forEach(function (b, i) { if (b[2] && !b0[i]) { toast("Nouveau badge : " + b[0], b[1], logo(i, true)); confettis(); } });
     peindre();
   }
   function peindre() {
     var n = niveau();
     var puce = document.querySelector(".jeu-puce");
     if (puce) puce.textContent = "Niv. " + n.rang + " · " + n.xp + " XP";
+    var tous = badges(), gagnes = [];
+    tous.forEach(function (b, i) { if (b[2]) gagnes.push(i); });
+    document.querySelectorAll(".jeu-medailles").forEach(function (z) {
+      var texte = "Mes badges : " + gagnes.length + " sur " + tous.length;
+      z.title = texte; z.setAttribute("aria-label", texte);
+      z.replaceChildren.apply(z, (gagnes.length ? gagnes.map(function (i) { return logo(i, true); }) : [logo(0, false)]).concat(el("span", "", gagnes.length + "/" + tous.length)));
+    });
     accueil();
   }
   function explications(titres, textes) {
@@ -123,13 +177,7 @@
     var web = el("a", "jeu-cta", "Développement web : pages, React, API"); web.href = racine + "modules/web/"; z.append(web);
     var att = el("a", "jeu-cta", "Mon attestation"); att.href = racine + "attestation/"; z.append(att);
     z.append(el("h2", "", "Tes badges"));
-    var g = el("div", "jeu-badges");
-    badges().forEach(function (b) {
-      var d = el("div", "jeu-badge" + (b[2] ? " obtenu" : ""));
-      d.append(el("i"), el("strong", "", b[0]), el("span", "", b[2] ? "Obtenu" : b[1]));
-      g.append(d);
-    });
-    z.append(g);
+    z.append(liste());
   }
   // Leçon en petites étapes : une question ouvre la suivante
   function etapes(art) {
@@ -472,8 +520,10 @@
   }
   window.Jeu = {mission: mission};
   function demarrer() {
+    // Icône utilisée quand on ajoute le site à l'écran d'accueil d'un téléphone
+    var icone = el("link"); icone.rel = "apple-touch-icon"; icone.href = racine + "apple-touch-icon.png"; document.head.append(icone);
     var entete = document.querySelector(".md-header__inner");
-    if (entete) { var p = el("a", "jeu-puce"); p.href = racine; entete.insertBefore(p, entete.querySelector(".md-header__title").nextSibling); }
+    if (entete) { var p = el("a", "jeu-puce"); p.href = racine; entete.insertBefore(p, entete.querySelector(".md-header__title").nextSibling); p.after(medailles()); }
     var page = location.pathname.match(/genie\/(\w+)\.html$/);
     if (page) {
       courante = CLES.concat([BONUS]).find(function (c) { return c[1] === page[1]; });
@@ -481,7 +531,7 @@
       if (courante && h1) {
         var t = window.MISSIONS[courante[0]];
         h1.after(explications(["Pourquoi ?", "Comment jouer"], t.slice(0, 2)));
-        var haut = el("div", "jeu-haut"), r = el("a", "", "Carte du parcours"), pu = el("span", "jeu-puce"); r.href = racine; haut.append(r, pu); document.body.prepend(haut);
+        var haut = el("div", "jeu-haut"), r = el("a", "", "Carte du parcours"), pu = el("span", "jeu-puce"); r.href = racine; var droite = el("div", "jeu-droite"); droite.append(pu, medailles()); haut.append(r, droite); document.body.prepend(haut);
       }
     }
     if (/\/passerelle(\/|\.html)/.test(location.pathname)) passerelle();
