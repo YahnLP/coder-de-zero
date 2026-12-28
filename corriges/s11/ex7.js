@@ -8,5 +8,10 @@ function calculerTotal(prix, quantite = 1) {
   return prix * quantite;
 }
 
-const mots = input().split(" ").map(Number);
-console.log(calculerTotal(...mots));
+const prix = Number(input());
+const quantite = input();
+if (quantite === "-") {
+  console.log(calculerTotal(prix));
+} else {
+  console.log(calculerTotal(prix, Number(quantite)));
+}
