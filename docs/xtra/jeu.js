@@ -290,13 +290,18 @@
       ordre.forEach(function (o) { panneaux[o].hidden = o !== nom; });
       Array.from(onglets.children).forEach(function (b) { b.setAttribute("aria-pressed", String(b.textContent === nom)); });
     }
+    // Revient au début de l'étape affichée, juste sous les onglets (collés, eux ne servent pas de repère)
+    function debut(nom, toujours) {
+      var y = panneaux[nom].getBoundingClientRect().top + scrollY - onglets.offsetHeight - (parseFloat(getComputedStyle(onglets).top) || 0);
+      if (toujours || scrollY > y) scrollTo({top: y, behavior: "instant"});
+    }
     var apres = onglets;
     ordre.forEach(function (nom, i) {
-      var b = el("button", "", nom); b.type = "button"; b.onclick = function () { montrer(nom); }; onglets.append(b);
+      var b = el("button", "", nom); b.type = "button"; b.onclick = function () { montrer(nom); debut(nom); }; onglets.append(b);
       var p = el("section"); panneaux[nom] = p; apres.after(p); apres = p;
       groupes[nom].forEach(function (e) { p.append(e); });
       if (nom === "Valider") valider(p);
-      if (ordre[i + 1]) { var s = el("button", "jeu-bouton suite", "Étape suivante : " + ordre[i + 1]); s.type = "button"; s.onclick = function () { montrer(ordre[i + 1]); onglets.scrollIntoView(); }; p.append(s); }
+      if (ordre[i + 1]) { var s = el("button", "jeu-bouton suite", "Étape suivante : " + ordre[i + 1]); s.type = "button"; s.onclick = function () { montrer(ordre[i + 1]); debut(ordre[i + 1], true); }; p.append(s); }
     });
     function ancre() {
       var c = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
