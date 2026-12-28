@@ -57,7 +57,7 @@ nav:
     - "S02. Variables, saisie et types": semaines/s02.md
     - "S03. Conditions": semaines/s03.md
     - "S04. Boucles": semaines/s04.md
-    - "S05. Procédures et fonctions": semaines/s05.md
+    - "S05. Fonctions": semaines/s05.md
     - "S06. Listes": semaines/s06.md
     - "S07. Dictionnaires": semaines/s07.md
     - "S08. Fichiers et erreurs": semaines/s08.md
