@@ -88,5 +88,19 @@
    "entree": "chat chat chat",
    "sortie": "1 12"
   }
+ ],
+ "ex8": [
+  {
+   "entree": "8 15 10 3",
+   "sortie": "15 - 10"
+  },
+  {
+   "entree": "2 4",
+   "sortie": "aucune"
+  },
+  {
+   "entree": "20",
+   "sortie": "20"
+  }
  ]
 }

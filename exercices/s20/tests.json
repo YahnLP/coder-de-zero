@@ -46,5 +46,19 @@
    "entree": "fin Zoe",
    "sortie": "inconnu"
   }
+ ],
+ "ex5": [
+  {
+   "entree": "a b a c",
+   "sortie": "3"
+  },
+  {
+   "entree": "x x x",
+   "sortie": "1"
+  },
+  {
+   "entree": "un deux trois",
+   "sortie": "3"
+  }
  ]
 }

@@ -46,5 +46,19 @@
    "entree": "0 9",
    "sortie": "0"
   }
+ ],
+ "ex5": [
+  {
+   "entree": "3",
+   "sortie": "Ticket 1\nTicket 2\nTicket 3"
+  },
+  {
+   "entree": "1",
+   "sortie": "Ticket 1"
+  },
+  {
+   "entree": "5",
+   "sortie": "Ticket 1\nTicket 2\nTicket 3\nTicket 4\nTicket 5"
+  }
  ]
 }

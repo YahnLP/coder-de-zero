@@ -98,5 +98,23 @@
    "entree": "9\n2\n2",
    "sortie": "impossible"
   }
+ ],
+ "ex7": [
+  {
+   "entree": "20\noui",
+   "sortie": "entre"
+  },
+  {
+   "entree": "15\noui",
+   "sortie": "refusé"
+  },
+  {
+   "entree": "30\nnon",
+   "sortie": "refusé"
+  },
+  {
+   "entree": "16\noui",
+   "sortie": "entre"
+  }
  ]
 }

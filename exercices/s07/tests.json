@@ -84,5 +84,19 @@
    "entree": "c b a\na b c",
    "sortie": "a b c"
   }
+ ],
+ "ex8": [
+  {
+   "entree": "3\nAda 36\nTom 12\nLina 18",
+   "sortie": "Ada\nLina"
+  },
+  {
+   "entree": "1\nBob 50",
+   "sortie": "Bob"
+  },
+  {
+   "entree": "2\nA 17\nB 19",
+   "sortie": "B"
+  }
  ]
 }

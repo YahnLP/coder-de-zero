@@ -58,5 +58,51 @@
    "entree": "7\n0",
    "sortie": "impossible"
   }
+ ],
+ "ex7": [
+  {
+   "entree": "{\"nom\": \"Ada\", \"notes\": [15, 12]}",
+   "sortie": "Ada 27"
+  },
+  {
+   "entree": "{\"nom\": \"Bob\", \"notes\": []}",
+   "sortie": "Bob 0"
+  },
+  {
+   "entree": "{\"notes\": [20], \"nom\": \"Zoé\"}",
+   "sortie": "Zoé 20"
+  }
+ ],
+ "ex8": [
+  {
+   "entree": "2030-01-28",
+   "sortie": "2030-02-11"
+  },
+  {
+   "entree": "2030-12-25",
+   "sortie": "2031-01-08"
+  },
+  {
+   "entree": "2028-02-20",
+   "sortie": "2028-03-05"
+  }
+ ],
+ "ex9": [
+  {
+   "entree": "30",
+   "sortie": "30"
+  },
+  {
+   "entree": "-2",
+   "sortie": "refusé"
+  },
+  {
+   "entree": "abc",
+   "sortie": "refusé"
+  },
+  {
+   "entree": "0",
+   "sortie": "0"
+  }
  ]
 }

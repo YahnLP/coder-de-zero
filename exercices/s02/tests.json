@@ -80,5 +80,33 @@
    "entree": "10\n0",
    "sortie": "Total : 0.00 euros"
   }
+ ],
+ "ex8": [
+  {
+   "entree": "7\n1",
+   "sortie": "71\n8"
+  },
+  {
+   "entree": "12\n30",
+   "sortie": "1230\n42"
+  },
+  {
+   "entree": "0\n0",
+   "sortie": "00\n0"
+  }
+ ],
+ "ex9": [
+  {
+   "entree": "10\n3",
+   "sortie": "3.33"
+  },
+  {
+   "entree": "50\n4",
+   "sortie": "12.5"
+  },
+  {
+   "entree": "7.5\n2",
+   "sortie": "3.75"
+  }
  ]
 }
