@@ -3,6 +3,14 @@
   {
    "entree": "vis 5 clou 2 vis -1 fin",
    "sortie": "clou 2\nvis 4"
+  },
+  {
+   "entree": "fin",
+   "sortie": ""
+  },
+  {
+   "entree": "zinc 1 ail 4 zinc 2 ail -4 fin",
+   "sortie": "ail 0\nzinc 3"
   }
  ],
  "ex2": [
@@ -19,6 +27,14 @@
   {
    "entree": "3 a b c",
    "sortie": "c\nb\na"
+  },
+  {
+   "entree": "1 seul",
+   "sortie": "seul"
+  },
+  {
+   "entree": "4 w x y z",
+   "sortie": "z\ny\nx\nw"
   }
  ],
  "ex4": [

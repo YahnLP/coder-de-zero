@@ -3,12 +3,28 @@
   {
    "entree": "100 50",
    "sortie": "120\n60"
+  },
+  {
+   "entree": "10 200",
+   "sortie": "12\n240"
+  },
+  {
+   "entree": "0 35",
+   "sortie": "0\n42"
   }
  ],
  "ex2": [
   {
    "entree": "1 2 3",
    "sortie": "6"
+  },
+  {
+   "entree": "10 -4 2",
+   "sortie": "8"
+  },
+  {
+   "entree": "0 0 0",
+   "sortie": "0"
   }
  ],
  "ex3": [

@@ -41,6 +41,14 @@
   {
    "entree": "2",
    "sortie": "2\n4\n6\n8\n10\n12\n14\n16\n18\n20"
+  },
+  {
+   "entree": "7",
+   "sortie": "7\n14\n21\n28\n35\n42\n49\n56\n63\n70"
+  },
+  {
+   "entree": "0",
+   "sortie": "0\n0\n0\n0\n0\n0\n0\n0\n0\n0"
   }
  ],
  "ex5": [

@@ -23,12 +23,28 @@
   {
    "entree": "compter\najouter a\najouter b\ncompter\nquitter",
    "sortie": "0\n2"
+  },
+  {
+   "entree": "quitter",
+   "sortie": ""
+  },
+  {
+   "entree": "ajouter x\najouter y\najouter z\ncompter\najouter w\ncompter\nquitter",
+   "sortie": "3\n4"
   }
  ],
  "ex4": [
   {
    "entree": "ajouter pain complet\najouter lait\nchercher pain\nchercher riz\nquitter",
    "sortie": "pain complet\nrien"
+  },
+  {
+   "entree": "chercher a\nquitter",
+   "sortie": "rien"
+  },
+  {
+   "entree": "ajouter lire Dune\najouter rendre Dune\najouter courses\nchercher Dune\nquitter",
+   "sortie": "lire Dune\nrendre Dune"
   }
  ]
 }

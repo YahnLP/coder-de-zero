@@ -17,6 +17,14 @@
   {
    "entree": "/livres?id=12&tri=titre",
    "sortie": "id=12\ntri=titre"
+  },
+  {
+   "entree": "/recherche?q=dune",
+   "sortie": "q=dune"
+  },
+  {
+   "entree": "/a?x=1&y=2&z=3",
+   "sortie": "x=1\ny=2\nz=3"
   }
  ],
  "ex3": [

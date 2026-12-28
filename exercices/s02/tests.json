@@ -47,6 +47,14 @@
   {
    "entree": "chat\nchien",
    "sortie": "chien chat"
+  },
+  {
+   "entree": "Ada\nLovelace",
+   "sortie": "Lovelace Ada"
+  },
+  {
+   "entree": "7\n3",
+   "sortie": "3 7"
   }
  ],
  "ex6": [

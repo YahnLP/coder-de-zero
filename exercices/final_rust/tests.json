@@ -7,6 +7,18 @@
   {
    "entree": "ajouter pain\ncocher 0\ncocher 2\ncocher x\nlister\nquitter",
    "sortie": "erreur\nerreur\nerreur\n1 [ ] pain"
+  },
+  {
+   "entree": "lister\najouter appeler Ada ce soir\nlister\nquitter",
+   "sortie": "1 [ ] appeler Ada ce soir"
+  },
+  {
+   "entree": "supprimer 1\najouter a\ncocher 1\ncocher 1\nlister\nquitter",
+   "sortie": "inconnu\n1 [x] a"
+  },
+  {
+   "entree": "ajouter a\najouter b\najouter c\ncocher 3\ncocher 1\nlister\nquitter",
+   "sortie": "1 [x] a\n2 [ ] b\n3 [x] c"
   }
  ]
 }

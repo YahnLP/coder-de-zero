@@ -19,5 +19,7 @@ while (($ligne = fgets(STDIN)) !== false) {
         }
     } elseif ($commande === "quitter") {
         break;
+    } elseif ($commande !== "") {
+        echo "inconnu\n";
     }
 }

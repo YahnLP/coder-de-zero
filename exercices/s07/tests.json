@@ -23,12 +23,28 @@
   {
    "entree": "vis 5\nclou 2\nvis -1\nfin",
    "sortie": "clou 2\nvis 4"
+  },
+  {
+   "entree": "fin",
+   "sortie": ""
+  },
+  {
+   "entree": "zinc 1\nail 4\nzinc 2\nail -4\nfin",
+   "sortie": "ail 0\nzinc 3"
   }
  ],
  "ex4": [
   {
    "entree": "bob",
    "sortie": "b 2\no 1"
+  },
+  {
+   "entree": "banane",
+   "sortie": "a 2\nb 1\ne 1\nn 2"
+  },
+  {
+   "entree": "a",
+   "sortie": "a 1"
   }
  ],
  "ex5": [
@@ -45,6 +61,14 @@
   {
    "entree": "chat:cat chien:dog\nchat et chien",
    "sortie": "cat et dog"
+  },
+  {
+   "entree": "un:one deux:two\ndeux et un et trois",
+   "sortie": "two et one et trois"
+  },
+  {
+   "entree": "a:b\nrien",
+   "sortie": "rien"
   }
  ]
 }

@@ -3,6 +3,14 @@
   {
    "entree": "3",
    "sortie": "3\n6\n9\n12\n15\n18\n21\n24\n27\n30"
+  },
+  {
+   "entree": "7",
+   "sortie": "7\n14\n21\n28\n35\n42\n49\n56\n63\n70"
+  },
+  {
+   "entree": "0",
+   "sortie": "0\n0\n0\n0\n0\n0\n0\n0\n0\n0"
   }
  ],
  "ex2": [

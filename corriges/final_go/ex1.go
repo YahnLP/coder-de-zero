@@ -31,6 +31,8 @@ func main() {
 			fmt.Println(mots[1], stock[mots[1]])
 		case "quitter":
 			return
+		default:
+			fmt.Println("inconnu")
 		}
 	}
 }

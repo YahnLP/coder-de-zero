@@ -1,0 +1,56 @@
+{
+ "ex1": [
+  {
+   "entree": "12 8 15",
+   "sortie": "8 12 15\n15 12 8"
+  },
+  {
+   "entree": "5",
+   "sortie": "5\n5"
+  },
+  {
+   "entree": "-3 10 0 10",
+   "sortie": "-3 0 10 10\n10 10 0 -3"
+  },
+  {
+   "entree": "100 9 80",
+   "sortie": "9 80 100\n100 80 9"
+  }
+ ],
+ "ex2": [
+  {
+   "entree": "le chat dort",
+   "sortie": "LE CHAT DORT\ndort chat le"
+  },
+  {
+   "entree": "bonjour",
+   "sortie": "BONJOUR\nbonjour"
+  },
+  {
+   "entree": "un deux trois quatre",
+   "sortie": "UN DEUX TROIS QUATRE\nquatre trois deux un"
+  }
+ ],
+ "ex3": [
+  {
+   "entree": "7\n2",
+   "sortie": "3.50"
+  },
+  {
+   "entree": "1\n3",
+   "sortie": "0.33"
+  },
+  {
+   "entree": "5\n0",
+   "sortie": "impossible"
+  },
+  {
+   "entree": "-9\n4",
+   "sortie": "-2.25"
+  },
+  {
+   "entree": "0\n8",
+   "sortie": "0.00"
+  }
+ ]
+}
