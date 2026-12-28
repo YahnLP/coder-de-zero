@@ -1,8 +1,44 @@
-.diagramme svg { width: 100%; max-width: 720px; height: auto; }
-.diagramme rect { fill: none; stroke: var(--md-primary-fg-color); stroke-width: 2; }
-.diagramme text { fill: var(--md-default-fg-color); font-size: 15px; text-anchor: middle; }
-.diagramme path { fill: none; stroke: var(--md-default-fg-color); stroke-width: 2; }
-.diagramme text.petit { font-size: 12px; opacity: .75; }
+/* Schémas : charte "manuel" (générés par outils/figures.py) */
+.md-typeset figure.diagramme { display: block; width: 100%; max-width: 26rem; margin: 1.4em auto; padding: .8rem .6rem 0; box-sizing: border-box;
+  border: 1px solid var(--md-default-fg-color--lightest); border-radius: .7rem; background: var(--md-default-bg-color);
+  box-shadow: 0 .15rem .7rem rgba(30, 20, 60, .07); overflow: hidden; text-align: left; }
+.diagramme svg { display: block; width: 100%; height: auto; font-family: var(--md-text-font-family, sans-serif); }
+.md-typeset figure.diagramme figcaption { max-width: none; margin: .7rem -.6rem 0; padding: .55rem .8rem .65rem; font-style: normal; font-size: .68rem; line-height: 1.5;
+  border-top: 1px solid var(--md-default-fg-color--lightest); background: var(--md-code-bg-color); color: var(--md-default-fg-color); }
+.diagramme figcaption strong { display: block; color: var(--donnee); letter-spacing: .01em; }
+
+.diagramme { --donnee: #7c4dbe; --action: #0f766e; --question: #b45309; --sortie: #15803d; --erreur: #be123c; --neutre: #64748b; }
+[data-md-color-scheme="slate"] .diagramme { --donnee: #b794f4; --action: #4fd1c5; --question: #f6b863; --sortie: #6ee7a0; --erreur: #fb7195; --neutre: #a3b1c6; }
+
+.diagramme text { fill: var(--md-default-fg-color); font-size: 14px; text-anchor: middle; }
+.diagramme text.mono { font-family: var(--md-code-font-family, monospace); }
+.diagramme text.gras { font-weight: 700; }
+.diagramme text.petit { font-size: 12px; opacity: .78; }
+.diagramme text.titre { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .65; }
+.diagramme text.accent { fill: var(--donnee); opacity: 1; font-weight: 700; }
+.diagramme text.alerte { fill: var(--erreur); opacity: 1; font-weight: 700; }
+
+.diagramme .ombre { fill: #1e143c; opacity: .09; }
+.diagramme .b { stroke-width: 1.6; }
+.diagramme .donnee { --c: var(--donnee); } .diagramme .action { --c: var(--action); } .diagramme .question { --c: var(--question); }
+.diagramme .sortie { --c: var(--sortie); } .diagramme .erreur { --c: var(--erreur); } .diagramme .neutre { --c: var(--neutre); }
+.diagramme rect.b, .diagramme circle.b { stroke: var(--c); fill: color-mix(in srgb, var(--c) 13%, var(--md-default-bg-color)); }
+.diagramme rect.b.code { fill: #2b2540; stroke: #2b2540; }
+.diagramme rect.b.etiquette, .diagramme rect.etiquette { fill: var(--donnee); stroke: var(--donnee); }
+.diagramme rect.b.exclu { fill: none; stroke: var(--neutre); stroke-dasharray: 4 4; }
+.diagramme text.sur-code { fill: #f4f1ff; }
+.diagramme text.sur-etiquette, .diagramme text.sur-numero { fill: var(--md-default-bg-color); opacity: 1; font-weight: 700; }
+.diagramme text.sur-exclu { opacity: .55; }
+.diagramme .numero { fill: var(--donnee); stroke: var(--md-default-bg-color); stroke-width: 2; }
+.diagramme .entete { fill: var(--donnee); }
+.diagramme .cadre { fill: color-mix(in srgb, var(--donnee) 5%, var(--md-default-bg-color)); stroke: var(--donnee); stroke-width: 1.4; }
+
+.diagramme path.f { fill: none; stroke: var(--neutre); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.diagramme path.pointe { fill: var(--neutre); stroke: none; }
+.diagramme path.lien { fill: none; stroke: var(--neutre); stroke-width: 2.2; opacity: .7; }
+.diagramme path.filet { fill: none; stroke: var(--md-default-fg-color--lightest); stroke-width: 1; }
+.diagramme path.barre { fill: none; stroke: var(--erreur); stroke-width: 2.4; stroke-linecap: round; }
+.diagramme path.socle { fill: none; stroke: var(--neutre); stroke-width: 4; stroke-linecap: round; }
 
 .atelier-apercu { border: 1px dashed var(--md-default-fg-color--lighter); border-radius: .4rem; padding: .6rem; margin-top: .6rem; }
 .atelier-apercu input { border: 1px solid var(--md-default-fg-color--light); border-radius: .2rem; padding: .2rem .4rem; }
