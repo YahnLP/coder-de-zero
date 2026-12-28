@@ -8,26 +8,64 @@ Réponds à la question pour ouvrir l'étape suivante.
 
 <div class="jeu-etape" markdown="1">
 
-### Une requête, une réponse
+### Qu'est-ce qu'une API ?
 
-Une **API** est un guichet pour programmes : on lui adresse une demande précise, elle répond des données. Ta page web, une application mobile ou un autre serveur peuvent s'y présenter.
+Au restaurant, tu n'entres pas dans la cuisine. Tu parles au **serveur** : tu commandes un plat de la carte, il transmet, puis il revient avec l'assiette, ou avec « il n'y en a plus ».
 
-| Méthode | Intention | Exemple |
-|---|---|---|
-| `GET` | lire | `GET /livres` |
-| `POST` | créer | `POST /livres` |
-| `PUT` | remplacer | `PUT /livres/2` |
-| `DELETE` | supprimer | `DELETE /livres/2` |
+Une **API** (*interface de programmation*) joue ce rôle entre deux programmes. C'est la liste des demandes qu'un programme accepte, et des réponses qu'il rend.
 
-La réponse comporte un **statut** et souvent du JSON.
+- Le **client** demande : une page web, une application sur ton téléphone.
+- Le **serveur** répond : un programme qui tourne sur un autre ordinateur et garde les données.
 
-```js
-async function gerer(requete) {
-  return Response.json({ ok: true }, { status: 200 });
-}
+<figure class="graphe diagramme">
+<svg viewBox="0 0 360 116" role="img" aria-label="Le client et le serveur. Le client demande, le serveur contrôle puis répond. Il est seul à toucher aux données.">
+<rect class="ombre" x="4" y="17" width="96" height="70" rx="9"/><rect class="b action" x="4" y="14" width="96" height="70" rx="9"/><text class="t sur-action" x="52" y="47">client</text><text class="petit sur-action" x="52" y="76">téléphone</text><rect class="ombre" x="146" y="17" width="96" height="70" rx="9"/><rect class="b neutre" x="146" y="14" width="96" height="70" rx="9"/><text class="t sur-neutre" x="194" y="47">serveur</text><text class="petit sur-neutre" x="194" y="76">ton API</text><rect class="ombre" x="288" y="17" width="68" height="70" rx="9"/><rect class="b donnee" x="288" y="14" width="68" height="70" rx="9"/><text class="t sur-donnee" x="322" y="47">base</text><text class="petit sur-donnee" x="322" y="76">données</text><path class="f " d="M104 36L135.0 36.0"/><path class="pointe " d="M142 36L135.0 40.5L135.0 31.5Z"/><path class="f " d="M142 64L111.0 64.0"/><path class="pointe " d="M104 64L111.0 59.5L111.0 68.5Z"/><path class="f " d="M246 36L277.0 36.0"/><path class="pointe " d="M284 36L277.0 40.5L277.0 31.5Z"/><path class="f " d="M284 64L253.0 64.0"/><path class="pointe " d="M246 64L253.0 59.5L253.0 68.5Z"/><text class="petit accent" x="123" y="104">requête puis réponse</text>
+</svg>
+<figcaption><strong>Figure 1. Le client et le serveur</strong> <span>Le client demande, le serveur contrôle puis répond. Il est seul à toucher aux données.</span></figcaption>
+</figure>
+
+Tu en utilises tous les jours. Une application météo ne mesure rien elle-même : elle demande « quel temps à Dax ? » à un serveur, qui répond avec des données, que l'application dessine.
+
+**Pourquoi ne pas lire la base directement ?** Parce que le serveur **contrôle** chaque demande : qui la fait, si elle a du sens, ce qu'elle a le droit de voir.
+
+Dans ce module, **c'est toi qui écris le serveur**.
+
+<div class="jeu-quiz" data-id="apiq7" data-bonne="0" data-oui="Oui : elle demande, elle est le client." data-non="Qui pose la question ?">
+<p><strong>À toi :</strong> sur ton téléphone, l'application météo est :</p>
+<button type="button" data-choix="0">le client</button>
+<button type="button" data-choix="1">le serveur</button>
+<button type="button" data-choix="2">la base de données</button>
+<p class="jeu-retour" role="status"></p>
+</div>
+
+</div>
+
+<div class="jeu-etape" markdown="1">
+
+### La requête : ce que le client demande
+
+Le client envoie une **requête**. Elle contient toujours une **méthode** (l'intention) et une **adresse** (ce qu'elle vise).
+
+| Méthode | Intention | Exemple | En français |
+|---|---|---|---|
+| `GET` | lire | `GET /livres` | donne-moi les livres |
+| `POST` | créer | `POST /livres` | ajoute ce livre |
+| `PUT` | remplacer | `PUT /livres/2` | remplace le livre 2 |
+| `DELETE` | supprimer | `DELETE /livres/2` | retire le livre 2 |
+
+L'adresse complète se découpe ainsi :
+
+```
+https://bibli.example/livres/2
+        └─ le serveur ─┘└ chemin ┘
 ```
 
-`requete.method` donne la méthode, `requete.url` l'adresse, `await requete.json()` le contenu envoyé. `Request` et `Response` sont des objets standard du web.
+Certaines requêtes emportent un **contenu**, écrit en **JSON** (des données sous forme de texte, vues en semaine 15) :
+
+```
+POST /livres
+{"titre": "Ubik"}
+```
 
 Une lecture (`GET`) ne doit **rien modifier**.
 
@@ -36,6 +74,95 @@ Une lecture (`GET`) ne doit **rien modifier**.
 <button type="button" data-choix="0">GET</button>
 <button type="button" data-choix="1">POST</button>
 <button type="button" data-choix="2">DELETE</button>
+<p class="jeu-retour" role="status"></p>
+</div>
+
+</div>
+
+<div class="jeu-etape" markdown="1">
+
+### La réponse : ce que le serveur renvoie
+
+À chaque requête, le serveur renvoie **une** réponse, faite de deux parties :
+
+1. un **statut** : un nombre qui dit si cela s'est bien passé (`200` oui, `404` introuvable) ;
+2. un **contenu**, souvent en JSON.
+
+```
+200
+{"id": 2, "titre": "Emma"}
+```
+
+En JavaScript, on fabrique cette réponse avec `Response.json(contenu, { status: nombre })`. Sans `status`, le statut vaut 200.
+
+Ton serveur est une fonction : elle **reçoit** une requête et **renvoie** une réponse.
+
+<div class="jeu-quiz" data-id="apiq8" data-bonne="2" data-oui="Oui : un statut, et le plus souvent un contenu." data-non="Que contient la réponse ?">
+<p><strong>À toi :</strong> que renvoie toujours le serveur ?</p>
+<button type="button" data-choix="0">une page web complète</button>
+<button type="button" data-choix="1">le mot de passe du client</button>
+<button type="button" data-choix="2">une réponse avec un statut</button>
+<p class="jeu-retour" role="status"></p>
+</div>
+
+</div>
+
+<div class="jeu-etape" markdown="1">
+
+### Un exemple complet, commenté
+
+Voici l'API d'un cinéma. Elle sait faire deux choses : donner la liste des films, ou un seul film.
+
+```js
+// Les données gardées par le serveur
+const films = [
+  { id: 1, titre: "Alien" },
+  { id: 2, titre: "Heidi" },
+];
+
+// Une requête entre, une réponse sort
+async function gerer(requete) {
+  // « /films/2 » : la partie de l'adresse après le nom du serveur
+  const chemin = new URL(requete.url).pathname;
+
+  // Cas 1 : toute la liste
+  if (requete.method === "GET" && chemin === "/films") {
+    return Response.json(films);
+  }
+
+  // Cas 2 : un seul film (find renvoie undefined s'il n'y en a pas)
+  const film = films.find((f) => chemin === "/films/" + f.id);
+  if (requete.method === "GET" && film) {
+    return Response.json(film);
+  }
+
+  // Tout le reste : on le dit clairement
+  return Response.json({ erreur: "introuvable" }, { status: 404 });
+}
+```
+
+Suis le trajet d'une demande :
+
+<figure class="graphe diagramme">
+<svg viewBox="0 0 360 77" role="img" aria-label="Le trajet d&#x27;une requête. La fonction gerer reçoit la demande et choisit la réponse.">
+<rect class="ombre" x="4" y="17" width="102.667" height="52" rx="9"/><rect class="b neutre" x="4" y="14" width="102.667" height="52" rx="9"/><text class="t sur-neutre" x="55.3333" y="38" style="font-size:14.0px">GET /films/2</text><text class="petit sur-neutre" x="55.3333" y="58">requête</text><circle class="numero" cx="16" cy="14" r="10"/><text class="petit sur-numero" x="16" y="18" style="font-size:12px">1</text><path class="f " d="M108.667 40L119.7 40.0"/><path class="pointe " d="M126.667 40L119.7 44.5L119.7 35.5Z"/><rect class="ombre" x="128.667" y="17" width="102.667" height="52" rx="9"/><rect class="b action" x="128.667" y="14" width="102.667" height="52" rx="9"/><text class="t sur-action" x="180" y="38">gerer</text><text class="petit sur-action" x="180" y="58">ton code</text><circle class="numero" cx="140.667" cy="14" r="10"/><text class="petit sur-numero" x="140.667" y="18" style="font-size:12px">2</text><path class="f " d="M233.333 40L244.3 40.0"/><path class="pointe " d="M251.333 40L244.3 44.5L244.3 35.5Z"/><rect class="ombre" x="253.333" y="17" width="102.667" height="52" rx="9"/><rect class="b sortie" x="253.333" y="14" width="102.667" height="52" rx="9"/><text class="t sur-sortie" x="304.667" y="38">200 Heidi</text><text class="petit sur-sortie" x="304.667" y="58">réponse</text><circle class="numero" cx="265.333" cy="14" r="10"/><text class="petit sur-numero" x="265.333" y="18" style="font-size:12px">3</text>
+</svg>
+<figcaption><strong>Figure 2. Le trajet d&#x27;une requête</strong> <span>La fonction gerer reçoit la demande et choisit la réponse.</span></figcaption>
+</figure>
+
+| Le client envoie | La ligne qui répond | Il reçoit |
+|---|---|---|
+| `GET /films` | cas 1 | `200` et les deux films |
+| `GET /films/2` | cas 2 | `200` et Heidi |
+| `GET /films/9` | la dernière | `404` et `introuvable` |
+
+`async` est là car certaines lignes devront attendre, comme `await requete.json()` pour lire le contenu envoyé (semaine 15).
+
+<div class="jeu-quiz" data-id="apiq9" data-bonne="1" data-oui="Oui : aucun cas ne correspond, on arrive à la dernière ligne." data-non="Aucune condition n'est vraie : descends jusqu'en bas.">
+<p><strong>À toi :</strong> avec ce code, que reçoit-on pour <code>DELETE /films/1</code> ?</p>
+<button type="button" data-choix="0">200 et le film supprimé</button>
+<button type="button" data-choix="1">404 et introuvable</button>
+<button type="button" data-choix="2">rien du tout</button>
 <p class="jeu-retour" role="status"></p>
 </div>
 
@@ -141,7 +268,9 @@ En production, on ajoute HTTPS, une expiration du jeton, une limite des essais, 
 
 ## 3. S'entraîner
 
-Complète `gerer`. Le bas du fichier envoie les requêtes : ne le modifie pas. La ligne `JETON x` d'une saisie change de personne connectée.
+Dans chaque exercice, tu **complètes la fonction `gerer`** : ton serveur. Le bas du fichier joue le **client** : il lit une liste de requêtes, les donne une par une à `gerer`, puis affiche le statut et le contenu reçus. Ne le modifie pas. Aucun réseau n'est utilisé : tout se passe dans la page.
+
+La ligne `JETON x` d'une saisie fait changer le client de personne connectée.
 
 ### Exercice 1 : Lire
 
