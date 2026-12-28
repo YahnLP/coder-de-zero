@@ -30,15 +30,15 @@ Le temps dépend beaucoup de ton point de départ. Choisis la colonne qui te res
 | Étape | Débutant | À l'aise | A codé |
 |---|---|---|---|
 | Missions du génie et passerelle | 8 h | 5 h | 3 h |
-| Bases avec Python (semaines 1 à 10) | 115 h | 65 h | 35 h |
-| Structures et algorithmes de base | 10 h | 5 h | 5 h |
+| Bases avec Python et objets (1 à 10) | 125 h | 70 h | 40 h |
+| Structures et algorithmes de base | 15 h | 5 h | 5 h |
 | Web avec JavaScript (11 à 16) | 65 h | 35 h | 20 h |
-| Java, SQL et objets (17 à 24) | 85 h | 50 h | 25 h |
+| Java et SQL (17 à 24) | 75 h | 40 h | 25 h |
 | Autres logiques (25 à 30) | 55 h | 30 h | 20 h |
 | Autonomie et projet (31 à 38) | 115 h | 75 h | 55 h |
 | Pratiques d'équipe | 20 h | 10 h | 5 h |
 | Développement web avancé | 45 h | 25 h | 15 h |
-| **Parcours obligatoire** | **520 h** | **305 h** | **180 h** |
+| **Parcours obligatoire** | **525 h** | **310 h** | **185 h** |
 | Arbres et graphes (en plus) | 10 h | 5 h | 5 h |
 | Durée à 10 h par semaine | 12 mois | 7 mois | 4 mois |
 | Durée à 5 h par semaine | 24 mois | 14 mois | 8 mois |

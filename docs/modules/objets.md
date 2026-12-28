@@ -1,6 +1,6 @@
 # La programmation orientée objet (POO)
 
-**Objectif.** Regrouper des données et des actions dans des objets, et savoir quand hériter ou assembler. Semaine obligatoire, entre la [semaine 19](../semaines/s19.md) et la [semaine 20](../semaines/s20.md).
+**Objectif.** Regrouper des données et des actions dans des objets, et savoir quand hériter ou assembler. Semaine obligatoire, après la [semaine 8](../semaines/s08.md). Tu la retrouveras en Java aux semaines [18](../semaines/s18.md) et [19](../semaines/s19.md).
 
 ## 1. Prévoir
 
@@ -34,7 +34,7 @@ print(a.total, b.total)
 
 ## 2. Comprendre
 
-Huit petites étapes. Réponds à la question pour ouvrir la suivante.
+Sept petites étapes. Réponds à la question pour ouvrir la suivante.
 
 <div class="jeu-etape" markdown="1">
 
@@ -121,66 +121,6 @@ print(salon.allumee, cuisine.allumee)   # False True
 
 <div class="jeu-etape" markdown="1">
 
-### La même classe dans trois langages
-
-L'idée est identique partout ; seule l'écriture change.
-
-**Java**
-
-```java
-class Lampe {
-    boolean allumee = true;
-    void eteindre() { allumee = false; }
-}
-```
-
-**Python**
-
-```python
-class Lampe:
-    def __init__(self):
-        self.allumee = True
-    def eteindre(self):
-        self.allumee = False
-```
-
-**JavaScript**
-
-```javascript
-class Lampe {
-  allumee = true;
-  eteindre() { this.allumee = false; }
-}
-```
-
-| Idée | Python | Java | JavaScript |
-|---|---|---|---|
-| préparer l'objet | `__init__` | le constructeur, au nom de la classe | `constructor` |
-| l'objet en cours | `self` | `this` (souvent sous-entendu) | `this` |
-| créer | `Lampe()` | `new Lampe()` | `new Lampe()` |
-
-Ici, la valeur de départ est toujours la même : Java et JavaScript l'écrivent directement sur la ligne de l'attribut.
-
-<div class="jeu-quiz" data-id="objq1" data-bonne="0" data-oui="Oui : a et b sont deux objets distincts." data-non="Quel objet a-t-on éteint ?">
-<p><strong>À toi :</strong> qu'affiche ce programme ?</p>
-<pre><code>class Lampe:
-    def __init__(self):
-        self.allumee = True
-    def eteindre(self):
-        self.allumee = False
-a = Lampe()
-b = Lampe()
-a.eteindre()
-print(b.allumee)</code></pre>
-<button type="button" data-choix="0"><code>True</code></button>
-<button type="button" data-choix="1"><code>False</code></button>
-<p class="jeu-retour" role="status"></p>
-</div>
-
-</div>
-
-<div class="jeu-etape" markdown="1">
-
 ### L'objet garde ses règles
 
 Sur un distributeur de billets, on ne plonge pas la main dans le coffre : on passe par les boutons, qui vérifient ce qu'on a le droit de faire.
@@ -204,10 +144,7 @@ print(c.retirer(50))     # False : solde insuffisant
 
 `or` veut dire « ou ».
 
-| Langage | Comment protéger |
-|---|---|
-| Java | `private`, imposé par le compilateur |
-| Python | un nom commençant par `_`, une convention entre programmeurs |
+En Python, un nom qui commence par `_` veut dire « réservé à la classe » : c'est une convention entre programmeurs, que chacun respecte.
 
 **L'intérêt :** la règle est écrite à un seul endroit. Personne ne peut l'oublier.
 
@@ -227,21 +164,24 @@ print(c.retirer(50))     # False : solde insuffisant
 
 Deux classes partagent parfois l'essentiel. Plutôt que de recopier, l'une peut **hériter** de l'autre : elle reçoit tout ce que sait faire la première, puis **ajoute** ou **redéfinit**.
 
-```javascript
-class Animal {
-  respire() { return "oui"; }
-  cri() { return "..."; }
-}
-class Chien extends Animal {
-  cri() { return "Ouaf"; }
-}
+```python
+class Animal:
+    def respirer(self):
+        return "oui"
 
-const rex = new Chien();
-console.log(rex.respire());    // oui : hérité
-console.log(rex.cri());        // Ouaf : redéfini
+    def cri(self):
+        return "..."
+
+class Chien(Animal):          # Chien hérite d'Animal
+    def cri(self):            # redéfini
+        return "Ouaf"
+
+rex = Chien()
+print(rex.respirer())         # oui : hérité
+print(rex.cri())              # Ouaf : redéfini
 ```
 
-`extends` signifie « étend ». `Chien` n'a pas écrit `respire`, il l'a pourtant.
+Le nom entre parenthèses désigne la classe **mère**. `Chien` n'a pas écrit `respirer`, il l'a pourtant. Depuis la classe fille, `super().cri()` appelle la version de la mère.
 
 <figure class="graphe diagramme">
 <svg viewBox="0 0 360 163" role="img" aria-label="L&#x27;héritage. Une classe fille reprend ce que sa mère sait faire.">
@@ -252,17 +192,18 @@ console.log(rex.cri());        // Ouaf : redéfini
 
 **Le test à faire avant d'hériter :** peut-on dire « un X **est un** Y » ? Un chien est un animal : oui. Une voiture est un moteur : non.
 
-<div class="jeu-quiz" data-id="objq3" data-bonne="0" data-oui="Oui : respire est hérité, cri est redéfini." data-non="Chien redéfinit une seule des deux méthodes.">
+<div class="jeu-quiz" data-id="objq3" data-bonne="0" data-oui="Oui : respirer est hérité, cri est redéfini." data-non="Chien redéfinit une seule des deux méthodes.">
 <p><strong>À toi :</strong> qu'affiche ce programme ?</p>
-<pre><code>class Animal {
-  respire() { return &quot;oui&quot;; }
-  cri() { return &quot;...&quot;; }
-}
-class Chien extends Animal {
-  cri() { return &quot;Ouaf&quot;; }
-}
-const c = new Chien();
-console.log(c.respire(), c.cri());</code></pre>
+<pre><code>class Animal:
+    def respirer(self):
+        return &quot;oui&quot;
+    def cri(self):
+        return &quot;...&quot;
+class Chien(Animal):
+    def cri(self):
+        return &quot;Ouaf&quot;
+c = Chien()
+print(c.respirer(), c.cri())</code></pre>
 <button type="button" data-choix="0"><code>oui Ouaf</code></button>
 <button type="button" data-choix="1"><code>oui ...</code></button>
 <button type="button" data-choix="2"><code>Ouaf</code></button>
@@ -279,13 +220,17 @@ Tu appuies sur « marche » : la télévision s'allume, la chaîne hi-fi joue. L
 
 C'est le **polymorphisme** (« plusieurs formes ») : on donne le même ordre à des objets différents, et chacun répond à sa façon.
 
-```javascript
-class Chien { cri() { return "Ouaf"; } }
-class Chat  { cri() { return "Miaou"; } }
+```python
+class Chien:
+    def cri(self):
+        return "Ouaf"
 
-for (const animal of [new Chien(), new Chat()]) {
-  console.log(animal.cri());
-}
+class Chat:
+    def cri(self):
+        return "Miaou"
+
+for animal in [Chien(), Chat()]:
+    print(animal.cri())
 ```
 
 L'affichage est `Ouaf`, puis `Miaou`.
@@ -299,7 +244,7 @@ La boucle n'a aucun `if` pour reconnaître l'animal. Ajouter une vache demande d
 <figcaption><strong>Figure 3. Le polymorphisme</strong> <span>Le même ordre, une réponse propre à chaque objet.</span></figcaption>
 </figure>
 
-Tu as vu la même idée avec les interfaces en semaine 19.
+En Java, tu retrouveras cette idée avec les interfaces (semaine 19).
 
 <div class="jeu-quiz" data-id="objq4" data-bonne="0" data-oui="Oui : chaque objet répond à sa façon." data-non="Regarde l&#x27;ordre dans la liste.">
 <p><strong>À toi :</strong> qu'affiche ce programme ?</p>
@@ -420,7 +365,7 @@ Enfin, `@staticmethod` marque une méthode qui ne lit aucun objet : elle n'a pas
 
 ## 3. S'entraîner
 
-Les exercices 1 à 4 se font **en Python ou en Java** : une seule version réussie valide l'exercice. Le bouton « Coder ici, dans la page » ouvre un éditeur : choisis Python ou Java dans la liste au-dessus du code.
+**Sous chaque exercice, touche « Coder ici, dans la page »**, écris ton programme, puis touche **Vérifier**.
 
 Sur ton ordinateur, vérifie avec :
 
@@ -430,7 +375,7 @@ python verifier.py objets
 
 ### Exercice 1 : Héritage : redéfinir
 
-Dans la page, en Python ou en Java (ou sur ton ordinateur : `exercices/objets/ex1.py`, `exercices/objets/ex1.java`). `Chien` hérite d'`Animal`. Redéfinis `cri()` pour qu'il réponde `Ouaf`.
+`exercices/objets/ex1.py`. `Chien` hérite d'`Animal`. Redéfinis `cri()` pour qu'il réponde `Ouaf`.
 
 Le programme affiche
 
@@ -440,8 +385,6 @@ Ouaf
 
 <details markdown="1">
 <summary>Corrigé (après avoir essayé)</summary>
-
-**Python**
 
 ```python
 class Animal:
@@ -456,30 +399,11 @@ animal = Chien()
 print(animal.cri())
 ```
 
-**Java**
-
-```java
-public class Main {
-    public static void main(String[] args) {
-        Animal a = new Chien();
-        System.out.println(a.cri());
-    }
-}
-
-class Animal {
-    String cri() { return "..."; }
-}
-class Chien extends Animal {
-    @Override
-    String cri() { return "Ouaf"; }
-}
-```
-
 </details>
 
 ### Exercice 2 : Héritage : réutiliser
 
-Dans la page, en Python ou en Java (ou sur ton ordinateur : `exercices/objets/ex2.py`, `exercices/objets/ex2.java`). La description d'un livre doit être `titre par auteur`. Réutilise celle du document avec `super.decrire()`.
+`exercices/objets/ex2.py`. La description d'un livre doit être `titre par auteur`. Réutilise celle du document avec `super.decrire()`.
 
 Avec la saisie
 
@@ -496,8 +420,6 @@ Dune par Herbert
 
 <details markdown="1">
 <summary>Corrigé (après avoir essayé)</summary>
-
-**Python**
 
 ```python
 class Document:
@@ -520,34 +442,11 @@ auteur = input()
 print(Livre(titre, auteur).decrire())
 ```
 
-**Java**
-
-```java
-public class Main {
-    public static void main(String[] args) {
-        java.util.Scanner clavier = new java.util.Scanner(System.in);
-        System.out.println(new Livre(clavier.nextLine(), clavier.nextLine()).decrire());
-    }
-}
-
-class Document {
-    protected String titre;
-    Document(String titre) { this.titre = titre; }
-    String decrire() { return titre; }
-}
-class Livre extends Document {
-    private String auteur;
-    Livre(String titre, String auteur) { super(titre); this.auteur = auteur; }
-    @Override
-    String decrire() { return super.decrire() + " par " + auteur; }
-}
-```
-
 </details>
 
 ### Exercice 3 : Composition
 
-Dans la page, en Python ou en Java (ou sur ton ordinateur : `exercices/objets/ex3.py`, `exercices/objets/ex3.java`). Une voiture **a** un moteur. Complète `demarrer()` et `etat()` en t'appuyant sur lui : `arrêtée` puis `en route`.
+`exercices/objets/ex3.py`. Une voiture **a** un moteur. Complète `demarrer()` et `etat()` en t'appuyant sur lui : `arrêtée` puis `en route`.
 
 Le programme affiche
 
@@ -558,8 +457,6 @@ en route
 
 <details markdown="1">
 <summary>Corrigé (après avoir essayé)</summary>
-
-**Python**
 
 ```python
 class Moteur:
@@ -588,35 +485,11 @@ v.demarrer()
 print(v.etat())
 ```
 
-**Java**
-
-```java
-public class Main {
-    public static void main(String[] args) {
-        Voiture v = new Voiture();
-        System.out.println(v.etat());
-        v.demarrer();
-        System.out.println(v.etat());
-    }
-}
-
-class Moteur {
-    private boolean tourne;
-    void demarrer() { tourne = true; }
-    boolean tourne() { return tourne; }
-}
-class Voiture {
-    private final Moteur moteur = new Moteur();
-    void demarrer() { moteur.demarrer(); }
-    String etat() { return moteur.tourne() ? "en route" : "arrêtée"; }
-}
-```
-
 </details>
 
 ### Exercice 4 : Polymorphisme
 
-Dans la page, en Python ou en Java (ou sur ton ordinateur : `exercices/objets/ex4.py`, `exercices/objets/ex4.java`). Écris l'aire du carré. La boucle qui additionne ne doit pas changer.
+`exercices/objets/ex4.py`. Écris l'aire du carré. La boucle qui additionne ne doit pas changer.
 
 Avec la saisie
 
@@ -632,8 +505,6 @@ le programme affiche
 
 <details markdown="1">
 <summary>Corrigé (après avoir essayé)</summary>
-
-**Python**
 
 ```python
 class Rectangle:
@@ -658,34 +529,11 @@ for forme in formes:
 print(total)
 ```
 
-**Java**
-
-```java
-public class Main {
-    public static void main(String[] args) {
-        java.util.Scanner clavier = new java.util.Scanner(System.in);
-        int c = clavier.nextInt();
-        Forme[] formes = { new Rectangle(2, 3), new Carre(c) };
-        int total = 0;
-        for (Forme x : formes) total += x.aire();
-        System.out.println(total);
-    }
-}
-
-interface Forme { int aire(); }
-record Rectangle(int l, int h) implements Forme {
-    public int aire() { return l * h; }
-}
-record Carre(int c) implements Forme {
-    public int aire() { return c * c; }
-}
-```
-
 </details>
 
-### Exercice 5 : La même idée en Python
+### Exercice 5 : Le compte protégé
 
-`exercices/objets/ex5.py`. Un dépôt nul ou négatif doit être refusé par l'objet. En Python, `self` désigne l'objet lui-même.
+`exercices/objets/ex5.py`. Un dépôt nul ou négatif doit être refusé par l'objet. `self` désigne l'objet lui-même.
 
 Avec la saisie
 
@@ -719,36 +567,7 @@ print(c.solde)
 
 </details>
 
-### Exercice 6 : La même idée en JavaScript
-
-`exercices/objets/ex6.js`. Fais répondre `Miaou` au chat, sans toucher à `parler()`.
-
-Le programme affiche
-
-```
-Tigrou : Miaou
-```
-
-<details markdown="1">
-<summary>Corrigé (après avoir essayé)</summary>
-
-```javascript
-class Animal {
-  constructor(nom) { this.nom = nom; }
-  cri() { return "..."; }
-  parler() { return this.nom + " : " + this.cri(); }
-}
-
-class Chat extends Animal {
-  cri() { return "Miaou"; }
-}
-
-console.log(new Chat("Tigrou").parler());
-```
-
-</details>
-
-### Exercice 7 : Afficher un livre
+### Exercice 6 : Afficher un livre
 
 Écris la classe `Livre(titre, pages)` avec `__init__` et `__str__`. Lis le titre puis le nombre de pages, et affiche l'objet avec `print`, au format `Dune (600 pages)`.
 
@@ -787,7 +606,7 @@ print(Livre(input(), int(input())))
 
 **D'abord la mission finale.** Maintenant que tu sais ce qu'est un objet, joue la [télécommande universelle](../genie/objets.html) : elle est demandée pour valider cette semaine.
 
-**Puis ton projet.** Un zoo ou un parc de véhicules dans le langage de ton choix : au moins trois classes, un héritage, une composition, et une boucle qui donne le même ordre à tous. Écris trois tests avant le code. Ajoute ensuite une quatrième classe sans modifier la boucle.
+**Puis ton projet.** Un zoo ou un parc de véhicules en Python : au moins trois classes, un héritage, une composition, et une boucle qui donne le même ordre à tous. Écris trois tests avant le code. Ajoute ensuite une quatrième classe sans modifier la boucle.
 
 ## 5. Se noter sur 20
 

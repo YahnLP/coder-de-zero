@@ -322,6 +322,89 @@ La clé `(-points, nom)` veut dire : les points du plus grand au plus petit, pui
 
 <div class="jeu-etape" markdown="1">
 
+### La liste chaînée : des maillons
+
+Dans un tableau, les valeurs sont **côte à côte**. Dans une **liste chaînée**, chaque valeur est rangée dans un **maillon** qui sait seulement **où est le suivant**. C'est un jeu de piste : chaque indice mène au prochain.
+
+<figure class="graphe diagramme">
+<svg viewBox="0 0 360 69" role="img" aria-label="La liste chaînée. Chaque maillon garde une valeur et le lien vers le suivant.">
+<rect class="ombre" x="4" y="9" width="71.5" height="52" rx="9"/><rect class="b donnee" x="4" y="6" width="71.5" height="52" rx="9"/><text class="t sur-donnee" x="39.75" y="30">12</text><text class="petit sur-donnee" x="39.75" y="50">tête</text><path class="f " d="M77.5 32L88.5 32.0"/><path class="pointe " d="M95.5 32L88.5 36.5L88.5 27.5Z"/><rect class="ombre" x="97.5" y="9" width="71.5" height="52" rx="9"/><rect class="b donnee" x="97.5" y="6" width="71.5" height="52" rx="9"/><text class="t sur-donnee" x="133.25" y="37">7</text><path class="f " d="M171 32L182.0 32.0"/><path class="pointe " d="M189 32L182.0 36.5L182.0 27.5Z"/><rect class="ombre" x="191" y="9" width="71.5" height="52" rx="9"/><rect class="b donnee" x="191" y="6" width="71.5" height="52" rx="9"/><text class="t sur-donnee" x="226.75" y="37">30</text><path class="f " d="M264.5 32L275.5 32.0"/><path class="pointe " d="M282.5 32L275.5 36.5L275.5 27.5Z"/><rect class="ombre" x="284.5" y="9" width="71.5" height="52" rx="9"/><rect class="b neutre" x="284.5" y="6" width="71.5" height="52" rx="9"/><text class="t sur-neutre" x="320.25" y="30">None</text><text class="petit sur-neutre" x="320.25" y="50">fin</text>
+</svg>
+<figcaption><strong>Figure 9. La liste chaînée</strong> <span>Chaque maillon garde une valeur et le lien vers le suivant.</span></figcaption>
+</figure>
+
+Un maillon est un petit objet (les classes sont vues en [semaine 8 bis](objets.md)) :
+
+```python
+class Maillon:
+    def __init__(self, valeur, suivant=None):
+        self.valeur = valeur
+        self.suivant = suivant     # le maillon d'après, ou None à la fin
+
+# On construit 12 -> 7 -> 30
+tete = Maillon(12, Maillon(7, Maillon(30)))
+
+courant = tete                     # on part du premier
+while courant is not None:         # tant qu'il reste un maillon
+    print(courant.valeur)
+    courant = courant.suivant      # on avance d'un cran
+```
+
+`tete` désigne le premier maillon : c'est la seule porte d'entrée. `None` veut dire « rien » : il marque la fin. Pour atteindre la troisième valeur, il faut passer par les deux premières.
+
+<div class="jeu-quiz" data-id="algoq12" data-bonne="1" data-oui="Oui : on suit les liens un par un." data-non="Il n'y a pas de numéro de case.">
+<p><strong>À toi :</strong> pour lire le 5e élément d'une liste chaînée, il faut :</p>
+<button type="button" data-choix="0">aller directement à la case 4</button>
+<button type="button" data-choix="1">suivre les liens depuis la tête</button>
+<button type="button" data-choix="2">trier la liste</button>
+<p class="jeu-retour" role="status"></p>
+</div>
+
+</div>
+
+<div class="jeu-etape" markdown="1">
+
+### Ajouter et retirer sans décaler
+
+Pour insérer une valeur au milieu d'un tableau, il faut **décaler** toutes les suivantes. Dans une liste chaînée, il suffit de **changer deux liens**.
+
+<figure class="graphe diagramme">
+<svg viewBox="0 0 360 157" role="img" aria-label="Insérer sans décaler. Deux liens changent, aucune valeur ne bouge.">
+<rect class="ombre" x="14" y="17" width="76" height="46" rx="9"/><rect class="b donnee" x="14" y="14" width="76" height="46" rx="9"/><text class="t sur-donnee" x="52" y="42">12</text><rect class="ombre" x="270" y="17" width="76" height="46" rx="9"/><rect class="b donnee" x="270" y="14" width="76" height="46" rx="9"/><text class="t sur-donnee" x="308" y="42">7</text><rect class="ombre" x="142" y="103" width="76" height="46" rx="9"/><rect class="b action" x="142" y="100" width="76" height="46" rx="9"/><text class="t sur-action" x="180" y="121">9</text><text class="petit sur-action" x="180" y="138">nouveau</text><path class="f " d="M94 37L259.0 37.0"/><path class="pointe " d="M266 37L259.0 41.5L259.0 32.5Z"/><text class="petit accent" x="180" y="28">ancien lien, remplacé</text><path class="f " d="M52 64L52 123L131.0 123.0"/><path class="pointe " d="M138 123L131.0 127.5L131.0 118.5Z"/><text class="petit accent" x="38" y="96">2</text><path class="f " d="M222 123L308 123L308.0 72.0"/><path class="pointe " d="M308 65L312.5 72.0L303.5 72.0Z"/><text class="petit accent" x="322" y="96">1</text>
+</svg>
+<figcaption><strong>Figure 10. Insérer sans décaler</strong> <span>Deux liens changent, aucune valeur ne bouge.</span></figcaption>
+</figure>
+
+```python
+# Insérer 9 après le premier maillon : 12 -> 9 -> 7
+nouveau = Maillon(9, tete.suivant)   # 1. le nouveau pointe vers 7
+tete.suivant = nouveau               # 2. 12 pointe vers le nouveau
+
+# Retirer ce maillon : on saute par-dessus
+tete.suivant = tete.suivant.suivant
+```
+
+**L'ordre compte.** Si l'on écrit d'abord `tete.suivant = nouveau` sans avoir relié le nouveau, la suite de la liste est perdue.
+
+| Besoin | Tableau | Liste chaînée |
+|---|---|---|
+| lire la case numéro i | immédiat | il faut parcourir |
+| insérer en tête | décaler tout | changer un lien |
+
+En pratique, la liste de Python est un tableau, et `deque` s'occupe des ajouts aux deux bouts. La liste chaînée s'étudie pour comprendre les **références** : on la retrouve dans les arbres et les graphes.
+
+<div class="jeu-quiz" data-id="algoq13" data-bonne="0" data-oui="Oui : d'abord relier le nouveau à la suite." data-non="Que devient la suite si on coupe le lien d'abord ?">
+<p><strong>À toi :</strong> pour insérer après <code>a</code>, que fait-on en premier ?</p>
+<button type="button" data-choix="0"><code>nouveau.suivant = a.suivant</code></button>
+<button type="button" data-choix="1"><code>a.suivant = nouveau</code></button>
+<button type="button" data-choix="2"><code>a = nouveau</code></button>
+<p class="jeu-retour" role="status"></p>
+</div>
+
+</div>
+
+<div class="jeu-etape" markdown="1">
+
 ### La pile : dernier arrivé, premier servi
 
 Une **pile** est comme une pile d'assiettes : on ajoute et on retire **par le dessus**. Elle sert au bouton « Annuler », au retour du navigateur, aux appels de fonctions.
@@ -330,7 +413,7 @@ Une **pile** est comme une pile d'assiettes : on ajoute et on retire **par le de
 <svg viewBox="0 0 360 184" role="img" aria-label="La pile. Dernier arrivé, premier sorti, comme des assiettes.">
 <path class="socle" d="M96 174L264 174"/><rect class="ombre" x="112" y="37" width="136" height="38" rx="19"/><rect class="b question" x="112" y="34" width="136" height="38" rx="19"/><text class="t sur-question" x="180" y="58">C</text><rect class="ombre" x="112" y="83" width="136" height="38" rx="9"/><rect class="b donnee" x="112" y="80" width="136" height="38" rx="9"/><text class="t sur-donnee" x="180" y="104">B</text><rect class="ombre" x="112" y="129" width="136" height="38" rx="9"/><rect class="b donnee" x="112" y="126" width="136" height="38" rx="9"/><text class="t sur-donnee" x="180" y="150">A</text><path class="f " d="M80 6L80 40L101.3 46.1"/><path class="pointe " d="M108 48L100.0 50.4L102.5 41.8Z"/><text class="petit accent" x="44" y="22">empiler</text><path class="f " d="M252 48L290 40L290.0 13.0"/><path class="pointe " d="M290 6L294.5 13.0L285.5 13.0Z"/><text class="petit accent" x="322" y="22">dépiler</text><text class="petit accent" x="314" y="56">le dernier</text><text class="petit accent" x="314" y="70">arrivé</text>
 </svg>
-<figcaption><strong>Figure 9. La pile</strong> <span>Dernier arrivé, premier sorti, comme des assiettes.</span></figcaption>
+<figcaption><strong>Figure 11. La pile</strong> <span>Dernier arrivé, premier sorti, comme des assiettes.</span></figcaption>
 </figure>
 
 ```python
@@ -395,6 +478,7 @@ Un **dictionnaire** associe une clé à une valeur ; un **ensemble** garde des v
 | retrouver une information par son nom | dictionnaire |
 | savoir si on a déjà vu une valeur | ensemble |
 | revenir en arrière | pile |
+| insérer et retirer souvent sans décaler | liste chaînée |
 | servir dans l'ordre d'arrivée | file |
 
 Ces structures existent dans presque tous les langages, sous d'autres noms : `Array` et `Map` en JavaScript, `ArrayList` et `HashMap` en Java. C'est ce qui reste quand on change de langage.
@@ -692,6 +776,184 @@ le programme affiche
     for rang, (nom, points) in enumerate(joueurs, start=1):
         print(f"{rang}. {nom} {points}")
     ```
+
+### Exercice 9 : Parcourir la chaîne
+
+La liste chaînée est déjà construite. Écris `somme(tete)`, qui additionne les valeurs en suivant les liens.
+
+Avec la saisie
+
+```
+12 7 30
+```
+
+le programme affiche
+
+```
+49
+```
+
+<details markdown="1">
+<summary>Corrigé (après avoir essayé)</summary>
+
+**Python**
+
+```python
+class Maillon:
+    def __init__(self, valeur, suivant=None):
+        self.valeur = valeur
+        self.suivant = suivant
+
+
+def construire(valeurs):
+    tete = None
+    for i in range(len(valeurs) - 1, -1, -1):
+        tete = Maillon(valeurs[i], tete)
+    return tete
+
+
+def somme(tete):
+    total = 0
+    courant = tete
+    while courant is not None:
+        total += courant.valeur
+        courant = courant.suivant
+    return total
+
+
+print(somme(construire([int(x) for x in input().split()])))
+```
+
+**JavaScript**
+
+```javascript
+class Maillon {
+  constructor(valeur, suivant = null) {
+    this.valeur = valeur;
+    this.suivant = suivant;
+  }
+}
+
+function construire(valeurs) {
+  let tete = null;
+  for (let i = valeurs.length - 1; i >= 0; i--) {
+    tete = new Maillon(valeurs[i], tete);
+  }
+  return tete;
+}
+
+function somme(tete) {
+  let total = 0;
+  let courant = tete;
+  while (courant !== null) {
+    total += courant.valeur;
+    courant = courant.suivant;
+  }
+  return total;
+}
+
+console.log(somme(construire(input().split(" ").map(Number))));
+```
+
+</details>
+
+### Exercice 10 : Insérer à sa place
+
+La liste chaînée est triée. Écris `inserer(tete, valeur)` pour qu'elle le reste, et renvoie la tête (elle peut changer).
+
+Avec la saisie
+
+```
+3 8 12
+9
+```
+
+le programme affiche
+
+```
+3
+8
+9
+12
+```
+
+<details markdown="1">
+<summary>Corrigé (après avoir essayé)</summary>
+
+**Python**
+
+```python
+class Maillon:
+    def __init__(self, valeur, suivant=None):
+        self.valeur = valeur
+        self.suivant = suivant
+
+
+def construire(valeurs):
+    tete = None
+    for i in range(len(valeurs) - 1, -1, -1):
+        tete = Maillon(valeurs[i], tete)
+    return tete
+
+
+def inserer(tete, valeur):
+    # Plus petite que la première : elle devient la tête
+    if tete is None or valeur < tete.valeur:
+        return Maillon(valeur, tete)
+    courant = tete
+    while courant.suivant is not None and courant.suivant.valeur < valeur:
+        courant = courant.suivant
+    courant.suivant = Maillon(valeur, courant.suivant)
+    return tete
+
+
+tete = construire([int(x) for x in input().split()])
+courant = inserer(tete, int(input()))
+while courant is not None:
+    print(courant.valeur)
+    courant = courant.suivant
+```
+
+**JavaScript**
+
+```javascript
+class Maillon {
+  constructor(valeur, suivant = null) {
+    this.valeur = valeur;
+    this.suivant = suivant;
+  }
+}
+
+function construire(valeurs) {
+  let tete = null;
+  for (let i = valeurs.length - 1; i >= 0; i--) {
+    tete = new Maillon(valeurs[i], tete);
+  }
+  return tete;
+}
+
+function inserer(tete, valeur) {
+  // Plus petite que la première : elle devient la tête
+  if (tete === null || valeur < tete.valeur) {
+    return new Maillon(valeur, tete);
+  }
+  let courant = tete;
+  while (courant.suivant !== null && courant.suivant.valeur < valeur) {
+    courant = courant.suivant;
+  }
+  courant.suivant = new Maillon(valeur, courant.suivant);
+  return tete;
+}
+
+const tete = construire(input().split(" ").map(Number));
+let courant = inserer(tete, Number(input()));
+while (courant !== null) {
+  console.log(courant.valeur);
+  courant = courant.suivant;
+}
+```
+
+</details>
 
 ## 4. Créer
 

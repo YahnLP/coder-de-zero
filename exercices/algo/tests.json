@@ -154,5 +154,33 @@
    "entree": "A 9\nB 100\nC 25\nfin",
    "sortie": "1. B 100\n2. C 25\n3. A 9"
   }
+ ],
+ "ex9": [
+  {
+   "entree": "12 7 30",
+   "sortie": "49"
+  },
+  {
+   "entree": "5",
+   "sortie": "5"
+  },
+  {
+   "entree": "-2 2 10",
+   "sortie": "10"
+  }
+ ],
+ "ex10": [
+  {
+   "entree": "3 8 12\n9",
+   "sortie": "3\n8\n9\n12"
+  },
+  {
+   "entree": "3 8\n1",
+   "sortie": "1\n3\n8"
+  },
+  {
+   "entree": "3 8\n20",
+   "sortie": "3\n8\n20"
+  }
  ]
 }

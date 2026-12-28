@@ -20,7 +20,7 @@
   var seuil = function (n) { return n <= 24 ? 14 : 12; };
   var validee = function (n) { return etat.sem[num(n)] >= seuil(n); };
   var faites = function (a, b) { var k = 0; for (var i = a; i <= b; i++) if (validee(i)) k++; return k; };
-  // La semaine 19 bis (objets) demande la mission et la note
+  // La semaine 8 bis (objets) demande la mission et la note
   var objetsFait = function () { return lire("genie-objets-reussi") === "oui" && etat.sem.objets >= 14; };
   var suiteObjets = function () { return "modules/objets/"; };
   var missions = function () { return CLES.filter(function (m) { return lire(m[0] + "-reussi") === "oui"; }).length; };
@@ -35,8 +35,8 @@
     return {rang: i + 1, nom: NIVEAUX[i][1], xp: x, haut: haut, part: haut ? (x - bas) / (haut - bas) : 1};
   }
   function badges() {
-    return [["Premier duel","Réussir une mission",missions() >= 1],["Dompteur de génie","Réussir les 7 missions",missions() >= 7],["Tenace","Réussir après 5 attaques",etat.tenace],["Architecte d'objets","Réussir la semaine 19 bis",objetsFait()],["Premier pas","Valider un exercice",nbEx() >= 1],["Lancé","10 exercices",nbEx() >= 10],["Infatigable","50 exercices",nbEx() >= 50],["Régulier","Travailler 3 jours différents",etat.jours.length >= 3]]
-      .concat(MONDES.map(function (m) { return ["Monde " + m[0], "Valider les semaines " + m[2] + " à " + m[3], faites(m[2], m[3]) === m[3] - m[2] + 1 && (m[2] !== 17 || objetsFait())]; }));
+    return [["Premier duel","Réussir une mission",missions() >= 1],["Dompteur de génie","Réussir les 7 missions",missions() >= 7],["Tenace","Réussir après 5 attaques",etat.tenace],["Architecte d'objets","Réussir la semaine 8 bis",objetsFait()],["Premier pas","Valider un exercice",nbEx() >= 1],["Lancé","10 exercices",nbEx() >= 10],["Infatigable","50 exercices",nbEx() >= 50],["Régulier","Travailler 3 jours différents",etat.jours.length >= 3]]
+      .concat(MONDES.map(function (m) { return ["Monde " + m[0], "Valider les semaines " + m[2] + " à " + m[3], faites(m[2], m[3]) === m[3] - m[2] + 1 && (m[2] !== 1 || objetsFait())]; }));
   }
   // Un logo par badge, dans le même ordre que badges() : [couleur, tracé]
   var LOGOS = [
@@ -148,7 +148,7 @@
       suite = "passerelle/"; label = "Continuer : la passerelle vers le code";
     } else {
       for (var s = 1; s <= 38; s++) {
-        if (s === 20 && !objetsFait()) { suite = suiteObjets(); label = "Continuer : semaine 19 bis, les objets"; break; }
+        if (s === 9 && !objetsFait()) { suite = suiteObjets(); label = "Continuer : semaine 8 bis, les objets"; break; }
         if (!validee(s)) { suite = "semaines/" + num(s) + "/"; label = "Continuer : semaine " + s; break; }
       }
     }
@@ -165,11 +165,11 @@
     monde("Le génie", "Penser avant de coder", fm, 7, "genie/" + (m || CLES[0])[1] + ".html", 1);
     MONDES.forEach(function (w, i) {
       var p = w[2]; while (p < w[3] && validee(p)) p++;
-      var java = w[2] === 17, cible = java && p > 19 && !objetsFait() ? suiteObjets() : "semaines/" + num(p) + "/";
-      monde(w[0], w[1], faites(w[2], w[3]) + (java && objetsFait() ? 1 : 0), w[3] - w[2] + 1 + (java ? 1 : 0), cible, i + 2);
+      var poo8 = w[2] === 1, cible = poo8 && p > 8 && !objetsFait() ? suiteObjets() : "semaines/" + num(p) + "/";
+      monde(w[0], w[1], faites(w[2], w[3]) + (poo8 && objetsFait() ? 1 : 0), w[3] - w[2] + 1 + (poo8 ? 1 : 0), cible, i + 2);
     });
     z.append(carte);
-    var poo = el("a", "jeu-cta", "La POO : programmation orientée objet" + (objetsFait() ? " (terminée)" : " (semaine 19 bis)"));
+    var poo = el("a", "jeu-cta", "La POO : programmation orientée objet" + (objetsFait() ? " (terminée)" : " (semaine 8 bis)"));
     poo.href = racine + "modules/objets/"; z.append(poo);
     var du = aRevoir().length;
     if (du) { var rv = el("a", "jeu-cta", "Réviser : " + du + " question(s)"); rv.href = racine + "reviser/"; z.append(rv); }
@@ -409,12 +409,12 @@
     var res = [["Le génie (missions)", toutes.filter(function (m) { return b.missions[m[0]]; }).length, toutes.length, null]];
     MONDES.forEach(function (w) {
       var ids = [];
-      for (var i = w[2]; i <= w[3]; i++) { ids.push(num(i)); if (i === 19) ids.push("objets"); }
+      for (var i = w[2]; i <= w[3]; i++) { ids.push(num(i)); if (i === 8) ids.push("objets"); }
       var ok = 0, exos = 0;
       ids.forEach(function (id) {
         var k = Object.keys(b.ex).filter(function (x) { return x.split("/")[0] === id; }).length;
         exos += k;
-        var s = id === "objets" ? 19 : Number(id.slice(1));
+        var s = id === "objets" ? 8 : Number(id.slice(1));
         var complets = s === 33 || s === 37 || (b.total[id] && k === b.total[id]);
         if (complets && b.notes[id] >= seuil(s)) ok++;
       });

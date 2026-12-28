@@ -49,13 +49,17 @@ Tu cherches une notion ? Voici où l'apprendre.
 
 | Notion | Où |
 |---|---|
-| Classes, héritage, polymorphisme | [S18](semaines/s18.md), [POO](modules/objets.md) |
+| Classes, héritage, polymorphisme | [S18](semaines/s18.md), [S19](semaines/s19.md) |
 | Lambda, générateurs, décorateurs | [S26](semaines/s26.md) |
 | Mémoire et pointeurs | [S27](semaines/s27.md) |
 | Tris : sélection, insertion, bulles, fusion, rapide | [Algorithmes](modules/algo.md) |
 | Recherche, récursivité, coût | [S28](semaines/s28.md), [Algorithmes](modules/algo.md) |
 | Bases de données et SQL | [S23](semaines/s23.md), [S25](semaines/s25.md) |
 | Réseau, sécurité | [S29](semaines/s29.md), [S30](semaines/s30.md) |
+
+| Déclencher une erreur (`raise`) | [S08](semaines/s08.md) |
+
+| Liste chaînée | [Algorithmes](modules/algo.md) |
 
 ## JavaScript
 

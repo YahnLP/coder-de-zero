@@ -102,5 +102,11 @@
    "entree": "20",
    "sortie": "20"
   }
+ ],
+ "ex9": [
+  {
+   "entree": "",
+   "sortie": "Tigrou : Miaou"
+  }
  ]
 }

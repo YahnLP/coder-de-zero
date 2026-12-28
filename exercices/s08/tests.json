@@ -104,5 +104,23 @@
    "entree": "0",
    "sortie": "0"
   }
+ ],
+ "ex10": [
+  {
+   "entree": "10\n3",
+   "sortie": "7"
+  },
+  {
+   "entree": "10\n12",
+   "sortie": "complet"
+  },
+  {
+   "entree": "10\n0",
+   "sortie": "demande invalide"
+  },
+  {
+   "entree": "5\n5",
+   "sortie": "0"
+  }
  ]
 }
