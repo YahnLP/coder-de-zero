@@ -80,11 +80,21 @@
 .jeu-medailles .jeu-logo{width:1.1rem;height:1.1rem;box-shadow:0 0 0 1px #fff;border-radius:50%}
 .jeu-medailles span{margin-left:.15rem}
 .jeu-droite{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:.3rem}
-/* Petit écran : seulement les derniers logos, le compteur dit le total */
-@media (max-width:29.99em){.md-header__title{visibility:hidden;min-width:0;margin:0}.md-header .jeu-puce{margin:0}.jeu-medailles .jeu-logo:not(:nth-last-child(2)){display:none}.jeu-medailles{font-size:.6rem}}
-@media (min-width:30em) and (max-width:76.24em){.jeu-medailles .jeu-logo:nth-last-child(n+6){display:none}}
+.jeu-medailles .jeu-logo:not(.obtenu){opacity:.5}
+/* Écran étroit : les badges passent sur une deuxième ligne de la barre */
+@media (max-width:76.24em){
+  .md-header__inner{flex-wrap:wrap}
+  .md-header .jeu-medailles{order:9;flex:0 0 100%;justify-content:center;gap:.12rem;margin:0 0 .15rem;background:none}
+  .md-header .jeu-medailles .jeu-logo{width:min(1.1rem,5.2vw);height:min(1.1rem,5.2vw)}
+  .jeu-onglets{top:3.9rem}
+  #jeu-panneau{top:4.4rem;max-height:calc(100vh - 5.4rem)}
+}
 #jeu-panneau{position:fixed;top:3rem;right:.5rem;width:min(32rem,calc(100vw - 1rem));max-height:calc(100vh - 4rem);overflow:auto;box-sizing:border-box;z-index:15;padding:1rem;border:2px solid #8b5cf6;border-radius:1rem;background:var(--md-default-bg-color,Canvas);color:var(--md-default-fg-color,CanvasText);box-shadow:0 .5rem 2rem rgba(0,0,0,.35);font-size:15px}
 #jeu-panneau .jeu-badges{grid-template-columns:repeat(auto-fill,minmax(5.5rem,1fr));gap:.5rem}
 #jeu-panneau>strong{display:block;margin-bottom:.6rem}
 .jeu-toast .jeu-logo{width:2.2rem;height:2.2rem;float:left;margin-right:.6rem}
 @media print{.jeu-medailles,#jeu-panneau{display:none!important}}
+.jeu-haut{flex-wrap:wrap;gap:.4rem}
+.jeu-haut>a{white-space:nowrap}
+.jeu-droite{margin-left:auto}
+@media (max-width:22em){.md-header__title{visibility:hidden;min-width:0;margin:0}}
