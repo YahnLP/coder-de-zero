@@ -14,14 +14,16 @@
   function demander(lang, message, suivi) {
     var nom = lang === "py" || lang === "sql" ? "python" : lang;
     return new Promise(function (ok, ko) {
-      var w = ouvriers[nom] = ouvriers[nom] || new Worker(racine + (nom === "ts" ? "vendor/" : "xtra/") + nom + ".worker.js", nom === "python" ? {type: "module"} : {});
+      var w = ouvriers[nom] = ouvriers[nom] || new Worker(racine + (nom === "ts" ? "vendor/" : "xtra/") + nom + ".worker.js", nom === "python" || nom === "c" ? {type: "module"} : {});
       var limite;
       function fin() { clearTimeout(limite); w.onmessage = w.onerror = null; }
       function arreter(texte) { fin(); w.terminate(); delete ouvriers[nom]; ko(new Error(texte)); }
       // Chargement long la première fois, exécution courte ensuite
-      limite = setTimeout(function () { arreter("Le chargement est trop long : vérifie ta connexion."); }, 90000);
+      var trop = function () { arreter("Le chargement est trop long : vérifie ta connexion."); };
+      limite = setTimeout(trop, nom === "c" ? 300000 : 90000);
       w.onmessage = function (e) {
         if (e.data.etape === "pret") { clearTimeout(limite); suivi("Exécution…"); limite = setTimeout(function () { arreter("Le programme ne s'arrête pas (boucle infinie ?)."); }, 15000); }
+        else if (e.data.etape === "charge") suivi("Chargement du compilateur C : " + e.data.part + " %");
         else if (e.data.etape === "panne") arreter("Panne de l'atelier : " + e.data.message);
         else { fin(); ok(e.data.resultat); }
       };
@@ -30,7 +32,7 @@
     });
   }
   function bloc(titre, texte) { var d = el("div"); d.append(el("small", "", titre), el("pre", "", texte === "" ? "(rien)" : texte)); return d; }
-  var NOMS = {py: "Python", js: "JavaScript", sql: "SQL", ts: "TypeScript", tsx: "React (TypeScript)", html: "Page web"};
+  var NOMS = {c: "C", py: "Python", js: "JavaScript", sql: "SQL", ts: "TypeScript", tsx: "React (TypeScript)", html: "Page web"};
 
   // TypeScript et React : les types sont vérifiés à part, puis le programme s'exécute.
   function compiler(source, nom, suivi) {
@@ -128,6 +130,13 @@
         if (r.long) { var d = el("details"); d.append(el("summary", "", "M'expliquer l'erreur"), el("p", "atelier-explication", r.long)); retour.append(d); }
         if (r.ligne) editeur.surligner(r.ligne);
       }
+      function avertir(r) {
+        if (!r.avertissements || !r.avertissements.length) return;
+        var d = el("div", "atelier-relecture"), ul = el("ul");
+        d.append(el("p", "", "Avertissements du compilateur, à corriger :"), ul);
+        r.avertissements.forEach(function (a) { ul.append(el("li", "", "Ligne " + a.ligne + " : " + a.texte)); });
+        retour.append(d);
+      }
       function conseiller(source) {
         var liste = window.Relecture(source, lang);
         if (!liste.length) return;
@@ -137,11 +146,12 @@
         retour.append(d);
       }
       verif.onclick = function () {
-        occuper(true); trace.replaceChildren(); editeur.surligner(null); suivi(lang === "js" || lang === "html" ? "Exécution…" : lang === "py" || lang === "sql" ? "Chargement de Python (plus long la première fois)…" : "Vérification des types (plus long la première fois)…");
+        occuper(true); trace.replaceChildren(); editeur.surligner(null); suivi(lang === "js" || lang === "html" ? "Exécution…" : lang === "c" ? "Compilation (le premier chargement télécharge environ 50 Mo)…" : lang === "py" || lang === "sql" ? "Chargement de Python (plus long la première fois)…" : "Vérification des types (plus long la première fois)…");
         var source = editeur.lire();
         (lang === "html" ? verifierWeb(source, info.cas, corps) : lang === "ts" || lang === "tsx" ? verifierTs(source, ex + "." + lang, info.cas, suivi, corps) : demander(lang, {action: "verifier", source: source, nom: ex + "." + lang, cas: info.cas}, suivi)).then(function (r) {
-          if (!r.ok) { montrerErreur(r); return conseiller(source); }
+          if (!r.ok) { montrerErreur(r); avertir(r); return conseiller(source); }
           retour.replaceChildren(el("p", "atelier-juste", "Réussi : tous les tests passent (" + info.cas.length + ")."));
+          avertir(r);
           conseiller(source);
           window.Jeu.valider(dossier, Number(ex.slice(2)), total);
         }, panne).then(function () { occuper(false); });
