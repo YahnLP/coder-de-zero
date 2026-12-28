@@ -7,3 +7,8 @@
 .atelier-apercu { border: 1px dashed var(--md-default-fg-color--lighter); border-radius: .4rem; padding: .6rem; margin-top: .6rem; }
 .atelier-apercu input { border: 1px solid var(--md-default-fg-color--light); border-radius: .2rem; padding: .2rem .4rem; }
 .atelier-apercu button { border: 1px solid var(--md-default-fg-color--light); border-radius: .2rem; padding: .2rem .6rem; margin: .2rem; cursor: pointer; }
+
+/* Grand écran : la page utilise presque toute la largeur */
+@media screen and (min-width: 76.25em) {
+  .md-grid { max-width: min(96%, 80rem); }
+}

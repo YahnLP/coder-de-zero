@@ -76,3 +76,4 @@
 .atelier-trace th,.atelier-trace td{border:1px solid var(--md-default-fg-color--lightest);padding:.2rem .5rem;text-align:left;font-family:var(--md-code-font-family,monospace);word-break:break-all}
 .atelier .jeu-bouton.atelier-principal{background:#0a8f6c;border-color:#0a8f6c;color:#fff}
 .atelier .jeu-bouton{padding:.3rem .8rem}
+@media (min-width:62rem){.jeu-carte{grid-template-columns:repeat(auto-fit,minmax(8rem,1fr))}}
