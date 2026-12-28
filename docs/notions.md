@@ -1,0 +1,57 @@
+# Toutes les notions
+
+Tu cherches une notion ? Voici où l'apprendre.
+
+## Les bases
+
+| Notion | Où |
+|---|---|
+| Instructions, affichage, erreurs | [S01](semaines/s01.md) |
+| Calculs, priorité, commentaires | [S01](semaines/s01.md) |
+| Variables, saisie | [S02](semaines/s02.md) |
+| Types int, float, str, bool ; conversions | [S02](semaines/s02.md) |
+| Arrondis, f-strings | [S02](semaines/s02.md) |
+| Conditions, and, or, not | [S03](semaines/s03.md) |
+| Boucles for et while, break, continue | [S04](semaines/s04.md) |
+
+## Organiser le code
+
+| Notion | Où |
+|---|---|
+| Fonctions, paramètres, return, portée | [S05](semaines/s05.md) |
+| Procédures et sous-programmes | [S05](semaines/s05.md) |
+| Modules et import | [S05](semaines/s05.md), [S10](semaines/s10.md) |
+| Programme ou module : `__main__` | [S09](semaines/s09.md) |
+
+## Ranger les données
+
+| Notion | Où |
+|---|---|
+| Listes, tri, grilles, compréhensions | [S06](semaines/s06.md) |
+| Tuples | [S06](semaines/s06.md) |
+| Chaînes de caractères et tranches | [S06](semaines/s06.md) |
+| Dictionnaires | [S07](semaines/s07.md) |
+| Ensembles | [S07](semaines/s07.md) |
+| Piles et files | [Algorithmes](modules/algo.md) |
+| Arbres et graphes | [Arbres et graphes](modules/graphes.md) |
+
+## Fiabilité
+
+| Notion | Où |
+|---|---|
+| Fichiers, exceptions, JSON, CSV | [S08](semaines/s08.md) |
+| Dates, expressions régulières | [S08](semaines/s08.md) |
+| Tests, débogage, Git | [S09](semaines/s09.md) |
+| Travail en équipe | [Git en équipe](modules/pro1.md) |
+
+## Aller plus loin
+
+| Notion | Où |
+|---|---|
+| Classes, héritage, polymorphisme | [S18](semaines/s18.md), [POO](modules/objets.md) |
+| Lambda, générateurs, décorateurs | [S26](semaines/s26.md) |
+| Mémoire et pointeurs | [S27](semaines/s27.md) |
+| Tri, recherche, récursivité, coût | [S28](semaines/s28.md), [Algorithmes](modules/algo.md) |
+| Bases de données et SQL | [S23](semaines/s23.md), [S25](semaines/s25.md) |
+| Réseau, sécurité | [S29](semaines/s29.md), [S30](semaines/s30.md) |
+

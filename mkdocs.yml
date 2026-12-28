@@ -43,6 +43,7 @@ nav:
   - Démarrer: demarrer.md
   - La charte du développeur: charte.md
   - Les jalons: jalons.md
+  - "Toutes les notions": notions.md
   - "Avant le code : le génie":
     - "Mission 1. La bibliothèque": genie/bibliotheque.html
     - "Mission 2. Le portier": genie/portier.html
@@ -58,7 +59,7 @@ nav:
     - "S03. Conditions": semaines/s03.md
     - "S04. Boucles": semaines/s04.md
     - "S05. Fonctions": semaines/s05.md
-    - "S06. Listes et tuples": semaines/s06.md
+    - "S06. Listes, tuples et texte": semaines/s06.md
     - "S07. Dictionnaires et ensembles": semaines/s07.md
     - "S08. Fichiers et erreurs": semaines/s08.md
     - "S09. Tests, débogage et versions": semaines/s09.md

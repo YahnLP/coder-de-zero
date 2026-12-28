@@ -78,5 +78,19 @@
    "entree": "0",
    "sortie": "0"
   }
+ ],
+ "ex7": [
+  {
+   "entree": "5\n-2\n4\n0",
+   "sortie": "9"
+  },
+  {
+   "entree": "0",
+   "sortie": "0"
+  },
+  {
+   "entree": "-1\n-1\n7\n0",
+   "sortie": "7"
+  }
  ]
 }

@@ -66,5 +66,19 @@
    "entree": "2020\n2020",
    "sortie": "10"
   }
+ ],
+ "ex7": [
+  {
+   "entree": "2.5\n3",
+   "sortie": "Total : 7.50 euros"
+  },
+  {
+   "entree": "0.1\n3",
+   "sortie": "Total : 0.30 euros"
+  },
+  {
+   "entree": "10\n0",
+   "sortie": "Total : 0.00 euros"
+  }
  ]
 }

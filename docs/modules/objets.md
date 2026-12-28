@@ -8,7 +8,7 @@ Joue d'abord la [mission : la télécommande universelle](../genie/objets.html).
 
 ## 2. Comprendre
 
-Cinq petites étapes. Réponds à la question pour ouvrir la suivante.
+Six petites étapes. Réponds à la question pour ouvrir la suivante.
 
 <div class="jeu-etape" markdown="1">
 
@@ -257,6 +257,50 @@ L'héritage lie fortement deux classes : un changement dans la mère se répercu
 <button type="button" data-choix="0">Un livre a des pages</button>
 <button type="button" data-choix="1">Un roman est un livre</button>
 <button type="button" data-choix="2">Une école a des élèves</button>
+<p class="jeu-retour" role="status"></p>
+</div>
+
+</div>
+
+<div class="jeu-etape" markdown="1">
+
+### Afficher un objet, et l'écrire plus court
+
+La méthode `__str__` dit comment afficher un objet.
+
+```python
+class Livre:
+    def __init__(self, titre):
+        self.titre = titre
+
+    def __str__(self):
+        return f"Livre : {self.titre}"
+
+print(Livre("Dune"))          # Livre : Dune
+```
+
+Pour une classe qui sert surtout à ranger des données, `@dataclass` écrit `__init__` à ta place.
+
+```python
+from dataclasses import dataclass
+
+@dataclass
+class Point:
+    x: int
+    y: int
+
+print(Point(1, 2))            # Point(x=1, y=2)
+```
+
+`x: int` est une **annotation de type** : elle indique le type attendu. Python ne le vérifie pas lui-même.
+
+Enfin, `@staticmethod` marque une méthode qui ne lit aucun objet : elle n'a pas de `self`.
+
+<div class="jeu-quiz" data-id="objetsn1" data-bonne="1" data-oui="Oui : print l&#x27;appelle pour obtenir le texte." data-non="Regarde ce qu&#x27;elle renvoie.">
+<p><strong>À toi :</strong> à quoi sert <code>__str__</code> ?</p>
+<button type="button" data-choix="0">à créer l'objet</button>
+<button type="button" data-choix="1">à choisir le texte affiché</button>
+<button type="button" data-choix="2">à détruire l'objet</button>
 <p class="jeu-retour" role="status"></p>
 </div>
 
