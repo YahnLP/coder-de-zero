@@ -3,36 +3,60 @@
   {
    "entree": "GET /livres\nGET /livres/2\nGET /livres/9",
    "sortie": "200 [{\"id\":1,\"titre\":\"Dune\"},{\"id\":2,\"titre\":\"Emma\"}]\n200 {\"id\":2,\"titre\":\"Emma\"}\n404 {\"erreur\":\"introuvable\"}"
+  },
+  {
+   "entree": "GET /livres/1\nGET /livres/abc\nGET /autre\nGET /livres",
+   "sortie": "200 {\"id\":1,\"titre\":\"Dune\"}\n404 {\"erreur\":\"introuvable\"}\n404 {\"erreur\":\"introuvable\"}\n200 [{\"id\":1,\"titre\":\"Dune\"},{\"id\":2,\"titre\":\"Emma\"}]"
   }
  ],
  "ex2": [
   {
    "entree": "POST /livres {\"titre\":\"Ubik\"}\nPOST /livres {\"titre\":\"\"}\nPOST /livres {}",
    "sortie": "201 {\"id\":1,\"titre\":\"Ubik\"}\n400 {\"erreur\":\"titre manquant\"}\n400 {\"erreur\":\"titre manquant\"}"
+  },
+  {
+   "entree": "POST /livres {\"titre\":\"Dune\"}\nPOST /livres {\"titre\":12}\nPOST /livres {\"titre\":\"Emma\"}",
+   "sortie": "201 {\"id\":1,\"titre\":\"Dune\"}\n400 {\"erreur\":\"titre manquant\"}\n201 {\"id\":2,\"titre\":\"Emma\"}"
   }
  ],
  "ex3": [
   {
    "entree": "DELETE /livres/1\nDELETE /livres/1\nGET /livres",
    "sortie": "204\n404\n200 [{\"id\":2,\"titre\":\"Emma\"}]"
+  },
+  {
+   "entree": "GET /livres\nDELETE /livres/2\nDELETE /livres/7\nGET /livres",
+   "sortie": "200 [{\"id\":1,\"titre\":\"Dune\"},{\"id\":2,\"titre\":\"Emma\"}]\n204\n404\n200 [{\"id\":1,\"titre\":\"Dune\"}]"
   }
  ],
  "ex4": [
   {
    "entree": "POST /inscription {\"nom\":\"ada\",\"mdp\":\"secret123\"}\nPOST /connexion {\"nom\":\"ada\",\"mdp\":\"secret123\"}\nPOST /connexion {\"nom\":\"ada\",\"mdp\":\"devine\"}\nPOST /connexion {\"nom\":\"zed\",\"mdp\":\"x\"}",
    "sortie": "201\n200 connecté\n401 {\"erreur\":\"identifiants refusés\"}\n401 {\"erreur\":\"identifiants refusés\"}"
+  },
+  {
+   "entree": "POST /inscription {\"nom\":\"bo\",\"mdp\":\"motdepasse1\"}\nPOST /connexion {\"nom\":\"bo\",\"mdp\":\"motdepasse\"}\nPOST /connexion {\"nom\":\"bo\",\"mdp\":\"motdepasse1\"}",
+   "sortie": "201\n401 {\"erreur\":\"identifiants refusés\"}\n200 connecté"
   }
  ],
  "ex5": [
   {
    "entree": "GET /notes\nJETON j-ada\nGET /notes\nJETON faux\nGET /notes",
    "sortie": "401\n200 [\"Rendre Dune\"]\n401"
+  },
+  {
+   "entree": "JETON j-bo\nGET /notes\nJETON zz\nGET /notes",
+   "sortie": "200 [\"Lire Emma\"]\n401"
   }
  ],
  "ex6": [
   {
    "entree": "JETON j-bo\nDELETE /notes/1\nDELETE /notes/9\nDELETE /notes/2",
    "sortie": "403\n404\n204"
+  },
+  {
+   "entree": "DELETE /notes/1\nJETON j-ada\nDELETE /notes/2\nDELETE /notes/1\nDELETE /notes/1",
+   "sortie": "401\n403\n204\n404"
   }
  ]
 }

@@ -1,0 +1,24 @@
+{
+ "ex1": [
+  {
+   "entree": "ajouter 4 Dune\najouter 5 Le Petit Prince\nlister\nmoyenne\nquitter",
+   "sortie": "Dune : 4\nLe Petit Prince : 5\n4.5"
+  },
+  {
+   "entree": "lister\nmoyenne\nquitter",
+   "sortie": "aucune lecture\naucune lecture"
+  },
+  {
+   "entree": "ajouter 0 Emma\najouter 6 Emma\najouter cinq Emma\najouter 3\najouter 3    \nlister\nquitter",
+   "sortie": "refus\nrefus\nrefus\nrefus\nrefus\naucune lecture"
+  },
+  {
+   "entree": "ajouter 2 Ubik\najouter 5 Nana\najouter 4 Ubik\nlister\nmoyenne\nquitter",
+   "sortie": "Ubik : 4\nNana : 5\n4.5"
+  },
+  {
+   "entree": "effacer\najouter 1 A\najouter 2 B\najouter 2 C\nmoyenne\nquitter",
+   "sortie": "inconnu\n1.7"
+  }
+ ]
+}

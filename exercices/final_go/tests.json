@@ -11,6 +11,18 @@
   {
    "entree": "ajouter vis 2\nretirer vis 2\nvoir vis\nquitter",
    "sortie": "vis 0"
+  },
+  {
+   "entree": "ajouter vis 4\najouter vis 6\najouter clou 1\nvoir vis\nvoir clou\nvoir rien\nquitter",
+   "sortie": "vis 10\nclou 1\nrien 0"
+  },
+  {
+   "entree": "vendre vis\najouter vis 5\nretirer vis 1.5\nvoir vis\nquitter",
+   "sortie": "inconnu\nrefus\nvis 5"
+  },
+  {
+   "entree": "ajouter a 3\nretirer a 1\nretirer a 1\nretirer a 1\nretirer a 1\nvoir a\nquitter",
+   "sortie": "refus\na 0"
   }
  ]
 }

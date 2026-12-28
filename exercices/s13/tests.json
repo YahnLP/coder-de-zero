@@ -3,6 +3,14 @@
   {
    "entree": "Mes tâches",
    "sortie": "<h1>Mes tâches</h1>"
+  },
+  {
+   "entree": "Accueil",
+   "sortie": "<h1>Accueil</h1>"
+  },
+  {
+   "entree": "Mes 3 livres préférés",
+   "sortie": "<h1>Mes 3 livres préférés</h1>"
   }
  ],
  "ex2": [
@@ -19,18 +27,42 @@
   {
    "entree": "<b>a & b</b>",
    "sortie": "&lt;b&gt;a &amp; b&lt;/b&gt;"
+  },
+  {
+   "entree": "1 < 2 && 3 > 2",
+   "sortie": "1 &lt; 2 &amp;&amp; 3 &gt; 2"
+  },
+  {
+   "entree": "rien à changer",
+   "sortie": "rien à changer"
   }
  ],
  "ex4": [
   {
    "entree": "page.html\nAccueil",
    "sortie": "<a href=\"page.html\">Accueil</a>"
+  },
+  {
+   "entree": "contact.html\nNous écrire",
+   "sortie": "<a href=\"contact.html\">Nous écrire</a>"
+  },
+  {
+   "entree": "a/b.html\nB",
+   "sortie": "<a href=\"a/b.html\">B</a>"
   }
  ],
  "ex5": [
   {
    "entree": "Ada 15\nfin",
    "sortie": "<tr><td>Ada</td><td>15</td></tr>"
+  },
+  {
+   "entree": "fin",
+   "sortie": ""
+  },
+  {
+   "entree": "Bob 7\nCyd 20\nAda 0\nfin",
+   "sortie": "<tr><td>Bob</td><td>7</td></tr>\n<tr><td>Cyd</td><td>20</td></tr>\n<tr><td>Ada</td><td>0</td></tr>"
   }
  ],
  "ex6": [

@@ -3,12 +3,28 @@
   {
    "entree": "Dune",
    "sortie": "true\nfalse"
+  },
+  {
+   "entree": "Emma",
+   "sortie": "true\nfalse"
+  },
+  {
+   "entree": "Ubik",
+   "sortie": "true\nfalse"
   }
  ],
  "ex2": [
   {
    "entree": "Dune",
    "sortie": "Dune"
+  },
+  {
+   "entree": "Emma",
+   "sortie": "Emma"
+  },
+  {
+   "entree": "Germinal",
+   "sortie": "Germinal"
   }
  ],
  "ex3": [
@@ -21,6 +37,14 @@
   {
    "entree": "3 4",
    "sortie": "12"
+  },
+  {
+   "entree": "7 6",
+   "sortie": "42"
+  },
+  {
+   "entree": "0 9",
+   "sortie": "0"
   }
  ]
 }

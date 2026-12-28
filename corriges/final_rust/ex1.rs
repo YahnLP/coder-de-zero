@@ -17,7 +17,8 @@ fn main() {
                 _ => println!("erreur"),
             },
             "quitter" => break,
-            _ => {}
+            "" => {}
+            _ => println!("inconnu"),
         }
     }
 }

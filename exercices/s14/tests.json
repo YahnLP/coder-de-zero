@@ -51,6 +51,14 @@
   {
    "entree": "ajouter a\najouter b\nannuler\najouter c\nfin",
    "sortie": "a c"
+  },
+  {
+   "entree": "annuler\najouter z\nfin",
+   "sortie": "z"
+  },
+  {
+   "entree": "ajouter a\najouter b\najouter c\nannuler\nannuler\najouter d\nfin",
+   "sortie": "a d"
   }
  ],
  "ex6": [

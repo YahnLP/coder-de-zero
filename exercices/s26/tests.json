@@ -13,6 +13,14 @@
   {
    "entree": "c a b",
    "sortie": "a b c\nc a b"
+  },
+  {
+   "entree": "zèbre ane mule",
+   "sortie": "ane mule zèbre\nzèbre ane mule"
+  },
+  {
+   "entree": "b a",
+   "sortie": "a b\nb a"
   }
  ],
  "ex3": [
@@ -29,12 +37,28 @@
   {
    "entree": "a bon mot",
    "sortie": "1 3 3"
+  },
+  {
+   "entree": "x",
+   "sortie": "1"
+  },
+  {
+   "entree": "programmer est un jeu",
+   "sortie": "10 3 2 3"
   }
  ],
  "ex5": [
   {
    "entree": "2 3 4",
    "sortie": "24"
+  },
+  {
+   "entree": "7",
+   "sortie": "7"
+  },
+  {
+   "entree": "5 0 9",
+   "sortie": "0"
   }
  ]
 }

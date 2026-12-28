@@ -234,7 +234,7 @@
       var zone = el("div", "jeu-valider"), champ = el("input"), ok = el("button", "jeu-bouton", "Valider mon code"), msg = el("p");
       var dossier = module || cle;
       champ.type = "text"; champ.placeholder = "CDZ-..."; champ.setAttribute("aria-label", "Code du correcteur"); ok.type = "button";
-      msg.textContent = n === 38 ? "Vérifie ton sujet avec la commande indiquée, puis colle ici le code affiché." : "Inutile si tu codes dans la page : la validation est automatique. Sur ordinateur, lance python verifier.py " + dossier + " puis colle ici le code affiché.";
+      msg.textContent = n === 38 ? "Vérifie ton sujet avec la commande indiquée, puis colle ici le code affiché." : n >= 31 ? "Lance python verifier.py " + dossier + ", puis colle ici le code affiché." : "Inutile si tu codes dans la page : la validation est automatique. Sur ordinateur, lance python verifier.py " + dossier + " puis colle ici le code affiché.";
       var statuts = function () {
         art.querySelectorAll(".jeu-statut").forEach(function (s) {
           var fait = !!etat.ex[s.dataset.ex]; s.classList.toggle("fait", fait);
@@ -406,10 +406,10 @@
         var k = Object.keys(b.ex).filter(function (x) { return x.split("/")[0] === id; }).length;
         exos += k;
         var s = id === "objets" ? 19 : Number(id.slice(1));
-        var complets = (s >= 31 && s <= 37) || (b.total[id] && k === b.total[id]);
+        var complets = s === 33 || s === 37 || (b.total[id] && k === b.total[id]);
         if (complets && b.notes[id] >= seuil(s)) ok++;
       });
-      res.push([w[0], ok, ids.length, s31(w) ? null : exos]);
+      res.push([w[0], ok, ids.length, exos]);
     });
     var pro = ["pro1", "pro2", "pro3"], exPro = 0;
     var faitsPro = pro.filter(function (id) {
@@ -425,7 +425,6 @@
       return b.total[id] && k === b.total[id] && b.notes[id] >= 14;
     }).length;
     res.push(["Développement web", faitsWeb, web.length, exWeb]);
-    function s31(w) { return w[2] >= 31; }
     return res;
   }
   var jourFr = function (d) { return d ? new Date(d).toLocaleDateString("fr-FR") : "-"; };
@@ -433,7 +432,7 @@
     var t = el("table"), corps = el("tbody");
     var tete = el("tr"); ["Monde", "Validé", "Exercices contrôlés"].forEach(function (x) { tete.append(el("th", "", x)); }); corps.append(tete);
     lignes(b).forEach(function (l) {
-      var tr = el("tr"); [l[0] + (l[0] === "Autonomie" ? " (déclaré)" : ""), l[1] + " / " + l[2], l[3] === null ? "-" : String(l[3])].forEach(function (x) { tr.append(el("td", "", x)); }); corps.append(tr);
+      var tr = el("tr"); [l[0], l[1] + " / " + l[2], l[3] === null ? "-" : String(l[3])].forEach(function (x) { tr.append(el("td", "", x)); }); corps.append(tr);
     });
     t.append(corps); return t;
   }

@@ -7,6 +7,18 @@
   {
    "entree": "ajouter Dune\npreter Emma\nrendre Dune\npreter Dune\npreter Dune\nrendre Dune\nlister\nquitter",
    "sortie": "refus\nrefus\nrefus\nDune : libre"
+  },
+  {
+   "entree": "lister\najouter Emma\npreter Emma\nrendre Emma\nlister\nquitter",
+   "sortie": "Emma : libre"
+  },
+  {
+   "entree": "jeter Emma\najouter Ubik\npreter Ubik\nlister\nquitter",
+   "sortie": "inconnu\nUbik : sorti"
+  },
+  {
+   "entree": "ajouter Nana\najouter Germinal\npreter Nana\npreter Germinal\nrendre Nana\nlister\nquitter",
+   "sortie": "Nana : libre\nGerminal : sorti"
   }
  ]
 }

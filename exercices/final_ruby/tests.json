@@ -11,6 +11,18 @@
   {
    "entree": "note 21\nnote -1\nnote douze\nlister\nnote 0\nmoyenne\nquitter",
    "sortie": "refus\nrefus\nrefus\n\n0.0"
+  },
+  {
+   "entree": "note 20\nnote 0\nnote 7\nlister\nmoyenne\nquitter",
+   "sortie": "20 0 7\n9.0"
+  },
+  {
+   "entree": "effacer\nnote 10.5\nnote 11\nmoyenne\nquitter",
+   "sortie": "inconnu\nrefus\n11.0"
+  },
+  {
+   "entree": "note 10\nnote 11\nnote 11\nmoyenne\nquitter",
+   "sortie": "10.7"
   }
  ]
 }

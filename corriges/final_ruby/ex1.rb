@@ -15,5 +15,9 @@ while (ligne = gets)
     puts notes.join(" ")
   when "quitter"
     break
+  when nil
+    next
+  else
+    puts "inconnu"
   end
 end

@@ -3,36 +3,84 @@
   {
    "entree": "CREATE TABLE pret(nom TEXT, titre TEXT, jours INTEGER);\nCREATE TABLE membre(nom TEXT, ville TEXT);\nINSERT INTO membre VALUES ('Ada','Dax'),('Bob','Dax'),('Cyd','Pau');\nINSERT INTO pret VALUES ('Ada','Dune',10),('Ada','Emma',30),('Bob','Dune',25);",
    "sortie": "Ada|2\nBob|1"
+  },
+  {
+   "entree": "CREATE TABLE pret(nom TEXT, titre TEXT, jours INTEGER);\nCREATE TABLE membre(nom TEXT, ville TEXT);\nINSERT INTO membre VALUES ('Eve','Lyon'),('Lou','Nice'),('Zoé','Metz');\nINSERT INTO pret VALUES ('Eve','Ubik',4),('Lou','Nana',40),('Lou','Ubik',6),('Eve','Emma',10);",
+   "sortie": "Eve|2\nLou|2"
+  },
+  {
+   "entree": "CREATE TABLE pret(nom TEXT, titre TEXT, jours INTEGER);\nCREATE TABLE membre(nom TEXT, ville TEXT);\nINSERT INTO membre VALUES ('Bob','Pau'),('Ada','Dax'),('Cyd','Dax');\nINSERT INTO pret VALUES ('Cyd','Nana',3),('Cyd','Dune',5),('Cyd','Emma',7),('Bob','Nana',50);",
+   "sortie": "Bob|1\nCyd|3"
   }
  ],
  "ex2": [
   {
    "entree": "CREATE TABLE pret(nom TEXT, titre TEXT, jours INTEGER);\nCREATE TABLE membre(nom TEXT, ville TEXT);\nINSERT INTO membre VALUES ('Ada','Dax'),('Bob','Dax'),('Cyd','Pau');\nINSERT INTO pret VALUES ('Ada','Dune',10),('Ada','Emma',30),('Bob','Dune',25);",
    "sortie": "Cyd"
+  },
+  {
+   "entree": "CREATE TABLE pret(nom TEXT, titre TEXT, jours INTEGER);\nCREATE TABLE membre(nom TEXT, ville TEXT);\nINSERT INTO membre VALUES ('Eve','Lyon'),('Lou','Nice'),('Zoé','Metz');\nINSERT INTO pret VALUES ('Eve','Ubik',4),('Lou','Nana',40),('Lou','Ubik',6),('Eve','Emma',10);",
+   "sortie": "Zoé"
+  },
+  {
+   "entree": "CREATE TABLE pret(nom TEXT, titre TEXT, jours INTEGER);\nCREATE TABLE membre(nom TEXT, ville TEXT);\nINSERT INTO membre VALUES ('Bob','Pau'),('Ada','Dax'),('Cyd','Dax');\nINSERT INTO pret VALUES ('Cyd','Nana',3),('Cyd','Dune',5),('Cyd','Emma',7),('Bob','Nana',50);",
+   "sortie": "Ada"
   }
  ],
  "ex3": [
   {
    "entree": "CREATE TABLE pret(nom TEXT, titre TEXT, jours INTEGER);\nCREATE TABLE membre(nom TEXT, ville TEXT);\nINSERT INTO membre VALUES ('Ada','Dax'),('Bob','Dax'),('Cyd','Pau');\nINSERT INTO pret VALUES ('Ada','Dune',10),('Ada','Emma',30),('Bob','Dune',25);",
    "sortie": "Dune"
+  },
+  {
+   "entree": "CREATE TABLE pret(nom TEXT, titre TEXT, jours INTEGER);\nCREATE TABLE membre(nom TEXT, ville TEXT);\nINSERT INTO membre VALUES ('Eve','Lyon'),('Lou','Nice'),('Zoé','Metz');\nINSERT INTO pret VALUES ('Eve','Ubik',4),('Lou','Nana',40),('Lou','Ubik',6),('Eve','Emma',10);",
+   "sortie": "Ubik"
+  },
+  {
+   "entree": "CREATE TABLE pret(nom TEXT, titre TEXT, jours INTEGER);\nCREATE TABLE membre(nom TEXT, ville TEXT);\nINSERT INTO membre VALUES ('Bob','Pau'),('Ada','Dax'),('Cyd','Dax');\nINSERT INTO pret VALUES ('Cyd','Nana',3),('Cyd','Dune',5),('Cyd','Emma',7),('Bob','Nana',50);",
+   "sortie": "Nana"
   }
  ],
  "ex4": [
   {
    "entree": "CREATE TABLE pret(nom TEXT, titre TEXT, jours INTEGER);\nCREATE TABLE membre(nom TEXT, ville TEXT);\nINSERT INTO membre VALUES ('Ada','Dax'),('Bob','Dax'),('Cyd','Pau');\nINSERT INTO pret VALUES ('Ada','Dune',10),('Ada','Emma',30),('Bob','Dune',25);",
    "sortie": "Dune|17.5\nEmma|30.0"
+  },
+  {
+   "entree": "CREATE TABLE pret(nom TEXT, titre TEXT, jours INTEGER);\nCREATE TABLE membre(nom TEXT, ville TEXT);\nINSERT INTO membre VALUES ('Eve','Lyon'),('Lou','Nice'),('Zoé','Metz');\nINSERT INTO pret VALUES ('Eve','Ubik',4),('Lou','Nana',40),('Lou','Ubik',6),('Eve','Emma',10);",
+   "sortie": "Emma|10.0\nNana|40.0\nUbik|5.0"
+  },
+  {
+   "entree": "CREATE TABLE pret(nom TEXT, titre TEXT, jours INTEGER);\nCREATE TABLE membre(nom TEXT, ville TEXT);\nINSERT INTO membre VALUES ('Bob','Pau'),('Ada','Dax'),('Cyd','Dax');\nINSERT INTO pret VALUES ('Cyd','Nana',3),('Cyd','Dune',5),('Cyd','Emma',7),('Bob','Nana',50);",
+   "sortie": "Dune|5.0\nEmma|7.0\nNana|26.5"
   }
  ],
  "ex5": [
   {
    "entree": "CREATE TABLE pret(nom TEXT, titre TEXT, jours INTEGER);\nCREATE TABLE membre(nom TEXT, ville TEXT);\nINSERT INTO membre VALUES ('Ada','Dax'),('Bob','Dax'),('Cyd','Pau');\nINSERT INTO pret VALUES ('Ada','Dune',10),('Ada','Emma',30),('Bob','Dune',25);",
    "sortie": "Dax|3\nPau|0"
+  },
+  {
+   "entree": "CREATE TABLE pret(nom TEXT, titre TEXT, jours INTEGER);\nCREATE TABLE membre(nom TEXT, ville TEXT);\nINSERT INTO membre VALUES ('Eve','Lyon'),('Lou','Nice'),('Zoé','Metz');\nINSERT INTO pret VALUES ('Eve','Ubik',4),('Lou','Nana',40),('Lou','Ubik',6),('Eve','Emma',10);",
+   "sortie": "Lyon|2\nMetz|0\nNice|2"
+  },
+  {
+   "entree": "CREATE TABLE pret(nom TEXT, titre TEXT, jours INTEGER);\nCREATE TABLE membre(nom TEXT, ville TEXT);\nINSERT INTO membre VALUES ('Bob','Pau'),('Ada','Dax'),('Cyd','Dax');\nINSERT INTO pret VALUES ('Cyd','Nana',3),('Cyd','Dune',5),('Cyd','Emma',7),('Bob','Nana',50);",
+   "sortie": "Dax|3\nPau|1"
   }
  ],
  "ex6": [
   {
    "entree": "CREATE TABLE pret(nom TEXT, titre TEXT, jours INTEGER);\nCREATE TABLE membre(nom TEXT, ville TEXT);\nINSERT INTO membre VALUES ('Ada','Dax'),('Bob','Dax'),('Cyd','Pau');\nINSERT INTO pret VALUES ('Ada','Dune',10),('Ada','Emma',30),('Bob','Dune',25);",
    "sortie": "Ada|Emma\nBob|Dune"
+  },
+  {
+   "entree": "CREATE TABLE pret(nom TEXT, titre TEXT, jours INTEGER);\nCREATE TABLE membre(nom TEXT, ville TEXT);\nINSERT INTO membre VALUES ('Eve','Lyon'),('Lou','Nice'),('Zoé','Metz');\nINSERT INTO pret VALUES ('Eve','Ubik',4),('Lou','Nana',40),('Lou','Ubik',6),('Eve','Emma',10);",
+   "sortie": "Lou|Nana"
+  },
+  {
+   "entree": "CREATE TABLE pret(nom TEXT, titre TEXT, jours INTEGER);\nCREATE TABLE membre(nom TEXT, ville TEXT);\nINSERT INTO membre VALUES ('Bob','Pau'),('Ada','Dax'),('Cyd','Dax');\nINSERT INTO pret VALUES ('Cyd','Nana',3),('Cyd','Dune',5),('Cyd','Emma',7),('Bob','Nana',50);",
+   "sortie": "Bob|Nana"
   }
  ]
 }

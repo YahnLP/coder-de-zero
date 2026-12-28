@@ -13,6 +13,14 @@
   {
    "entree": "1 2",
    "sortie": "2 1"
+  },
+  {
+   "entree": "9 -3",
+   "sortie": "-3 9"
+  },
+  {
+   "entree": "5 5",
+   "sortie": "5 5"
   }
  ],
  "ex3": [

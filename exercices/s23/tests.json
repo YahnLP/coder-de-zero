@@ -3,36 +3,84 @@
   {
    "entree": "CREATE TABLE livre(numero INTEGER PRIMARY KEY, titre TEXT);\nCREATE TABLE pret(numero INTEGER, nom TEXT, retour TEXT);\nINSERT INTO livre VALUES (7,'Le Petit Prince'),(8,'Le Petit Prince'),(12,'Les Misérables');\nINSERT INTO pret VALUES (7,'Ada','2026-01-10'),(12,'Bob','2026-03-01');",
    "sortie": "7|Le Petit Prince\n8|Le Petit Prince\n12|Les Misérables"
+  },
+  {
+   "entree": "CREATE TABLE livre(numero INTEGER PRIMARY KEY, titre TEXT);\nCREATE TABLE pret(numero INTEGER, nom TEXT, retour TEXT);\nINSERT INTO livre VALUES (1,'Dune'),(2,'Le Petit Prince'),(3,'Emma'),(4,'Le Petit Prince'),(5,'Ubik');\nINSERT INTO pret VALUES (3,'Zoé','2026-05-02'),(2,'Cyd','2025-12-30'),(5,'Ada','2026-01-31');",
+   "sortie": "1|Dune\n2|Le Petit Prince\n3|Emma\n4|Le Petit Prince\n5|Ubik"
+  },
+  {
+   "entree": "CREATE TABLE livre(numero INTEGER PRIMARY KEY, titre TEXT);\nCREATE TABLE pret(numero INTEGER, nom TEXT, retour TEXT);\nINSERT INTO livre VALUES (30,'Le Petit Prince'),(4,'Germinal'),(9,'Nana');\nINSERT INTO pret VALUES (9,'Max','2026-02-01'),(4,'Lou','2026-01-31');",
+   "sortie": "4|Germinal\n9|Nana\n30|Le Petit Prince"
   }
  ],
  "ex2": [
   {
    "entree": "CREATE TABLE livre(numero INTEGER PRIMARY KEY, titre TEXT);\nCREATE TABLE pret(numero INTEGER, nom TEXT, retour TEXT);\nINSERT INTO livre VALUES (7,'Le Petit Prince'),(8,'Le Petit Prince'),(12,'Les Misérables');\nINSERT INTO pret VALUES (7,'Ada','2026-01-10'),(12,'Bob','2026-03-01');",
    "sortie": "Ada"
+  },
+  {
+   "entree": "CREATE TABLE livre(numero INTEGER PRIMARY KEY, titre TEXT);\nCREATE TABLE pret(numero INTEGER, nom TEXT, retour TEXT);\nINSERT INTO livre VALUES (1,'Dune'),(2,'Le Petit Prince'),(3,'Emma'),(4,'Le Petit Prince'),(5,'Ubik');\nINSERT INTO pret VALUES (3,'Zoé','2026-05-02'),(2,'Cyd','2025-12-30'),(5,'Ada','2026-01-31');",
+   "sortie": "Cyd\nAda"
+  },
+  {
+   "entree": "CREATE TABLE livre(numero INTEGER PRIMARY KEY, titre TEXT);\nCREATE TABLE pret(numero INTEGER, nom TEXT, retour TEXT);\nINSERT INTO livre VALUES (30,'Le Petit Prince'),(4,'Germinal'),(9,'Nana');\nINSERT INTO pret VALUES (9,'Max','2026-02-01'),(4,'Lou','2026-01-31');",
+   "sortie": "Lou"
   }
  ],
  "ex3": [
   {
    "entree": "CREATE TABLE livre(numero INTEGER PRIMARY KEY, titre TEXT);\nCREATE TABLE pret(numero INTEGER, nom TEXT, retour TEXT);\nINSERT INTO livre VALUES (7,'Le Petit Prince'),(8,'Le Petit Prince'),(12,'Les Misérables');\nINSERT INTO pret VALUES (7,'Ada','2026-01-10'),(12,'Bob','2026-03-01');",
    "sortie": "Ada|Le Petit Prince\nBob|Les Misérables"
+  },
+  {
+   "entree": "CREATE TABLE livre(numero INTEGER PRIMARY KEY, titre TEXT);\nCREATE TABLE pret(numero INTEGER, nom TEXT, retour TEXT);\nINSERT INTO livre VALUES (1,'Dune'),(2,'Le Petit Prince'),(3,'Emma'),(4,'Le Petit Prince'),(5,'Ubik');\nINSERT INTO pret VALUES (3,'Zoé','2026-05-02'),(2,'Cyd','2025-12-30'),(5,'Ada','2026-01-31');",
+   "sortie": "Ada|Ubik\nCyd|Le Petit Prince\nZoé|Emma"
+  },
+  {
+   "entree": "CREATE TABLE livre(numero INTEGER PRIMARY KEY, titre TEXT);\nCREATE TABLE pret(numero INTEGER, nom TEXT, retour TEXT);\nINSERT INTO livre VALUES (30,'Le Petit Prince'),(4,'Germinal'),(9,'Nana');\nINSERT INTO pret VALUES (9,'Max','2026-02-01'),(4,'Lou','2026-01-31');",
+   "sortie": "Lou|Germinal\nMax|Nana"
   }
  ],
  "ex4": [
   {
    "entree": "CREATE TABLE livre(numero INTEGER PRIMARY KEY, titre TEXT);\nCREATE TABLE pret(numero INTEGER, nom TEXT, retour TEXT);\nINSERT INTO livre VALUES (7,'Le Petit Prince'),(8,'Le Petit Prince'),(12,'Les Misérables');\nINSERT INTO pret VALUES (7,'Ada','2026-01-10'),(12,'Bob','2026-03-01');",
    "sortie": "7\n8"
+  },
+  {
+   "entree": "CREATE TABLE livre(numero INTEGER PRIMARY KEY, titre TEXT);\nCREATE TABLE pret(numero INTEGER, nom TEXT, retour TEXT);\nINSERT INTO livre VALUES (1,'Dune'),(2,'Le Petit Prince'),(3,'Emma'),(4,'Le Petit Prince'),(5,'Ubik');\nINSERT INTO pret VALUES (3,'Zoé','2026-05-02'),(2,'Cyd','2025-12-30'),(5,'Ada','2026-01-31');",
+   "sortie": "2\n4"
+  },
+  {
+   "entree": "CREATE TABLE livre(numero INTEGER PRIMARY KEY, titre TEXT);\nCREATE TABLE pret(numero INTEGER, nom TEXT, retour TEXT);\nINSERT INTO livre VALUES (30,'Le Petit Prince'),(4,'Germinal'),(9,'Nana');\nINSERT INTO pret VALUES (9,'Max','2026-02-01'),(4,'Lou','2026-01-31');",
+   "sortie": "30"
   }
  ],
  "ex5": [
   {
    "entree": "CREATE TABLE livre(numero INTEGER PRIMARY KEY, titre TEXT);\nCREATE TABLE pret(numero INTEGER, nom TEXT, retour TEXT);\nINSERT INTO livre VALUES (7,'Le Petit Prince'),(8,'Le Petit Prince'),(12,'Les Misérables');\nINSERT INTO pret VALUES (7,'Ada','2026-01-10'),(12,'Bob','2026-03-01');",
    "sortie": "8"
+  },
+  {
+   "entree": "CREATE TABLE livre(numero INTEGER PRIMARY KEY, titre TEXT);\nCREATE TABLE pret(numero INTEGER, nom TEXT, retour TEXT);\nINSERT INTO livre VALUES (1,'Dune'),(2,'Le Petit Prince'),(3,'Emma'),(4,'Le Petit Prince'),(5,'Ubik');\nINSERT INTO pret VALUES (3,'Zoé','2026-05-02'),(2,'Cyd','2025-12-30'),(5,'Ada','2026-01-31');",
+   "sortie": "1\n4"
+  },
+  {
+   "entree": "CREATE TABLE livre(numero INTEGER PRIMARY KEY, titre TEXT);\nCREATE TABLE pret(numero INTEGER, nom TEXT, retour TEXT);\nINSERT INTO livre VALUES (30,'Le Petit Prince'),(4,'Germinal'),(9,'Nana');\nINSERT INTO pret VALUES (9,'Max','2026-02-01'),(4,'Lou','2026-01-31');",
+   "sortie": "30"
   }
  ],
  "ex6": [
   {
    "entree": "CREATE TABLE livre(numero INTEGER PRIMARY KEY, titre TEXT);\nCREATE TABLE pret(numero INTEGER, nom TEXT, retour TEXT);\nINSERT INTO livre VALUES (7,'Le Petit Prince'),(8,'Le Petit Prince'),(12,'Les Misérables');\nINSERT INTO pret VALUES (7,'Ada','2026-01-10'),(12,'Bob','2026-03-01');",
    "sortie": "Ada"
+  },
+  {
+   "entree": "CREATE TABLE livre(numero INTEGER PRIMARY KEY, titre TEXT);\nCREATE TABLE pret(numero INTEGER, nom TEXT, retour TEXT);\nINSERT INTO livre VALUES (1,'Dune'),(2,'Le Petit Prince'),(3,'Emma'),(4,'Le Petit Prince'),(5,'Ubik');\nINSERT INTO pret VALUES (3,'Zoé','2026-05-02'),(2,'Cyd','2025-12-30'),(5,'Ada','2026-01-31');",
+   "sortie": "Cyd"
+  },
+  {
+   "entree": "CREATE TABLE livre(numero INTEGER PRIMARY KEY, titre TEXT);\nCREATE TABLE pret(numero INTEGER, nom TEXT, retour TEXT);\nINSERT INTO livre VALUES (30,'Le Petit Prince'),(4,'Germinal'),(9,'Nana');\nINSERT INTO pret VALUES (9,'Max','2026-02-01'),(4,'Lou','2026-01-31');",
+   "sortie": "Lou"
   }
  ]
 }

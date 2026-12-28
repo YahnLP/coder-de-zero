@@ -13,6 +13,14 @@
   {
    "entree": "chat\nchien\nloup",
    "sortie": "CHAT\nCHIEN\nLOUP"
+  },
+  {
+   "entree": "Ours\nÉLAN\nrat",
+   "sortie": "OURS\nÉLAN\nRAT"
+  },
+  {
+   "entree": "a\nb\nc",
+   "sortie": "A\nB\nC"
   }
  ],
  "ex3": [

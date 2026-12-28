@@ -3,6 +3,14 @@
   {
    "entree": "Ada",
    "sortie": "Bonjour Ada"
+  },
+  {
+   "entree": "Zoé",
+   "sortie": "Bonjour Zoé"
+  },
+  {
+   "entree": "Jean-Paul",
+   "sortie": "Bonjour Jean-Paul"
   }
  ],
  "ex2": [

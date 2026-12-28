@@ -3,18 +3,42 @@
   {
    "entree": "preter 7 Ada preter 7 Bob rendre 7 preter 7 Bob rendre 8 fin",
    "sortie": "ok\nindisponible\nok\nok\nerreur"
+  },
+  {
+   "entree": "rendre 3 preter 3 Zoé rendre 3 rendre 3 fin",
+   "sortie": "erreur\nok\nok\nerreur"
+  },
+  {
+   "entree": "preter 1 Ada preter 2 Ada preter 1 Bob preter 2 Bob fin",
+   "sortie": "ok\nok\nindisponible\nindisponible"
   }
  ],
  "ex2": [
   {
    "entree": "Ada 30 Bob 21 fin",
    "sortie": "Ada"
+  },
+  {
+   "entree": "Lou 22 Max 21 Zoé 80 Eve 3 fin",
+   "sortie": "Lou\nZoé"
+  },
+  {
+   "entree": "Bob 50 fin",
+   "sortie": "Bob"
   }
  ],
  "ex3": [
   {
    "entree": "a a a a b fin",
    "sortie": "ok\nok\nok\nrefus\nok"
+  },
+  {
+   "entree": "x y x y x y x y fin",
+   "sortie": "ok\nok\nok\nok\nok\nok\nrefus\nrefus"
+  },
+  {
+   "entree": "z fin",
+   "sortie": "ok"
   }
  ]
 }

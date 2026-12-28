@@ -13,6 +13,14 @@
   {
    "entree": "Dune Ada",
    "sortie": "Dune pour Ada"
+  },
+  {
+   "entree": "Emma Bob",
+   "sortie": "Emma pour Bob"
+  },
+  {
+   "entree": "Ubik Zoé",
+   "sortie": "Ubik pour Zoé"
   }
  ],
  "ex3": [
@@ -29,6 +37,14 @@
   {
    "entree": "3 4",
    "sortie": "7"
+  },
+  {
+   "entree": "10 25",
+   "sortie": "35"
+  },
+  {
+   "entree": "0 0",
+   "sortie": "0"
   }
  ]
 }
