@@ -123,9 +123,6 @@ Tu ne seras pas expert de chaque langage rencontré : l'expérience vient avec l
 
 [Commencer la mission 1](genie/bibliotheque.html){ .md-button .md-button--primary }
 
-!!! warning "Durées à valider"
-    Ces durées sont calculées, pas mesurées : aucun apprenant n'a encore suivi le parcours. Elles seront ajustées après les premiers tests.
-
 ## Logiciels libres utilisés
 
 La page de code repose sur [Pyodide](https://github.com/pyodide/pyodide) (MPL 2.0), [CodeMirror](https://github.com/codemirror/dev) (MIT) et [friendly-traceback](https://github.com/friendly-traceback/friendly-traceback) (MIT) avec ses dépendances stack_data, executing, asttokens et pure_eval (MIT).
