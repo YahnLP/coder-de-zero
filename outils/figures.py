@@ -533,7 +533,7 @@ FIGURES = {
  ("Le paramètre", "La valeur donnée à l'appel prend le nom du paramètre.", paires((('"Ada"', "donnee", "argument"), ("saluer(nom)", C, "nom vaut \"Ada\""), "entre"))),
  ("Une valeur en retour", "return rend le résultat à celui qui a appelé.", fonction),
  ("Deux rôles", "La fonction rend une valeur à réutiliser ; la procédure produit un effet.", paires((("double(4)", C, "fonction"), ("8", S, "à réutiliser")), (("saluer()", C, "procédure"), ("Salut", A, "à l'écran")), entetes=("on appelle", "on obtient"))),
- ("La portée", "Une variable créée dans une fonction reste dans la fonction.", portee),
+ ("La portée", "Une variable créée dans un sous-programme reste à l'intérieur.", portee),
 ],
 "semaines/s06": [
  ("La liste", "Chaque valeur occupe une case numérotée.", liste_noms),
