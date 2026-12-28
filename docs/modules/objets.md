@@ -610,6 +610,7 @@ Un zoo ou un parc de véhicules dans le langage de ton choix : au moins trois cl
 |---|---|
 | Exercices réussis au correcteur | 10 |
 | Projet : la quatrième classe s'ajoute sans toucher à la boucle | 6 |
-| Explication : « est un » ou « a un » | 4 |
+| [Charte du développeur](../charte.md) respectée | 2 |
+| Explication : « est un » ou « a un » | 2 |
 
 On valide à partir de 14, avec la mission réussie.

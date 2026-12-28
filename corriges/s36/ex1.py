@@ -1,3 +1,4 @@
+# Carnet de lectures : le dictionnaire associe chaque titre à sa note (1 à 5)
 livres = {}
 
 
@@ -31,6 +32,7 @@ def sauver():
 
 
 def charger():
+    # Un fichier absent n'est pas une panne : on prévient et on continue
     try:
         with open("carnet.txt", encoding="utf-8") as f:
             lignes = f.read().splitlines()
@@ -56,6 +58,7 @@ def meilleures():
         print(titre)
 
 
+# Boucle principale : une commande par ligne, jusqu'à « quitter »
 while True:
     commande, _, reste = input().partition(" ")
     if commande == "quitter":

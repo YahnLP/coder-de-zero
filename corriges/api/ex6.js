@@ -1,5 +1,8 @@
 const sessions = new Map([["j-ada", "ada"], ["j-bo", "bo"]]);
-const notes = [{ id: 1, auteur: "ada", texte: "Rendre Dune" }, { id: 2, auteur: "bo", texte: "Lire Emma" }];
+const notes = [
+  { id: 1, auteur: "ada", texte: "Rendre Dune" },
+  { id: 2, auteur: "bo", texte: "Lire Emma" },
+];
 
 async function gerer(requete) {
   const jeton = (requete.headers.get("Authorization") ?? "").replace("Bearer ", "");

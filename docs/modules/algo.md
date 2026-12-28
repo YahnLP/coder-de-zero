@@ -565,8 +565,9 @@ Pour aller plus loin : le module [Arbres et graphes](graphes.md).
 | Critère | Points |
 |---|---|
 | Exercices réussis au correcteur | 10 |
-| Projet qui fonctionne, cas limites compris | 6 |
-| Explication à voix haute, sans aide | 4 |
+| Projet qui fonctionne, cas limites compris | 5 |
+| [Charte du développeur](../charte.md) respectée | 3 |
+| Explication à voix haute, sans aide | 2 |
 
 !!! abstract "À retenir pour tout langage"
     Choisis d'abord la bonne structure : l'algorithme devient souvent simple.

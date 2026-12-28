@@ -1,5 +1,11 @@
-const sessions = new Map([["j-ada", "ada"], ["j-bo", "bo"]]);
-const notes = [{ id: 1, auteur: "ada", texte: "Rendre Dune" }, { id: 2, auteur: "bo", texte: "Lire Emma" }];
+const sessions = new Map([
+  ["j-ada", "ada"],
+  ["j-bo", "bo"],
+]);
+const notes = [
+  { id: 1, auteur: "ada", texte: "Rendre Dune" },
+  { id: 2, auteur: "bo", texte: "Lire Emma" },
+];
 
 async function gerer(requete) {
   const jeton = (requete.headers.get("Authorization") ?? "").replace("Bearer ", "");
@@ -17,7 +23,10 @@ const saisie = require("fs").readFileSync(0, "utf8").trim().split(/\r?\n/);
 async function main() {
   let jeton = "";
   for (const ligne of saisie) {
-    if (ligne.startsWith("JETON ")) { jeton = ligne.slice(6); continue; }
+    if (ligne.startsWith("JETON ")) {
+      jeton = ligne.slice(6);
+      continue;
+    }
     const [, methode, chemin, corps] = ligne.match(/^(\S+) (\S+) ?(.*)$/);
     const options = { method: methode, headers: { Authorization: "Bearer " + jeton } };
     if (corps) options.body = corps;

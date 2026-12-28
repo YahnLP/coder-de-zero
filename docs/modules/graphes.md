@@ -509,8 +509,9 @@ Dessine le plan d'un lieu que tu connais sous forme de graphe, puis écris le pr
 | Critère | Points |
 |---|---|
 | Exercices réussis au correcteur | 10 |
-| Projet qui fonctionne, cas limites compris | 6 |
-| Explication à voix haute, sans aide | 4 |
+| Projet qui fonctionne, cas limites compris | 5 |
+| [Charte du développeur](../charte.md) respectée | 3 |
+| Explication à voix haute, sans aide | 2 |
 
 !!! abstract "À retenir pour tout langage"
     Un arbre se parcourt par récursivité ; un graphe demande en plus de retenir ce qu'on a vu.
