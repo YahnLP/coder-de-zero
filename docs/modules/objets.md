@@ -49,13 +49,10 @@ class Lampe {
 En Python, `__init__` prépare chaque nouvel objet, et `self` désigne **l'objet concerné**. JavaScript l'appelle `this`.
 
 <figure class="graphe diagramme">
-<svg viewBox="0 0 340 100" role="img" aria-label="Une classe et deux objets">
-<rect x="110" y="4" width="120" height="36" rx="8"/><text x="170.0" y="27.0">classe Lampe</text>
-<path d="M140 42L80 60M88 62L80 60L85 54"/>
-<path d="M200 42L260 60M255 54L260 60L252 62"/>
-<rect x="20" y="62" width="130" height="36" rx="8"/><text x="85.0" y="85.0">lampe a</text>
-<rect x="190" y="62" width="130" height="36" rx="8"/><text x="255.0" y="85.0">lampe b</text>
+<svg viewBox="0 0 360 163" role="img" aria-label="La classe. Un moule, plusieurs objets indépendants.">
+<rect class="ombre" x="95" y="7" width="170" height="46" rx="23"/><rect class="b question" x="95" y="4" width="170" height="46" rx="23"/><text class="t sur-question" x="180" y="25">classe Lampe</text><text class="petit sur-question" x="180" y="42" style="font-size:12px">le moule</text><rect class="ombre" x="8" y="109" width="156" height="46" rx="9"/><rect class="b donnee" x="8" y="106" width="156" height="46" rx="9"/><text class="t sur-donnee" x="86" y="127">lampe a</text><text class="petit sur-donnee" x="86" y="144" style="font-size:12px">objet</text><path class="f " d="M145 53L91.3 98.5"/><path class="pointe " d="M86 103L88.4 95.0L94.2 101.9Z"/><rect class="ombre" x="196" y="109" width="156" height="46" rx="9"/><rect class="b donnee" x="196" y="106" width="156" height="46" rx="9"/><text class="t sur-donnee" x="274" y="127">lampe b</text><text class="petit sur-donnee" x="274" y="144" style="font-size:12px">objet</text><path class="f " d="M215 53L268.7 98.5"/><path class="pointe " d="M274 103L265.8 101.9L271.6 95.0Z"/>
 </svg>
+<figcaption><strong>Figure 1. La classe</strong> <span>Un moule, plusieurs objets indépendants.</span></figcaption>
 </figure>
 
 Éteindre une lampe n'éteint pas les autres : chaque objet a son propre état.
@@ -143,14 +140,10 @@ console.log(rex.cri());        // Ouaf : redéfini
 `extends` signifie « étend ». `Chien` n'a pas écrit `respire`, il l'a pourtant.
 
 <figure class="graphe diagramme">
-<svg viewBox="0 0 340 106" role="img" aria-label="Chien et Chat héritent d&#x27;Animal">
-<rect x="100" y="4" width="140" height="36" rx="8"/><text x="170.0" y="27.0">Animal</text>
-<path d="M80 66L140 42M132 41L140 42L135 48"/>
-<path d="M260 66L200 42M205 48L200 42L208 41"/>
-<rect x="20" y="68" width="130" height="36" rx="8"/><text x="85.0" y="91.0">Chien</text>
-<rect x="190" y="68" width="130" height="36" rx="8"/><text x="255.0" y="91.0">Chat</text>
-<text x="170" y="70" class="petit">est un</text>
+<svg viewBox="0 0 360 163" role="img" aria-label="L&#x27;héritage. Une classe fille reprend ce que sa mère sait faire.">
+<rect class="ombre" x="95" y="7" width="170" height="46" rx="23"/><rect class="b question" x="95" y="4" width="170" height="46" rx="23"/><text class="t sur-question" x="180" y="25">Animal</text><text class="petit sur-question" x="180" y="42" style="font-size:12px">classe mère</text><rect class="ombre" x="8" y="109" width="156" height="46" rx="9"/><rect class="b donnee" x="8" y="106" width="156" height="46" rx="9"/><text class="t sur-donnee" x="86" y="127">Chien</text><text class="petit sur-donnee" x="86" y="144" style="font-size:12px">classe fille</text><path class="f " d="M86 103L139.7 57.5"/><path class="pointe " d="M145 53L142.6 61.0L136.8 54.1Z"/><rect class="ombre" x="196" y="109" width="156" height="46" rx="9"/><rect class="b donnee" x="196" y="106" width="156" height="46" rx="9"/><text class="t sur-donnee" x="274" y="127">Chat</text><text class="petit sur-donnee" x="274" y="144" style="font-size:12px">classe fille</text><path class="f " d="M274 103L220.3 57.5"/><path class="pointe " d="M215 53L223.2 54.1L217.4 61.0Z"/><text class="petit accent" x="180" y="86" style="font-size:12px">est un</text>
 </svg>
+<figcaption><strong>Figure 2. L&#x27;héritage</strong> <span>Une classe fille reprend ce que sa mère sait faire.</span></figcaption>
 </figure>
 
 **Le test à faire avant d'hériter :** peut-on dire « un X **est un** Y » ? Un chien est un animal : oui. Une voiture est un moteur : non.
@@ -196,13 +189,10 @@ L'affichage est `Ouaf`, puis `Miaou`.
 La boucle n'a aucun `if` pour reconnaître l'animal. Ajouter une vache demande d'écrire une classe `Vache`, sans toucher à la boucle.
 
 <figure class="graphe diagramme">
-<svg viewBox="0 0 340 100" role="img" aria-label="Le même ordre, chacun répond à sa façon">
-<rect x="2" y="32" width="110" height="36" rx="8"/><text x="57.0" y="55.0">éteins-toi</text>
-<path d="M116 44L190 18M182 16L190 18L185 24"/>
-<path d="M116 56L190 82M185 76L190 82L182 84"/>
-<rect x="194" y="2" width="144" height="36" rx="8"/><text x="266.0" y="25.0">lampe : lumière</text>
-<rect x="194" y="66" width="144" height="36" rx="8"/><text x="266.0" y="89.0">radio : son</text>
+<svg viewBox="0 0 360 163" role="img" aria-label="Le polymorphisme. Le même ordre, une réponse propre à chaque objet.">
+<rect class="ombre" x="95" y="7" width="170" height="46" rx="9"/><rect class="b action" x="95" y="4" width="170" height="46" rx="9"/><text class="t sur-action" x="180" y="25">&quot;éteins-toi&quot;</text><text class="petit sur-action" x="180" y="42" style="font-size:12px">le même ordre</text><rect class="ombre" x="8" y="109" width="156" height="46" rx="9"/><rect class="b sortie" x="8" y="106" width="156" height="46" rx="9"/><text class="t sur-sortie" x="86" y="127">lumière</text><text class="petit sur-sortie" x="86" y="144" style="font-size:12px">la lampe</text><path class="f " d="M145 53L91.3 98.5"/><path class="pointe " d="M86 103L88.4 95.0L94.2 101.9Z"/><rect class="ombre" x="196" y="109" width="156" height="46" rx="9"/><rect class="b sortie" x="196" y="106" width="156" height="46" rx="9"/><text class="t sur-sortie" x="274" y="127">son</text><text class="petit sur-sortie" x="274" y="144" style="font-size:12px">la radio</text><path class="f " d="M215 53L268.7 98.5"/><path class="pointe " d="M274 103L265.8 101.9L271.6 95.0Z"/>
 </svg>
+<figcaption><strong>Figure 3. Le polymorphisme</strong> <span>Le même ordre, une réponse propre à chaque objet.</span></figcaption>
 </figure>
 
 Tu as vu la même idée avec les interfaces en semaine 19.
@@ -254,11 +244,10 @@ print(Voiture().partir())     # vroum
 ```
 
 <figure class="graphe diagramme">
-<svg viewBox="0 0 340 80" role="img" aria-label="Une voiture contient un moteur">
-<rect x="60" y="4" width="220" height="72" rx="8"/>
-<text x="170" y="24">Voiture (a un)</text>
-<rect x="100" y="34" width="140" height="32" rx="8"/><text x="170.0" y="55.0">Moteur</text>
+<svg viewBox="0 0 360 110" role="img" aria-label="La composition. Une voiture n&#x27;est pas un moteur : elle en a un.">
+<rect class="cadre" x="6" y="6" width="348" height="98" rx="14"/><text class="t gras" x="180" y="30">Voiture</text><rect class="ombre" x="26" y="47" width="308" height="40" rx="9"/><rect class="b donnee" x="26" y="44" width="308" height="40" rx="9"/><text class="t sur-donnee" x="180" y="69">Moteur</text>
 </svg>
+<figcaption><strong>Figure 4. La composition</strong> <span>Une voiture n&#x27;est pas un moteur : elle en a un.</span></figcaption>
 </figure>
 
 L'héritage lie fortement deux classes : un changement dans la mère se répercute sur toutes les filles. La composition permet de remplacer une pièce, par exemple un moteur électrique. **Dans le doute, compose.**

@@ -16,9 +16,10 @@ Un programme manipule des ensembles de données : des notes, des clients, des me
 - **Comment les traiter ?** C'est l'*algorithme*.
 
 <figure class="graphe diagramme">
-<svg viewBox="0 0 170 50" role="img" aria-label="Un tableau de quatre cases numérotées à partir de zéro">
-<rect x="2" y="8" width="36" height="32" rx="6"/><text x="20.0" y="29">4</text><rect x="42" y="8" width="36" height="32" rx="6"/><text x="60.0" y="29">17</text><rect x="82" y="8" width="36" height="32" rx="6"/><text x="100.0" y="29">9</text><rect x="122" y="8" width="36" height="32" rx="6"/><text x="140.0" y="29">2</text>
+<svg viewBox="0 0 360 77" role="img" aria-label="Le tableau. L&#x27;indice donne un accès direct à la case.">
+<rect class="ombre" x="76" y="9" width="49" height="42" rx="9"/><rect class="b donnee" x="76" y="6" width="49" height="42" rx="9"/><text class="t sur-donnee" x="100.5" y="32">4</text><text class="petit mono" x="100.5" y="65" style="font-size:12px">0</text><rect class="ombre" x="129" y="9" width="49" height="42" rx="9"/><rect class="b donnee" x="129" y="6" width="49" height="42" rx="9"/><text class="t sur-donnee" x="153.5" y="32">17</text><text class="petit mono" x="153.5" y="65" style="font-size:12px">1</text><rect class="ombre" x="182" y="9" width="49" height="42" rx="9"/><rect class="b donnee" x="182" y="6" width="49" height="42" rx="9"/><text class="t sur-donnee" x="206.5" y="32">9</text><text class="petit mono" x="206.5" y="65" style="font-size:12px">2</text><rect class="ombre" x="235" y="9" width="49" height="42" rx="9"/><rect class="b donnee" x="235" y="6" width="49" height="42" rx="9"/><text class="t sur-donnee" x="259.5" y="32">2</text><text class="petit mono" x="259.5" y="65" style="font-size:12px">3</text>
 </svg>
+<figcaption><strong>Figure 1. Le tableau</strong> <span>L&#x27;indice donne un accès direct à la case.</span></figcaption>
 </figure>
 
 Un **tableau** (une `list` en Python) range les valeurs dans des cases numérotées à partir de **0**. Accéder à la case 2 est immédiat. Chercher *une valeur* demande de regarder les cases.
@@ -48,9 +49,10 @@ Pour trouver le plus grand sans outil tout fait, on garde « le meilleur vu jusq
 Dans un dictionnaire papier, tu n'ouvres pas la première page : tu ouvres au milieu, puis tu gardes la bonne moitié. C'est la **recherche dichotomique**. Elle exige des valeurs **triées**.
 
 <figure class="graphe diagramme">
-<svg viewBox="0 0 282 66" role="img" aria-label="Sur sept valeurs triées, on regarde d'abord celle du milieu">
-<rect x="2" y="8" width="36" height="32" rx="6"/><text x="20.0" y="29">2</text><rect x="42" y="8" width="36" height="32" rx="6"/><text x="60.0" y="29">5</text><rect x="82" y="8" width="36" height="32" rx="6"/><text x="100.0" y="29">8</text><rect x="122" y="8" width="36" height="32" rx="6"/><text x="140.0" y="29">12</text><rect x="162" y="8" width="36" height="32" rx="6"/><text x="180.0" y="29">16</text><rect x="202" y="8" width="36" height="32" rx="6"/><text x="220.0" y="29">23</text><rect x="242" y="8" width="36" height="32" rx="6"/><text x="260.0" y="29">38</text><text x="140" y="58" class="petit">milieu : 12, on cherche 23, on garde la moitié droite</text>
+<svg viewBox="0 0 360 118" role="img" aria-label="La recherche dichotomique. Sur des valeurs triées, on écarte la moitié à chaque regard.">
+<rect class="b exclu" x="6" y="20" width="46" height="42" rx="9"/><text class="t sur-exclu" x="29" y="46">2</text><text class="petit mono" x="29" y="79" style="font-size:12px">0</text><rect class="b exclu" x="56" y="20" width="46" height="42" rx="9"/><text class="t sur-exclu" x="79" y="46">5</text><text class="petit mono" x="79" y="79" style="font-size:12px">1</text><rect class="b exclu" x="106" y="20" width="46" height="42" rx="9"/><text class="t sur-exclu" x="129" y="46">8</text><text class="petit mono" x="129" y="79" style="font-size:12px">2</text><rect class="ombre" x="156" y="23" width="46" height="42" rx="21"/><rect class="b question" x="156" y="20" width="46" height="42" rx="21"/><text class="t sur-question" x="179" y="46">12</text><text class="petit mono" x="179" y="79" style="font-size:12px">3</text><rect class="ombre" x="206" y="23" width="46" height="42" rx="9"/><rect class="b donnee" x="206" y="20" width="46" height="42" rx="9"/><text class="t sur-donnee" x="229" y="46">16</text><text class="petit mono" x="229" y="79" style="font-size:12px">4</text><rect class="ombre" x="256" y="23" width="46" height="42" rx="9"/><rect class="b sortie" x="256" y="20" width="46" height="42" rx="9"/><text class="t sur-sortie" x="279" y="46">23</text><text class="petit mono" x="279" y="79" style="font-size:12px">5</text><rect class="ombre" x="306" y="23" width="46" height="42" rx="9"/><rect class="b donnee" x="306" y="20" width="46" height="42" rx="9"/><text class="t sur-donnee" x="329" y="46">38</text><text class="petit mono" x="329" y="79" style="font-size:12px">6</text><text class="petit accent" x="181" y="13" style="font-size:12px">milieu</text><text class="petit" x="81" y="13" style="font-size:12px">écartées</text><text class="petit" x="280" y="13" style="font-size:12px">moitié gardée</text><text class="petit" x="180" y="106" style="font-size:12px">on cherche 23 ; 12 est trop petit, on va à droite</text>
 </svg>
+<figcaption><strong>Figure 2. La recherche dichotomique</strong> <span>Sur des valeurs triées, on écarte la moitié à chaque regard.</span></figcaption>
 </figure>
 
 On tient deux bornes, `bas` et `haut`.
@@ -186,9 +188,10 @@ La clé `(-points, nom)` veut dire : les points du plus grand au plus petit, pui
 Une **pile** est comme une pile d'assiettes : on ajoute et on retire **par le dessus**. Elle sert au bouton « Annuler », au retour du navigateur, aux appels de fonctions.
 
 <figure class="graphe diagramme">
-<svg viewBox="0 0 200 120" role="img" aria-label="Une pile de trois éléments : on retire le dernier posé">
-<rect x="40" y="78" width="80" height="30" rx="6"/><text x="80" y="98">A</text><rect x="40" y="44" width="80" height="30" rx="6"/><text x="80" y="64">B</text><rect x="40" y="10" width="80" height="30" rx="6"/><text x="80" y="30">C</text><text x="160" y="30" class="petit">sort en premier</text>
+<svg viewBox="0 0 360 184" role="img" aria-label="La pile. Dernier arrivé, premier sorti, comme des assiettes.">
+<path class="socle" d="M96 174L264 174"/><rect class="ombre" x="112" y="37" width="136" height="38" rx="19"/><rect class="b question" x="112" y="34" width="136" height="38" rx="19"/><text class="t sur-question" x="180" y="58">C</text><rect class="ombre" x="112" y="83" width="136" height="38" rx="9"/><rect class="b donnee" x="112" y="80" width="136" height="38" rx="9"/><text class="t sur-donnee" x="180" y="104">B</text><rect class="ombre" x="112" y="129" width="136" height="38" rx="9"/><rect class="b donnee" x="112" y="126" width="136" height="38" rx="9"/><text class="t sur-donnee" x="180" y="150">A</text><path class="f " d="M80 6L80 40L101.3 46.1"/><path class="pointe " d="M108 48L100.0 50.4L102.5 41.8Z"/><text class="petit accent" x="44" y="22" style="font-size:12px">empiler</text><path class="f " d="M252 48L290 40L290.0 13.0"/><path class="pointe " d="M290 6L294.5 13.0L285.5 13.0Z"/><text class="petit accent" x="322" y="22" style="font-size:12px">dépiler</text><text class="petit accent" x="314" y="56" style="font-size:12px">le dernier</text><text class="petit accent" x="314" y="70" style="font-size:12px">arrivé</text>
 </svg>
+<figcaption><strong>Figure 3. La pile</strong> <span>Dernier arrivé, premier sorti, comme des assiettes.</span></figcaption>
 </figure>
 
 ```python

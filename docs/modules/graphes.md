@@ -13,9 +13,10 @@ Réponds à la question pour ouvrir l'étape suivante.
 Les dossiers de ton ordinateur, les balises d'une page web, un organigramme : tous sont des **arbres**.
 
 <figure class="graphe diagramme">
-<svg viewBox="0 0 270 160" role="img" aria-label="Un arbre : une racine, des enfants, des feuilles">
-<path d="M150 35L80 65"/><path d="M150 35L220 65"/><path d="M80 95L45 125"/><path d="M80 95L115 125"/><rect x="120.0" y="5" width="60" height="30" rx="8"/><text x="150" y="25">racine</text><rect x="50.0" y="65" width="60" height="30" rx="8"/><text x="80" y="85">photos</text><rect x="190.0" y="65" width="60" height="30" rx="8"/><text x="220" y="85">notes</text><rect x="20.0" y="125" width="50" height="30" rx="8"/><text x="45" y="145">été</text><rect x="88.0" y="125" width="54" height="30" rx="8"/><text x="115" y="145">hiver</text>
+<svg viewBox="0 0 360 184" role="img" aria-label="L&#x27;arbre. Un seul point de départ, et jamais de boucle.">
+<path class="lien" d="M180 24L100 90"/><path class="lien" d="M180 24L262 90"/><path class="lien" d="M100 90L54 156"/><path class="lien" d="M100 90L146 156"/><rect class="ombre" x="144" y="10" width="72" height="34" rx="17"/><rect class="b question" x="144" y="7" width="72" height="34" rx="17"/><text class="t sur-question" x="180" y="29">racine</text><rect class="ombre" x="64" y="76" width="72" height="34" rx="9"/><rect class="b donnee" x="64" y="73" width="72" height="34" rx="9"/><text class="t sur-donnee" x="100" y="95">photos</text><rect class="ombre" x="226" y="76" width="72" height="34" rx="9"/><rect class="b sortie" x="226" y="73" width="72" height="34" rx="9"/><text class="t sur-sortie" x="262" y="95">notes</text><rect class="ombre" x="18" y="142" width="72" height="34" rx="9"/><rect class="b sortie" x="18" y="139" width="72" height="34" rx="9"/><text class="t sur-sortie" x="54" y="161">été</text><rect class="ombre" x="110" y="142" width="72" height="34" rx="9"/><rect class="b sortie" x="110" y="139" width="72" height="34" rx="9"/><text class="t sur-sortie" x="146" y="161">hiver</text><text class="petit accent" x="278" y="30" style="font-size:12px">racine : en haut</text><text class="petit accent" x="276" y="160" style="font-size:12px">en vert : feuilles</text>
 </svg>
+<figcaption><strong>Figure 1. L&#x27;arbre</strong> <span>Un seul point de départ, et jamais de boucle.</span></figcaption>
 </figure>
 
 - La **racine** est le point de départ.
@@ -80,9 +81,10 @@ La taille suit la même idée : **1 + la taille de chaque enfant**.
 Chaque nœud a au plus deux enfants, avec une règle : **plus petit à gauche, plus grand à droite**.
 
 <figure class="graphe diagramme">
-<svg viewBox="0 0 240 150" role="img" aria-label="Un arbre binaire de recherche contenant 8, 3, 10, 1 et 6">
-<path d="M130 35L70 65"/><path d="M130 35L190 65"/><path d="M70 95L35 115"/><path d="M70 95L105 115"/><rect x="113.0" y="5" width="34" height="30" rx="8"/><text x="130" y="25">8</text><rect x="53.0" y="65" width="34" height="30" rx="8"/><text x="70" y="85">3</text><rect x="173.0" y="65" width="34" height="30" rx="8"/><text x="190" y="85">10</text><rect x="18.0" y="115" width="34" height="30" rx="8"/><text x="35" y="135">1</text><rect x="88.0" y="115" width="34" height="30" rx="8"/><text x="105" y="135">6</text>
+<svg viewBox="0 0 360 184" role="img" aria-label="L&#x27;arbre binaire de recherche. Plus petit à gauche, plus grand à droite.">
+<path class="lien" d="M180 26L100 90"/><path class="lien" d="M180 26L260 90"/><path class="lien" d="M100 90L56 154"/><path class="lien" d="M100 90L144 154"/><circle class="ombre" cx="180" cy="29" r="19"/><circle class="b question" cx="180" cy="26" r="19"/><text class="t gras sur-question" x="180" y="31">8</text><circle class="ombre" cx="100" cy="93" r="19"/><circle class="b donnee" cx="100" cy="90" r="19"/><text class="t gras sur-donnee" x="100" y="95">3</text><circle class="ombre" cx="260" cy="93" r="19"/><circle class="b donnee" cx="260" cy="90" r="19"/><text class="t gras sur-donnee" x="260" y="95">10</text><circle class="ombre" cx="56" cy="157" r="19"/><circle class="b donnee" cx="56" cy="154" r="19"/><text class="t gras sur-donnee" x="56" y="159">1</text><circle class="ombre" cx="144" cy="157" r="19"/><circle class="b donnee" cx="144" cy="154" r="19"/><text class="t gras sur-donnee" x="144" y="159">6</text><text class="petit accent" x="96" y="40" style="font-size:12px">plus petit</text><text class="petit accent" x="266" y="40" style="font-size:12px">plus grand</text>
 </svg>
+<figcaption><strong>Figure 2. L&#x27;arbre binaire de recherche</strong> <span>Plus petit à gauche, plus grand à droite.</span></figcaption>
 </figure>
 
 Pour chercher 6 : plus petit que 8, à gauche ; plus grand que 3, à droite ; trouvé. C'est la dichotomie, sous forme d'arbre.
@@ -108,9 +110,10 @@ Attention : si l'on insère des valeurs déjà triées, l'arbre devient une long
 Un **graphe** est un ensemble de **sommets** reliés par des **arêtes** : villes et routes, personnes et amitiés, pages et liens. Contrairement à l'arbre, il peut contenir des **boucles**, et aucun sommet n'est la racine.
 
 <figure class="graphe diagramme">
-<svg viewBox="0 0 240 110" role="img" aria-label="Un graphe de cinq villes">
-<path d="M35 55L95 20"/><path d="M35 55L95 90"/><path d="M95 20L155 55"/><path d="M95 90L155 55"/><path d="M155 55L210 55"/><rect x="18.0" y="40" width="34" height="30" rx="8"/><text x="35" y="60">A</text><rect x="78.0" y="5" width="34" height="30" rx="8"/><text x="95" y="25">B</text><rect x="78.0" y="75" width="34" height="30" rx="8"/><text x="95" y="95">C</text><rect x="138.0" y="40" width="34" height="30" rx="8"/><text x="155" y="60">D</text><rect x="193.0" y="40" width="34" height="30" rx="8"/><text x="210" y="60">E</text>
+<svg viewBox="0 0 360 154" role="img" aria-label="Le graphe. Des sommets reliés par des arêtes, avec des boucles possibles.">
+<path class="lien" d="M40 76L126 28"/><path class="lien" d="M40 76L126 124"/><path class="lien" d="M126 28L214 76"/><path class="lien" d="M126 124L214 76"/><path class="lien" d="M214 76L320 76"/><circle class="ombre" cx="40" cy="79" r="19"/><circle class="b donnee" cx="40" cy="76" r="19"/><text class="t gras sur-donnee" x="40" y="81">A</text><circle class="ombre" cx="126" cy="31" r="19"/><circle class="b donnee" cx="126" cy="28" r="19"/><text class="t gras sur-donnee" x="126" y="33">B</text><circle class="ombre" cx="126" cy="127" r="19"/><circle class="b donnee" cx="126" cy="124" r="19"/><text class="t gras sur-donnee" x="126" y="129">C</text><circle class="ombre" cx="214" cy="79" r="19"/><circle class="b question" cx="214" cy="76" r="19"/><text class="t gras sur-question" x="214" y="81">D</text><circle class="ombre" cx="320" cy="79" r="19"/><circle class="b donnee" cx="320" cy="76" r="19"/><text class="t gras sur-donnee" x="320" y="81">E</text><text class="petit accent" x="266" y="66" style="font-size:12px">arête</text><text class="petit accent" x="276" y="122" style="font-size:12px">D a trois voisins</text>
 </svg>
+<figcaption><strong>Figure 3. Le graphe</strong> <span>Des sommets reliés par des arêtes, avec des boucles possibles.</span></figcaption>
 </figure>
 
 On le range le plus souvent dans un **dictionnaire** : pour chaque sommet, la liste de ses voisins.
