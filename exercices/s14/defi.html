@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset="utf-8">
+<p>Touche la toile.</p>
+<canvas id="toile" width="300" height="220" style="border:1px solid #999"></canvas>
+<script>
+const toile = document.querySelector("#toile");
+const crayon = toile.getContext("2d");
+
+toile.addEventListener("click", (evenement) => {
+  crayon.fillStyle = "crimson";
+  crayon.beginPath();
+  crayon.arc(evenement.offsetX, evenement.offsetY, 10, 0, 2 * Math.PI);
+  crayon.fill();
+});
+</script>

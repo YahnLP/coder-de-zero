@@ -32,10 +32,10 @@ def on_page_markdown(markdown, page, **kwargs):
         return markdown
     morceaux = re.split(r"(?m)^(?=#{1,4} )", markdown)
     for i, morceau in enumerate(morceaux):
-        titre = re.match(r"#{2,4} Exercice (\d+)", morceau)
+        titre = re.match(r"#{2,4} (?:Exercice (\d+)|Défi)", morceau)
         if not titre:
             continue
-        trouves = [(f.suffix[1:], programme(f)) for f in sorted(dossier.glob(f"ex{titre[1]}.*")) if f.suffix[1:] in LANGAGES]
+        trouves = [(f.suffix[1:], programme(f)) for f in sorted(dossier.glob(f"ex{titre[1]}.*" if titre[1] else "defi.*")) if f.suffix[1:] in LANGAGES]
         trouves = [(e, b) for e, b in trouves if b]
         # Quand un exercice propose plusieurs langages, on dit lequel est lequel
         blocs = "".join((f"En {NOMS[e]} :\n\n" if len(trouves) > 1 else "") + b for e, b in trouves)

@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset="utf-8">
+<canvas id="toile" width="300" height="220" style="border:1px solid #999; max-width:100%"></canvas>
+<script>
+const toile = document.querySelector("#toile");
+const crayon = toile.getContext("2d");
+
+for (let ligne = 0; ligne < 5; ligne++) {
+  for (let colonne = 0; colonne < 7; colonne++) {
+    const paire = (ligne + colonne) % 2 === 0;
+    crayon.fillStyle = paire ? "teal" : "gold";
+    crayon.fillRect(colonne * 40, ligne * 40, 40, 40);
+  }
+}
+</script>

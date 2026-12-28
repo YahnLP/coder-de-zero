@@ -955,6 +955,17 @@ while (courant !== null) {
 
 </details>
 
+### Défi : Voir un tri
+
+Un histogramme dessiné par la tortue montre ce que fait un tri : avant, puis après.
+
+**Ce défi se fait sur ton ordinateur.** [Récupère le parcours](../demarrer.md#2-recuperer-les-exercices), puis ouvre un terminal dans `exercices/algo/` et tape `python defi.py`. Une fenêtre de dessin s'ouvre : ferme-la pour terminer.
+
+Pour jouer, sans note ni correction. Quelques pistes :
+
+- Remplace `sorted` par ton propre tri à bulles.
+- Dessine l'état après chaque passage, d'une couleur différente.
+
 ## 4. Créer
 
 Écris le **tri fusion** complet, avec ta fonction de l'exercice 5, puis mesure son temps et celui du tri par insertion sur 100, 1 000 et 10 000 valeurs au hasard. Explique l'écart à voix haute.

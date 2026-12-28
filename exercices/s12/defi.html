@@ -1,0 +1,21 @@
+<!doctype html>
+<meta charset="utf-8">
+<canvas id="toile" width="300" height="220" style="border:1px solid #999; max-width:100%"></canvas>
+<script>
+const toile = document.querySelector("#toile");
+const crayon = toile.getContext("2d");
+
+const joueurs = [
+  { nom: "Lina", score: 12 },
+  { nom: "Marc", score: 18 },
+  { nom: "Zoé", score: 9 },
+];
+
+joueurs.forEach((joueur, rang) => {
+  const hauteur = joueur.score * 9;
+  crayon.fillStyle = "teal";
+  crayon.fillRect(30 + rang * 90, 190 - hauteur, 50, hauteur);
+  crayon.fillStyle = "gray";
+  crayon.fillText(joueur.nom, 40 + rang * 90, 205);
+});
+</script>
