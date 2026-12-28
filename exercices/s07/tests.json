@@ -70,5 +70,19 @@
    "entree": "a:b\nrien",
    "sortie": "rien"
   }
+ ],
+ "ex7": [
+  {
+   "entree": "Bob Ada Bob Lina\nLina Bob Zoé",
+   "sortie": "Bob Lina"
+  },
+  {
+   "entree": "Ada\nBob",
+   "sortie": "aucun"
+  },
+  {
+   "entree": "c b a\na b c",
+   "sortie": "a b c"
+  }
  ]
 }

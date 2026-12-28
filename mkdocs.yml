@@ -58,8 +58,8 @@ nav:
     - "S03. Conditions": semaines/s03.md
     - "S04. Boucles": semaines/s04.md
     - "S05. Fonctions": semaines/s05.md
-    - "S06. Listes": semaines/s06.md
-    - "S07. Dictionnaires": semaines/s07.md
+    - "S06. Listes et tuples": semaines/s06.md
+    - "S07. Dictionnaires et ensembles": semaines/s07.md
     - "S08. Fichiers et erreurs": semaines/s08.md
     - "S09. Tests, débogage et versions": semaines/s09.md
     - "S10. Projet de synthèse : gestionnaire de tâches": semaines/s10.md

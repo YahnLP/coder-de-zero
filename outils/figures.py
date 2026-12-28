@@ -564,11 +564,13 @@ FIGURES = {
  ("Ajouter à la fin", "append crée une case de plus, après la dernière.", ajout),
  ("Parcourir", "La boucle visite chaque case, dans l'ordre.", parcours),
  ("Deux noms, une liste", "b = a ne copie pas : modifier b modifie aussi a.", alias),
+ ("Liste et tuple", "La liste se modifie ; le tuple reste tel qu'il a été créé.", paires((("[3, 5]", "donnee", "liste"), ("[9, 5]", S, "modifiable")), (("(3, 5)", "code", "tuple"), ("erreur", "erreur", "figé")), entetes=("créé", "après [0] = 9"))),
 ],
 "semaines/s07": [
  ("Le dictionnaire", "On retrouve une valeur par sa clé, pas par sa position.", dico),
  ("Écrire dans un dictionnaire", "Une clé existante est remplacée, une clé nouvelle est ajoutée.", remplace),
  ("La valeur de secours", "get évite l'erreur quand la clé manque.", chaine(('get("x", 0)', C), ("absente", Q, "la clé"), ("0", S, "secours"))),
+ ("L'ensemble", "Les doublons disparaissent et l'ordre ne compte pas.", paires((("rouge, vert, rouge", "donnee", "on range"), ("{rouge, vert}", S, "l'ensemble")))),
 ],
 "semaines/s08": [
  ("Écrire ou ajouter", "Le mode choisi à l'ouverture décide du sort de l'ancien contenu.", paires((("ancien", N, 'mode "w"'), ("nouveau", X, "l'ancien est perdu")), (("ancien", N, 'mode "a"'), ("ancien + ajout", S, "tout est gardé")), entetes=("avant", "après"))),
