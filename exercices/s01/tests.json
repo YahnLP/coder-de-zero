@@ -34,5 +34,11 @@
    "entree": "",
    "sortie": "3\n2\n1\nPartez"
   }
+ ],
+ "ex7": [
+  {
+   "entree": "",
+   "sortie": "2\n17"
+  }
  ]
 }

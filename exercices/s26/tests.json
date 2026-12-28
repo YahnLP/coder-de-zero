@@ -60,5 +60,33 @@
    "entree": "5 0 9",
    "sortie": "0"
   }
+ ],
+ "ex6": [
+  {
+   "entree": "poire kiwi banane figue",
+   "sortie": "kiwi figue poire banane"
+  },
+  {
+   "entree": "b a ccc",
+   "sortie": "a b ccc"
+  },
+  {
+   "entree": "seul",
+   "sortie": "seul"
+  }
+ ],
+ "ex7": [
+  {
+   "entree": "3",
+   "sortie": "3 2 1"
+  },
+  {
+   "entree": "1",
+   "sortie": "1"
+  },
+  {
+   "entree": "5",
+   "sortie": "5 4 3 2 1"
+  }
  ]
 }

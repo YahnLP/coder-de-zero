@@ -748,6 +748,41 @@ console.log(new Chat("Tigrou").parler());
 
 </details>
 
+### Exercice 7 : Afficher un livre
+
+Écris la classe `Livre(titre, pages)` avec `__init__` et `__str__`. Lis le titre puis le nombre de pages, et affiche l'objet avec `print`, au format `Dune (600 pages)`.
+
+Avec la saisie
+
+```
+Dune
+600
+```
+
+le programme affiche
+
+```
+Dune (600 pages)
+```
+
+<details markdown="1">
+<summary>Corrigé (après avoir essayé)</summary>
+
+```python
+class Livre:
+    def __init__(self, titre, pages):
+        self.titre = titre
+        self.pages = pages
+
+    def __str__(self):
+        return f"{self.titre} ({self.pages} pages)"
+
+
+print(Livre(input(), int(input())))
+```
+
+</details>
+
 ## 4. Créer
 
 **D'abord la mission finale.** Maintenant que tu sais ce qu'est un objet, joue la [télécommande universelle](../genie/objets.html) : elle est demandée pour valider cette semaine.

@@ -92,5 +92,25 @@
    "entree": "CREATE TABLE livre(numero INTEGER PRIMARY KEY, titre TEXT, pages INTEGER);\nINSERT INTO livre VALUES (9,'Le Cid',120),(10,'Emma',450),(11,'Le Grand Meaulnes',300);",
    "sortie": "Le Grand Meaulnes\nLe Cid"
   }
+ ],
+ "ex8": [
+  {
+   "entree": "CREATE TABLE livre(numero INTEGER PRIMARY KEY, titre TEXT, pages INTEGER, auteur TEXT);\nINSERT INTO livre VALUES (1,'Dune',600,'Herbert'),(2,'Anonyme',90,NULL),(3,'Emma',450,'Austen'),(4,'Fragment',40,NULL);",
+   "sortie": "Anonyme\nFragment"
+  },
+  {
+   "entree": "CREATE TABLE livre(numero INTEGER PRIMARY KEY, titre TEXT, pages INTEGER, auteur TEXT);\nINSERT INTO livre VALUES (8,'Sans titre',300,NULL),(9,'Le Cid',120,'Corneille'),(10,'Gros',900,'X');",
+   "sortie": "Sans titre"
+  }
+ ],
+ "ex9": [
+  {
+   "entree": "CREATE TABLE livre(numero INTEGER PRIMARY KEY, titre TEXT, pages INTEGER, auteur TEXT);\nINSERT INTO livre VALUES (1,'Dune',600,'Herbert'),(2,'Anonyme',90,NULL),(3,'Emma',450,'Austen'),(4,'Fragment',40,NULL);",
+   "sortie": "2|Anonyme\n4|Fragment"
+  },
+  {
+   "entree": "CREATE TABLE livre(numero INTEGER PRIMARY KEY, titre TEXT, pages INTEGER, auteur TEXT);\nINSERT INTO livre VALUES (8,'Sans titre',300,NULL),(9,'Le Cid',120,'Corneille'),(10,'Gros',900,'X');\nINSERT INTO livre VALUES (11,'Mini',12,NULL);",
+   "sortie": "11|Mini"
+  }
  ]
 }

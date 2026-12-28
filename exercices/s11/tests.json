@@ -88,5 +88,33 @@
    "entree": "7\n0",
    "sortie": "0"
   }
+ ],
+ "ex8": [
+  {
+   "entree": "samedi",
+   "sortie": "repos"
+  },
+  {
+   "entree": "dimanche",
+   "sortie": "repos"
+  },
+  {
+   "entree": "lundi",
+   "sortie": "travail"
+  }
+ ],
+ "ex9": [
+  {
+   "entree": "10",
+   "sortie": "10\n5\n2\n1"
+  },
+  {
+   "entree": "1",
+   "sortie": "1"
+  },
+  {
+   "entree": "64",
+   "sortie": "64\n32\n16\n8\n4\n2\n1"
+  }
  ]
 }

@@ -66,5 +66,19 @@
    "entree": "jean de la fontaine",
    "sortie": "J.D.L.F."
   }
+ ],
+ "ex7": [
+  {
+   "entree": "3 4 5",
+   "sortie": "9\n20"
+  },
+  {
+   "entree": "1 1 1",
+   "sortie": "1\n1"
+  },
+  {
+   "entree": "10 2 7",
+   "sortie": "100\n14"
+  }
  ]
 }

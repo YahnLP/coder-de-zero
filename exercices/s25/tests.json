@@ -82,5 +82,15 @@
    "entree": "CREATE TABLE pret(nom TEXT, titre TEXT, jours INTEGER);\nCREATE TABLE membre(nom TEXT, ville TEXT);\nINSERT INTO membre VALUES ('Bob','Pau'),('Ada','Dax'),('Cyd','Dax');\nINSERT INTO pret VALUES ('Cyd','Nana',3),('Cyd','Dune',5),('Cyd','Emma',7),('Bob','Nana',50);",
    "sortie": "Bob|Nana"
   }
+ ],
+ "ex7": [
+  {
+   "entree": "CREATE TABLE livre(numero INTEGER PRIMARY KEY, titre TEXT, pages INTEGER, auteur TEXT);\nINSERT INTO livre VALUES (1,'Dune',600,'Herbert'),(2,'Anonyme',90,NULL),(3,'Emma',450,'Austen'),(4,'Fragment',40,NULL);",
+   "sortie": "Dune\nEmma"
+  },
+  {
+   "entree": "CREATE TABLE livre(numero INTEGER PRIMARY KEY, titre TEXT, pages INTEGER, auteur TEXT);\nINSERT INTO livre VALUES (8,'Sans titre',300,NULL),(9,'Le Cid',120,'Corneille'),(10,'Gros',900,'X');",
+   "sortie": "Gros"
+  }
  ]
 }

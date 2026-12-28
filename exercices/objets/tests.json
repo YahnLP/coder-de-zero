@@ -46,5 +46,19 @@
    "entree": "",
    "sortie": "Tigrou : Miaou"
   }
+ ],
+ "ex7": [
+  {
+   "entree": "Dune\n600",
+   "sortie": "Dune (600 pages)"
+  },
+  {
+   "entree": "Emma\n450",
+   "sortie": "Emma (450 pages)"
+  },
+  {
+   "entree": "Le Horla\n80",
+   "sortie": "Le Horla (80 pages)"
+  }
  ]
 }

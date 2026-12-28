@@ -92,5 +92,19 @@
    "entree": "-1\n-1\n7\n0",
    "sortie": "7"
   }
+ ],
+ "ex8": [
+  {
+   "entree": "10",
+   "sortie": "3 6 9"
+  },
+  {
+   "entree": "15",
+   "sortie": "3 6 9 12 15"
+  },
+  {
+   "entree": "3",
+   "sortie": "3"
+  }
  ]
 }
