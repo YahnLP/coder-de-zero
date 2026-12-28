@@ -55,3 +55,10 @@
   .md-typeset figure.diagramme figcaption { font-size: .8rem; }
   .md-typeset code, .md-typeset pre { font-size: .88em; }
 }
+
+/* Téléphone qui affiche la page en large (écran tactile, debout, plus de 720 px) : texte nettement agrandi */
+@media (pointer: coarse) and (orientation: portrait) and (min-width: 45em) and (max-width: 64em) {
+  .md-typeset { font-size: 1.2rem; }
+  .md-typeset code, .md-typeset pre { font-size: .9em; }
+  .md-typeset figure.diagramme figcaption { font-size: .85rem; }
+}
