@@ -32,5 +32,17 @@ with sync_playwright() as p:
             if juste != attendu:
                 ko += 1
                 print(dossier, nom, obtenus)
+    # Java dans la page : quelques corrigés réussissent, les programmes de départ échouent
+    page.goto(f"http://127.0.0.1:{serveur.server_port}/semaines/s17/")
+    page.add_script_tag(url="../../xtra/java-essai.js")
+    for dossier_s, nom in (("s17", "ex1"), ("s18", "ex1"), ("s20", "ex4"), ("s24", "ex3")):
+        cas = json.loads((racine / "exercices" / dossier_s / "tests.json").read_text(encoding="utf-8"))[nom]
+        for dossier, attendu in (("corriges", True), ("exercices", False)):
+            code = (racine / dossier / dossier_s / f"{nom}.java").read_text(encoding="utf-8")
+            r = page.evaluate("([a, c]) => EssaiJava.verifier(a, c, () => {})", [code, cas])
+            n += 1
+            if r["ok"] != attendu:
+                ko += 1
+                print(dossier, dossier_s, nom, r)
 print(n, "essais web,", ko, "anomalies")
 sys.exit(1 if ko else 0)
