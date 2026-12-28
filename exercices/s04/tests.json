@@ -106,5 +106,41 @@
    "entree": "3",
    "sortie": "3"
   }
+ ],
+ "ex9": [
+  {
+   "entree": "100\n30",
+   "sortie": "4"
+  },
+  {
+   "entree": "90\n30",
+   "sortie": "3"
+  },
+  {
+   "entree": "0\n5",
+   "sortie": "0"
+  },
+  {
+   "entree": "1\n50",
+   "sortie": "1"
+  }
+ ],
+ "ex10": [
+  {
+   "entree": "abc\nxyz\nabc",
+   "sortie": "ouvert 2"
+  },
+  {
+   "entree": "abc\nabc",
+   "sortie": "ouvert 1"
+  },
+  {
+   "entree": "abc\na\nb\nc",
+   "sortie": "bloqué"
+  },
+  {
+   "entree": "abc\na\nb\nabc",
+   "sortie": "ouvert 3"
+  }
  ]
 }
