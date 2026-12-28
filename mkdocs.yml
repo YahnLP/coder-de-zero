@@ -3,6 +3,8 @@ site_author: Yahn LE PRETTRE
 theme:
   name: material
   language: fr
+  favicon: favicon.svg
+  logo: favicon.svg
   font: false
   palette:
     - media: "(prefers-color-scheme: light)"
