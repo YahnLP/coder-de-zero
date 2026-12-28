@@ -71,3 +71,7 @@
 
 /* Tableaux de trace : tiennent sur un téléphone */
 .md-typeset .trace table:not([class]) th, .md-typeset .trace table:not([class]) td { min-width: 0; padding: .35em .5em; white-space: nowrap; }
+
+/* Tableau de durées : quatre colonnes sur un téléphone */
+.md-typeset .compact table:not([class]) { display: table; width: 100%; }
+.md-typeset .compact table:not([class]) th, .md-typeset .compact table:not([class]) td { min-width: 0; padding: .4em .35em; }

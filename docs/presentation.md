@@ -19,19 +19,33 @@ Aucune connaissance préalable n'est demandée.
 
 ## Le temps à prévoir
 
-| Étape | Semaines | Durée estimée |
-|---|---|---|
-| Missions du génie et passerelle | avant la semaine 1 | 4 à 8 heures |
-| Bases avec Python | 1 à 10 | 80 à 100 heures |
-| Structures et algorithmes de base | après la semaine 10 | 8 à 12 heures |
-| Arbres et graphes (avancé, facultatif) | ensuite | 8 à 12 heures |
-| Web avec JavaScript | 11 à 16 | 48 à 60 heures |
-| Java, SQL et objets | 17 à 24, dont 19 bis | 72 à 90 heures |
-| Autres logiques | 25 à 30 | 48 à 60 heures |
-| Autonomie et projet | 31 à 38 | 64 à 80 heures |
-| **Parcours complet** | **40 semaines environ** | **330 à 410 heures** |
+Le temps dépend beaucoup de ton point de départ. Choisis la colonne qui te ressemble (« Débutant », « À l'aise » ou « A codé »).
 
-Cela représente **8 à 10 heures par semaine pendant environ 9 mois**. Avec 4 à 5 heures par semaine, compte environ 18 mois.
+- **Débutant complet** : tu n'as jamais programmé et l'ordinateur ne t'est pas très familier.
+- **À l'aise avec l'informatique** : tu gères bien fichiers et logiciels, mais tu n'as pas programmé.
+- **A déjà un peu programmé** : des scripts ou quelques cours.
+
+<div class="compact" markdown="1">
+
+| Étape | Débutant | À l'aise | A codé |
+|---|---|---|---|
+| Missions du génie et passerelle | 8 h | 5 h | 3 h |
+| Bases avec Python (semaines 1 à 10) | 115 h | 65 h | 35 h |
+| Structures et algorithmes de base | 10 h | 5 h | 5 h |
+| Web avec JavaScript (11 à 16) | 65 h | 35 h | 20 h |
+| Java, SQL et objets (17 à 24) | 85 h | 50 h | 25 h |
+| Autres logiques (25 à 30) | 55 h | 30 h | 20 h |
+| Autonomie et projet (31 à 38) | 115 h | 75 h | 55 h |
+| Pratiques d'équipe | 20 h | 10 h | 5 h |
+| Développement web avancé | 45 h | 25 h | 15 h |
+| **Parcours obligatoire** | **520 h** | **305 h** | **180 h** |
+| Arbres et graphes (en plus) | 10 h | 5 h | 5 h |
+| Durée à 10 h par semaine | 12 mois | 7 mois | 4 mois |
+| Durée à 5 h par semaine | 24 mois | 14 mois | 8 mois |
+
+</div>
+
+Le parcours obligatoire est celui que demande l'attestation : semaines 1 à 38 et tous les modules, sauf les arbres et graphes. Ces chiffres sont calculés à partir du volume réel des leçons, exemples, exercices et projets, avec des vitesses supposées. **Compte large** : être bloqué fait partie de l'apprentissage.
 
 ## Les efforts attendus
 
@@ -110,7 +124,7 @@ Tu ne seras pas expert de chaque langage rencontré : l'expérience vient avec l
 [Commencer la mission 1](genie/bibliotheque.html){ .md-button .md-button--primary }
 
 !!! warning "Durées à valider"
-    Ces durées sont des estimations : aucun apprenant n'a encore suivi le parcours.
+    Ces durées sont calculées, pas mesurées : aucun apprenant n'a encore suivi le parcours. Elles seront ajustées après les premiers tests.
 
 ## Logiciels libres utilisés
 
