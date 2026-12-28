@@ -15,7 +15,7 @@ Le matériel et les logiciels conseillés sont listés dans [Avant de commencer]
 
 ## Sur ton ordinateur
 
-Savoir installer un langage et lancer un programme fait partie du métier : fais-le pendant les premières semaines. C'est **obligatoire** pour Java (semaine 17) et C. La suite demande un ordinateur sous Windows, macOS ou Linux.
+Savoir installer un langage et lancer un programme fait partie du métier : fais-le pendant les premières semaines. La suite demande un ordinateur sous Windows, macOS ou Linux.
 
 ### 1. Installer Python
 

@@ -420,7 +420,7 @@ Enfin, `@staticmethod` marque une méthode qui ne lit aucun objet : elle n'a pas
 
 ## 3. S'entraîner
 
-Les exercices 1 à 4 se font **en Python ou en Java** : une seule version réussie valide l'exercice. Le bouton « Coder ici, dans la page » ouvre la version Python.
+Les exercices 1 à 4 se font **en Python ou en Java** : une seule version réussie valide l'exercice. Le bouton « Coder ici, dans la page » ouvre un éditeur : choisis Python ou Java dans la liste au-dessus du code.
 
 Sur ton ordinateur, vérifie avec :
 
@@ -430,7 +430,7 @@ python verifier.py objets
 
 ### Exercice 1 : Héritage : redéfinir
 
-En Python : dans la page, ou `exercices/objets/ex1.py`. En Java : `exercices/objets/ex1.java`. `Chien` hérite d'`Animal`. Redéfinis `cri()` pour qu'il réponde `Ouaf`.
+Dans la page, en Python ou en Java (ou sur ton ordinateur : `exercices/objets/ex1.py`, `exercices/objets/ex1.java`). `Chien` hérite d'`Animal`. Redéfinis `cri()` pour qu'il réponde `Ouaf`.
 
 Le programme affiche
 
@@ -479,7 +479,7 @@ class Chien extends Animal {
 
 ### Exercice 2 : Héritage : réutiliser
 
-En Python : dans la page, ou `exercices/objets/ex2.py`. En Java : `exercices/objets/ex2.java`. La description d'un livre doit être `titre par auteur`. Réutilise celle du document avec `super.decrire()`.
+Dans la page, en Python ou en Java (ou sur ton ordinateur : `exercices/objets/ex2.py`, `exercices/objets/ex2.java`). La description d'un livre doit être `titre par auteur`. Réutilise celle du document avec `super.decrire()`.
 
 Avec la saisie
 
@@ -547,7 +547,7 @@ class Livre extends Document {
 
 ### Exercice 3 : Composition
 
-En Python : dans la page, ou `exercices/objets/ex3.py`. En Java : `exercices/objets/ex3.java`. Une voiture **a** un moteur. Complète `demarrer()` et `etat()` en t'appuyant sur lui : `arrêtée` puis `en route`.
+Dans la page, en Python ou en Java (ou sur ton ordinateur : `exercices/objets/ex3.py`, `exercices/objets/ex3.java`). Une voiture **a** un moteur. Complète `demarrer()` et `etat()` en t'appuyant sur lui : `arrêtée` puis `en route`.
 
 Le programme affiche
 
@@ -616,7 +616,7 @@ class Voiture {
 
 ### Exercice 4 : Polymorphisme
 
-En Python : dans la page, ou `exercices/objets/ex4.py`. En Java : `exercices/objets/ex4.java`. Écris l'aire du carré. La boucle qui additionne ne doit pas changer.
+Dans la page, en Python ou en Java (ou sur ton ordinateur : `exercices/objets/ex4.py`, `exercices/objets/ex4.java`). Écris l'aire du carré. La boucle qui additionne ne doit pas changer.
 
 Avec la saisie
 

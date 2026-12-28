@@ -32,7 +32,7 @@
     });
   }
   function bloc(titre, texte) { var d = el("div"); d.append(el("small", "", titre), el("pre", "", texte === "" ? "(rien)" : texte)); return d; }
-  var NOMS = {c: "C", py: "Python", js: "JavaScript", sql: "SQL", ts: "TypeScript", tsx: "React (TypeScript)", html: "Page web"};
+  var NOMS = {c: "C", java: "Java", py: "Python", js: "JavaScript", sql: "SQL", ts: "TypeScript", tsx: "React (TypeScript)", html: "Page web"};
 
   // TypeScript et React : les types sont vérifiés à part, puis le programme s'exécute.
   function compiler(source, nom, suivi) {
@@ -71,6 +71,11 @@
       } catch (x) { return {ok: false, court: x.message, long: "", situation: c.entree}; }
     }
     return {ok: true};
+  }
+
+  async function verifierJava(source, cas, suivi) {
+    await script(racine + "xtra/java-essai.js");
+    return window.EssaiJava.verifier(source, cas, suivi);
   }
 
   function atelier(dossier, ex, info, total) {
@@ -146,9 +151,9 @@
         retour.append(d);
       }
       verif.onclick = function () {
-        occuper(true); trace.replaceChildren(); editeur.surligner(null); suivi(lang === "js" || lang === "html" ? "Exécution…" : lang === "c" ? "Compilation (le premier chargement télécharge environ 50 Mo)…" : lang === "py" || lang === "sql" ? "Chargement de Python (plus long la première fois)…" : "Vérification des types (plus long la première fois)…");
+        occuper(true); trace.replaceChildren(); editeur.surligner(null); suivi(lang === "js" || lang === "html" ? "Exécution…" : lang === "java" ? "Chargement de Java…" : lang === "c" ? "Compilation (le premier chargement télécharge environ 50 Mo)…" : lang === "py" || lang === "sql" ? "Chargement de Python (plus long la première fois)…" : "Vérification des types (plus long la première fois)…");
         var source = editeur.lire();
-        (lang === "html" ? verifierWeb(source, info.cas, corps) : lang === "ts" || lang === "tsx" ? verifierTs(source, ex + "." + lang, info.cas, suivi, corps) : demander(lang, {action: "verifier", source: source, nom: ex + "." + lang, cas: info.cas}, suivi)).then(function (r) {
+        (lang === "java" ? verifierJava(source, info.cas, suivi) : lang === "html" ? verifierWeb(source, info.cas, corps) : lang === "ts" || lang === "tsx" ? verifierTs(source, ex + "." + lang, info.cas, suivi, corps) : demander(lang, {action: "verifier", source: source, nom: ex + "." + lang, cas: info.cas}, suivi)).then(function (r) {
           if (!r.ok) { montrerErreur(r); avertir(r); return conseiller(source); }
           retour.replaceChildren(el("p", "atelier-juste", "Réussi : tous les tests passent (" + info.cas.length + ")."));
           avertir(r);
