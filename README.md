@@ -10,3 +10,5 @@ Parcours en ligne pour débutants. Auteur : Yahn LE PRETTRE. Licence : CC BY-NC-
 Construire le site : `pip install mkdocs-material` puis `mkdocs build --strict`.
 
 Publication : dans les réglages du dépôt, Pages, choisir « GitHub Actions ».
+
+Le logo Formaxion Landes (`docs/images/logo-formaxionlandes.png`) n'est pas couvert par cette licence : tous droits réservés.
