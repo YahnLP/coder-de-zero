@@ -150,6 +150,41 @@ C'est une boîte sur mesure : tu choisis ce qu'on y met, et tu récupères la m�
 
 </div>
 
+<div class="jeu-etape" markdown="1">
+
+### Les autres types utiles
+
+```typescript
+const majeur: boolean = true;
+type Statut = "libre" | "prete";            // seules ces deux valeurs
+type Livre = { readonly id: number; titre: string; statut: Statut };
+
+const livre: Livre = { id: 1, titre: "Dune", statut: "libre" };
+
+function chercher(titre: string): Livre | null {
+  return titre === livre.titre ? livre : null;
+}
+
+const trouve = chercher("Emma");
+console.log(majeur, trouve === null ? "absent" : trouve.titre);   // true absent
+```
+
+- `type` donne un **nom** à un type.
+- `readonly` interdit de modifier la propriété.
+- `Livre | null` oblige à traiter l'absence avant de lire `titre`.
+
+TypeScript est **compilé** : il vérifie les types, puis produit du JavaScript. Les types disparaissent à l'exécution.
+
+<div class="jeu-quiz" data-id="tsq5" data-bonne="1" data-oui="Oui : id est en lecture seule." data-non="Relis le mot devant id.">
+<p><strong>À toi :</strong> que se passe-t-il avec <code>livre.id = 2</code> ?</p>
+<button type="button" data-choix="0">la valeur change</button>
+<button type="button" data-choix="1">TypeScript signale une erreur</button>
+<button type="button" data-choix="2">le livre est supprimé</button>
+<p class="jeu-retour" role="status"></p>
+</div>
+
+</div>
+
 ## 3. S'entraîner
 
 Code dans la page. Sur ton ordinateur : `npm ci` une fois, puis `python verifier.py ts`.
@@ -311,6 +346,39 @@ function dernier<T>(liste: T[]): T {
 const mots = input().split(" ");
 console.log(dernier(mots).toUpperCase());
 console.log(dernier([1, 2, 3]) + 1);
+```
+
+</details>
+
+### Exercice 6 : Trouvé ou absent
+
+Écris `position(noms: string[], cherche: string): number | null`. La première ligne donne des noms, la seconde le nom cherché. Affiche sa position (à partir de 0) ou `absent`.
+
+Avec la saisie
+
+```
+Ada Bob Cyd
+Bob
+```
+
+le programme affiche
+
+```
+1
+```
+
+<details markdown="1">
+<summary>Corrigé (après avoir essayé)</summary>
+
+```typescript
+function position(noms: string[], cherche: string): number | null {
+  const i = noms.indexOf(cherche);
+  return i === -1 ? null : i;
+}
+
+const noms: string[] = input().split(" ");
+const resultat = position(noms, input());
+console.log(resultat === null ? "absent" : resultat);
 ```
 
 </details>

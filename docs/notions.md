@@ -84,3 +84,13 @@ Tu cherches une notion ? Voici où l'apprendre.
 | SELECT, filtres, UPDATE, DELETE | [S23](semaines/s23.md) |
 | Regroupements, jointures | [S25](semaines/s25.md) |
 | Sous-requêtes, index, transactions | [S25](semaines/s25.md) |
+
+## Web, TypeScript, React, C
+
+| Notion | Où |
+|---|---|
+| Balises HTML, sélecteurs, boîte CSS | [S13](semaines/s13.md) |
+| Mise en page, accessibilité | [Pages web](modules/web.md) |
+| Types TypeScript | [TypeScript](modules/ts.md) |
+| Composants, état, formulaires, effets | [React](modules/react.md) |
+| Compilation, pointeurs, struct, malloc | [S27](semaines/s27.md) |

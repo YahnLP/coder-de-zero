@@ -143,6 +143,43 @@ setListe([...liste, x]);    // nouveau tableau : écran mis à jour
 
 </div>
 
+<div class="jeu-etape" markdown="1">
+
+### Formulaire et effet
+
+Dans un **champ contrôlé**, la valeur affichée vient de l'état, et chaque frappe met l'état à jour.
+
+```tsx
+import { useEffect, useState } from "react";
+
+export default function App() {
+  const [nom, setNom] = useState("");
+
+  useEffect(() => {
+    document.title = nom || "Bienvenue";
+  }, [nom]);
+
+  return (
+    <label>
+      Ton nom
+      <input value={nom} onChange={(e) => setNom(e.target.value)} />
+    </label>
+  );
+}
+```
+
+`useEffect` exécute une action **après** l'affichage : titre de la page, appel à un serveur, minuterie. La liste `[nom]` dit : « recommence quand `nom` change ». Avec `[]`, une seule fois.
+
+<div class="jeu-quiz" data-id="reactq5" data-bonne="1" data-oui="Oui : rien ne le fait recommencer." data-non="La liste vide ne contient rien qui change.">
+<p><strong>À toi :</strong> avec <code>[]</code>, quand l'effet s'exécute-t-il ?</p>
+<button type="button" data-choix="0">à chaque frappe</button>
+<button type="button" data-choix="1">une fois, au premier affichage</button>
+<button type="button" data-choix="2">jamais</button>
+<p class="jeu-retour" role="status"></p>
+</div>
+
+</div>
+
 ## 3. S'entraîner
 
 Code dans la page. Sur ton ordinateur : `npm ci` une fois, puis `python verifier.py react`.
