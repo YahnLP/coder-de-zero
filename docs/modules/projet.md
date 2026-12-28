@@ -299,28 +299,47 @@ if (require.main === module) {
 
 ## 4. Créer
 
-**Emballer avec Docker.** [Docker](https://docs.docker.com/get-started/) met ton application et tout ce qu'il lui faut dans une boîte qui tourne partout. Dans `exercices/projet`, crée un fichier `Dockerfile` :
+**Emballer avec Docker.** Ton application marche chez toi parce que Node.js y est installé, à la bonne version. Sur un autre ordinateur, rien ne le garantit. [Docker](https://docs.docker.com/get-started/) règle ce problème : il range l'application **et tout ce qu'il lui faut** dans une boîte, comme un plat livré avec ses couverts. Trois mots à connaître :
+
+| Mot | Sens |
+|---|---|
+| `Dockerfile` | la recette : comment fabriquer la boîte |
+| image | la boîte fabriquée, prête à être copiée |
+| conteneur | une boîte en train de tourner |
+
+Installe d'abord Docker. Puis, dans `exercices/projet`, crée un fichier `Dockerfile` :
 
 ```dockerfile
+# Partir d'un petit Linux où Node.js est déjà installé
 FROM node:24-slim
+# Travailler dans le dossier /app de la boîte
 WORKDIR /app
+# Copier la liste des bibliothèques, puis les installer
 COPY package.json ./
 RUN npm install --omit=dev
+# Copier ton code
 COPY serveur.js ./
 COPY public ./public
+# Prévoir un dossier pour la base, et ne pas tourner en administrateur
 RUN mkdir /data && chown node /data
 ENV BASE=/data/bibliotheque.db
 USER node
+# Le serveur écoute sur le port 3000
 EXPOSE 3000
+# La commande lancée au démarrage
 CMD ["node", "serveur.js"]
 ```
+
+La première commande fabrique l'image, la seconde lance un conteneur :
 
 ```
 docker build -t bibliotheque .
 docker run -p 3000:3000 -v donnees:/data bibliotheque
 ```
 
-**Vérifier à chaque envoi.** Copie le dossier du projet dans ton propre dépôt GitHub (sans la base ni `node_modules`). Ajoute `.github/workflows/essai.yml` : GitHub construira la boîte à chaque envoi et signalera un échec.
+`-p 3000:3000` relie le port de ton ordinateur à celui de la boîte. `-v donnees:/data` garde la base quand la boîte est remplacée. Ouvre ensuite `http://localhost:3000`.
+
+**Vérifier à chaque envoi.** Un fichier mal écrit peut casser l'application sans que tu le voies. GitHub peut refaire la construction à ta place à chaque envoi : on appelle cela l'**intégration continue**. Copie le dossier du projet dans ton propre dépôt GitHub (sans la base ni `node_modules`). Ajoute `.github/workflows/essai.yml` : GitHub construira la boîte à chaque envoi et signalera un échec.
 
 ```yaml
 name: essai
@@ -333,7 +352,9 @@ jobs:
       - run: docker build -t bibliotheque .
 ```
 
-C'est le début du **déploiement continu**. Mettre l'application en ligne demande en plus un hébergeur, HTTPS, une expiration des sessions et une limite des essais de connexion.
+Dans ce fichier, `on: push` veut dire « à chaque envoi », et `steps` est la liste des actions : récupérer le code, puis construire la boîte.
+
+C'est le premier pas vers le **déploiement continu**, où l'application vérifiée est mise en ligne automatiquement. Mettre l'application en ligne demande en plus un hébergeur, HTTPS, une expiration des sessions et une limite des essais de connexion.
 
 Ensuite, ajoute à la page l'inscription, la connexion et les prêts.
 
