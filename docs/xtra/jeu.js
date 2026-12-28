@@ -70,7 +70,7 @@
     });
     return g;
   }
-  // La barre du haut : les logos gagnés, et un appui ouvre la liste complète
+  // La barre du haut : tous les logos (grisés tant que non gagnés), et un appui ouvre la liste complète
   function medailles() {
     var z = el("button", "jeu-medailles"); z.type = "button"; z.setAttribute("aria-expanded", "false");
     z.onclick = function () {
@@ -122,7 +122,7 @@
     document.querySelectorAll(".jeu-medailles").forEach(function (z) {
       var texte = "Mes badges : " + gagnes.length + " sur " + tous.length;
       z.title = texte; z.setAttribute("aria-label", texte);
-      z.replaceChildren.apply(z, (gagnes.length ? gagnes.map(function (i) { return logo(i, true); }) : [logo(0, false)]).concat(el("span", "", gagnes.length + "/" + tous.length)));
+      z.replaceChildren.apply(z, tous.map(function (b, i) { var l = logo(i, b[2]); if (b[2]) l.classList.add("obtenu"); return l; }).concat(el("span", "", gagnes.length + "/" + tous.length)));
     });
     accueil();
   }
@@ -523,7 +523,7 @@
     // Icône utilisée quand on ajoute le site à l'écran d'accueil d'un téléphone
     var icone = el("link"); icone.rel = "apple-touch-icon"; icone.href = racine + "apple-touch-icon.png"; document.head.append(icone);
     var entete = document.querySelector(".md-header__inner");
-    if (entete) { var p = el("a", "jeu-puce"); p.href = racine; entete.insertBefore(p, entete.querySelector(".md-header__title").nextSibling); p.after(medailles()); }
+    if (entete) { var p = el("a", "jeu-puce"); p.href = racine; entete.insertBefore(p, entete.querySelector(".md-header__title").nextSibling); p.before(medailles()); }
     var page = location.pathname.match(/genie\/(\w+)\.html$/);
     if (page) {
       courante = CLES.concat([BONUS]).find(function (c) { return c[1] === page[1]; });
@@ -531,7 +531,7 @@
       if (courante && h1) {
         var t = window.MISSIONS[courante[0]];
         h1.after(explications(["Pourquoi ?", "Comment jouer"], t.slice(0, 2)));
-        var haut = el("div", "jeu-haut"), r = el("a", "", "Carte du parcours"), pu = el("span", "jeu-puce"); r.href = racine; var droite = el("div", "jeu-droite"); droite.append(pu, medailles()); haut.append(r, droite); document.body.prepend(haut);
+        var haut = el("div", "jeu-haut"), r = el("a", "", "Carte du parcours"), pu = el("span", "jeu-puce"); r.href = racine; var droite = el("div", "jeu-droite"); droite.append(medailles(), pu); haut.append(r, droite); document.body.prepend(haut);
       }
     }
     if (/\/passerelle(\/|\.html)/.test(location.pathname)) passerelle();
