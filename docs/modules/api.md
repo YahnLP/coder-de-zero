@@ -336,8 +336,14 @@ le programme affiche
 // Fourni : empreinte lente et salée d'un mot de passe (Web Crypto)
 async function empreinte(motDePasse, sel) {
   const texte = new TextEncoder();
-  const cle = await crypto.subtle.importKey("raw", texte.encode(motDePasse), "PBKDF2", false, ["deriveBits"]);
-  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: texte.encode(sel), iterations: 10000 }, cle, 256);
+  const cle = await crypto.subtle.importKey("raw", texte.encode(motDePasse), "PBKDF2", false, [
+    "deriveBits",
+  ]);
+  const bits = await crypto.subtle.deriveBits(
+    { name: "PBKDF2", hash: "SHA-256", salt: texte.encode(sel), iterations: 10000 },
+    cle,
+    256,
+  );
   return Array.from(new Uint8Array(bits), (o) => o.toString(16).padStart(2, "0")).join("");
 }
 
@@ -375,7 +381,9 @@ async function main() {
     const reponse = await gerer(new Request("http://site" + chemin, options));
     const texte = await reponse.text();
     if (texte.includes('"jeton"')) jeton = JSON.parse(texte).jeton;
-    console.log(reponse.status + (texte.includes('"jeton"') ? " connecté" : texte ? " " + texte : ""));
+    console.log(
+      reponse.status + (texte.includes('"jeton"') ? " connecté" : texte ? " " + texte : ""),
+    );
   }
   if (typeof enClair === "function" && enClair()) console.log("mot de passe en clair !");
 }
@@ -411,7 +419,10 @@ le programme affiche
 
 ```javascript
 const sessions = new Map([["j-ada", "ada"], ["j-bo", "bo"]]);
-const notes = [{ id: 1, auteur: "ada", texte: "Rendre Dune" }, { id: 2, auteur: "bo", texte: "Lire Emma" }];
+const notes = [
+  { id: 1, auteur: "ada", texte: "Rendre Dune" },
+  { id: 2, auteur: "bo", texte: "Lire Emma" },
+];
 
 async function gerer(requete) {
   const jeton = (requete.headers.get("Authorization") ?? "").replace("Bearer ", "");
@@ -466,7 +477,10 @@ le programme affiche
 
 ```javascript
 const sessions = new Map([["j-ada", "ada"], ["j-bo", "bo"]]);
-const notes = [{ id: 1, auteur: "ada", texte: "Rendre Dune" }, { id: 2, auteur: "bo", texte: "Lire Emma" }];
+const notes = [
+  { id: 1, auteur: "ada", texte: "Rendre Dune" },
+  { id: 2, auteur: "bo", texte: "Lire Emma" },
+];
 
 async function gerer(requete) {
   const jeton = (requete.headers.get("Authorization") ?? "").replace("Bearer ", "");

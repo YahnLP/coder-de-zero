@@ -25,5 +25,7 @@ module.exports = creerApp;
 
 if (require.main === module) {
   const port = process.env.PORT || 3000;
-  creerApp(process.env.BASE || "bibliotheque.db").listen(port, () => console.log("http://localhost:" + port));
+  creerApp(process.env.BASE || "bibliotheque.db").listen(port, () =>
+    console.log("http://localhost:" + port),
+  );
 }

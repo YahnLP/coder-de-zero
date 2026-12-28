@@ -12,6 +12,7 @@ while (ligne !== "fin") {
   }
   ligne = input();
 }
+// Chaque personne non vue démarre un nouveau groupe, exploré avec une pile
 const vus = new Set();
 const groupes = [];
 for (const depart of [...voisins.keys()].sort()) {

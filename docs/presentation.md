@@ -1,5 +1,9 @@
 # Avant de commencer
 
+## La rigueur, dès le début
+
+Un programme qui marche ne suffit pas. Lis la [charte du développeur](charte.md) avant la semaine 1, et passe les [jalons](jalons.md) au fil du parcours.
+
 ## Le principe
 
 Programmer, c'est d'abord dire précisément à une machine quoi faire, dans toutes les situations. Le langage vient ensuite : c'est une façon de l'écrire.

@@ -128,12 +128,21 @@
         if (r.long) { var d = el("details"); d.append(el("summary", "", "M'expliquer l'erreur"), el("p", "atelier-explication", r.long)); retour.append(d); }
         if (r.ligne) editeur.surligner(r.ligne);
       }
+      function conseiller(source) {
+        var liste = window.Relecture(source, lang);
+        if (!liste.length) return;
+        var d = el("div", "atelier-relecture"), ul = el("ul");
+        d.append(el("p", "", "Relecture : " + liste.length + (liste.length > 1 ? " points" : " point") + " à soigner (charte du développeur)"), ul);
+        liste.forEach(function (c) { ul.append(el("li", "", "Ligne " + c.ligne + " : " + c.texte)); });
+        retour.append(d);
+      }
       verif.onclick = function () {
         occuper(true); trace.replaceChildren(); editeur.surligner(null); suivi(lang === "js" || lang === "html" ? "Exécution…" : lang === "py" || lang === "sql" ? "Chargement de Python (plus long la première fois)…" : "Vérification des types (plus long la première fois)…");
         var source = editeur.lire();
         (lang === "html" ? verifierWeb(source, info.cas, corps) : lang === "ts" || lang === "tsx" ? verifierTs(source, ex + "." + lang, info.cas, suivi, corps) : demander(lang, {action: "verifier", source: source, nom: ex + "." + lang, cas: info.cas}, suivi)).then(function (r) {
-          if (!r.ok) return montrerErreur(r);
+          if (!r.ok) { montrerErreur(r); return conseiller(source); }
           retour.replaceChildren(el("p", "atelier-juste", "Réussi : tous les tests passent (" + info.cas.length + ")."));
+          conseiller(source);
           window.Jeu.valider(dossier, Number(ex.slice(2)), total);
         }, panne).then(function () { occuper(false); });
       };
