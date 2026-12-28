@@ -52,5 +52,19 @@
    "entree": "-4 -2 -8",
    "sortie": "-2"
   }
+ ],
+ "ex6": [
+  {
+   "entree": "ada lovelace",
+   "sortie": "A.L."
+  },
+  {
+   "entree": "  grace ",
+   "sortie": "G."
+  },
+  {
+   "entree": "jean de la fontaine",
+   "sortie": "J.D.L.F."
+  }
  ]
 }

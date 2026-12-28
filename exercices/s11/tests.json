@@ -74,5 +74,19 @@
    "entree": "0",
    "sortie": "0"
   }
+ ],
+ "ex7": [
+  {
+   "entree": "5 3",
+   "sortie": "15"
+  },
+  {
+   "entree": "5",
+   "sortie": "5"
+  },
+  {
+   "entree": "7 0",
+   "sortie": "0"
+  }
  ]
 }

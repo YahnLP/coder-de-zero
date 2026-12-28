@@ -74,5 +74,19 @@
    "entree": "Eve 1\nfin",
    "sortie": "Eve"
   }
+ ],
+ "ex7": [
+  {
+   "entree": "un deux un",
+   "sortie": "2 8"
+  },
+  {
+   "entree": "a",
+   "sortie": "1 1"
+  },
+  {
+   "entree": "chat chat chat",
+   "sortie": "1 12"
+  }
  ]
 }

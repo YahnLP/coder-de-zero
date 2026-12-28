@@ -82,5 +82,15 @@
    "entree": "CREATE TABLE livre(numero INTEGER PRIMARY KEY, titre TEXT);\nCREATE TABLE pret(numero INTEGER, nom TEXT, retour TEXT);\nINSERT INTO livre VALUES (30,'Le Petit Prince'),(4,'Germinal'),(9,'Nana');\nINSERT INTO pret VALUES (9,'Max','2026-02-01'),(4,'Lou','2026-01-31');",
    "sortie": "Lou"
   }
+ ],
+ "ex7": [
+  {
+   "entree": "CREATE TABLE livre(numero INTEGER PRIMARY KEY, titre TEXT, pages INTEGER);\nINSERT INTO livre VALUES (1,'Le Petit Prince',96),(2,'Les Misérables',1900),(3,'Dune',600),(4,'Le Horla',80),(5,'Germinal',590);",
+   "sortie": "Le Petit Prince\nLe Horla"
+  },
+  {
+   "entree": "CREATE TABLE livre(numero INTEGER PRIMARY KEY, titre TEXT, pages INTEGER);\nINSERT INTO livre VALUES (9,'Le Cid',120),(10,'Emma',450),(11,'Le Grand Meaulnes',300);",
+   "sortie": "Le Grand Meaulnes\nLe Cid"
+  }
  ]
 }
