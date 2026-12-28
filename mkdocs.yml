@@ -1,5 +1,10 @@
 site_name: Coder en partant de zéro
 site_author: Yahn LE PRETTRE
+copyright: |
+  <a class="formaxion" href="https://formaxionlandes.fr" target="_blank" rel="noopener" aria-label="Formaxion Landes (nouvel onglet)"></a><br>
+  © 2026 Yahn LE PRETTRE – Formaxion Landes · <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr">Licence CC BY-NC-SA 4.0</a> · Usage en formation payante ou financée : accord de l'auteur requis · Hébergé sur GitHub Pages
+extra:
+  generator: true
 theme:
   name: material
   language: fr

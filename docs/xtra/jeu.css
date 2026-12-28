@@ -100,3 +100,6 @@
 @media (max-width:22em){.md-header__title{visibility:hidden;min-width:0;margin:0}}
 .jeu-onglets~section{min-height:calc(100vh - 8rem)}
 @media print{.jeu-onglets~section{min-height:0}}
+.formaxion,.md-typeset a.formaxion,.md-copyright a.formaxion{display:inline-block;width:10.6rem;height:2.5rem;margin:.3rem 0;border-radius:.5rem;background:#fff url(../images/logo-formaxionlandes.png) center/90% no-repeat}
+.pied{margin-top:2rem;padding-top:1rem;border-top:1px solid #8884;text-align:center;font-size:.75rem;line-height:1.5}
+.pied .formaxion{width:11rem;height:2.6rem}
