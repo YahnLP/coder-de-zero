@@ -1,0 +1,128 @@
+{
+ "ex1": [
+  {
+   "entree": "{\"nom\":\"racine\",\"enfants\":[{\"nom\":\"photos\",\"enfants\":[{\"nom\":\"été\",\"enfants\":[]},{\"nom\":\"hiver\",\"enfants\":[]}]},{\"nom\":\"notes\",\"enfants\":[]}]}",
+   "sortie": "5 3"
+  },
+  {
+   "entree": "{\"nom\":\"seul\",\"enfants\":[]}",
+   "sortie": "1 1"
+  },
+  {
+   "entree": "{\"nom\":\"a\",\"enfants\":[{\"nom\":\"b\",\"enfants\":[{\"nom\":\"c\",\"enfants\":[{\"nom\":\"d\",\"enfants\":[]}]}]}]}",
+   "sortie": "4 4"
+  },
+  {
+   "entree": "{\"nom\":\"x\",\"enfants\":[{\"nom\":\"y\",\"enfants\":[]},{\"nom\":\"z\",\"enfants\":[{\"nom\":\"w\",\"enfants\":[]},{\"nom\":\"v\",\"enfants\":[]}]},{\"nom\":\"u\",\"enfants\":[]}]}",
+   "sortie": "6 3"
+  }
+ ],
+ "ex2": [
+  {
+   "entree": "{\"nom\":\"racine\",\"enfants\":[{\"nom\":\"photos\",\"enfants\":[{\"nom\":\"été\",\"enfants\":[]},{\"nom\":\"hiver\",\"enfants\":[]}]},{\"nom\":\"notes\",\"enfants\":[]}]}",
+   "sortie": "racine\n  photos\n    été\n    hiver\n  notes"
+  },
+  {
+   "entree": "{\"nom\":\"seul\",\"enfants\":[]}",
+   "sortie": "seul"
+  },
+  {
+   "entree": "{\"nom\":\"a\",\"enfants\":[{\"nom\":\"b\",\"enfants\":[{\"nom\":\"c\",\"enfants\":[{\"nom\":\"d\",\"enfants\":[]}]}]}]}",
+   "sortie": "a\n  b\n    c\n      d"
+  },
+  {
+   "entree": "{\"nom\":\"x\",\"enfants\":[{\"nom\":\"y\",\"enfants\":[]},{\"nom\":\"z\",\"enfants\":[{\"nom\":\"w\",\"enfants\":[]},{\"nom\":\"v\",\"enfants\":[]}]},{\"nom\":\"u\",\"enfants\":[]}]}",
+   "sortie": "x\n  y\n  z\n    w\n    v\n  u"
+  }
+ ],
+ "ex3": [
+  {
+   "entree": "{\"nom\":\"racine\",\"enfants\":[{\"nom\":\"photos\",\"enfants\":[{\"nom\":\"été\",\"enfants\":[]},{\"nom\":\"hiver\",\"enfants\":[]}]},{\"nom\":\"notes\",\"enfants\":[]}]}",
+   "sortie": "racine\nphotos notes\nété hiver"
+  },
+  {
+   "entree": "{\"nom\":\"seul\",\"enfants\":[]}",
+   "sortie": "seul"
+  },
+  {
+   "entree": "{\"nom\":\"a\",\"enfants\":[{\"nom\":\"b\",\"enfants\":[{\"nom\":\"c\",\"enfants\":[{\"nom\":\"d\",\"enfants\":[]}]}]}]}",
+   "sortie": "a\nb\nc\nd"
+  },
+  {
+   "entree": "{\"nom\":\"x\",\"enfants\":[{\"nom\":\"y\",\"enfants\":[]},{\"nom\":\"z\",\"enfants\":[{\"nom\":\"w\",\"enfants\":[]},{\"nom\":\"v\",\"enfants\":[]}]},{\"nom\":\"u\",\"enfants\":[]}]}",
+   "sortie": "x\ny z u\nw v"
+  }
+ ],
+ "ex4": [
+  {
+   "entree": "8 3 10 1 6 14",
+   "sortie": "8 3 1 6 10 14\n1 3 6 8 10 14"
+  },
+  {
+   "entree": "1 2 3 4",
+   "sortie": "1 2 3 4\n1 2 3 4"
+  },
+  {
+   "entree": "5 5 5",
+   "sortie": "5\n5"
+  },
+  {
+   "entree": "50 30 70 20 40 60 80",
+   "sortie": "50 30 20 40 70 60 80\n20 30 40 50 60 70 80"
+  }
+ ],
+ "ex5": [
+  {
+   "entree": "A B\nB D\nA C\nC D\nD E\nfin",
+   "sortie": "A: B C\nB: A D\nC: A D\nD: B C E\nE: D"
+  },
+  {
+   "entree": "Z A\nA Z\nfin",
+   "sortie": "A: Z\nZ: A"
+  },
+  {
+   "entree": "M N\nN O\nO M\nfin",
+   "sortie": "M: N O\nN: M O\nO: M N"
+  }
+ ],
+ "ex6": [
+  {
+   "entree": "A E\nA B\nB D\nA C\nC D\nD E\nfin",
+   "sortie": "A B D E"
+  },
+  {
+   "entree": "A C\nA B\nC D\nfin",
+   "sortie": "aucun"
+  },
+  {
+   "entree": "A A\nA B\nfin",
+   "sortie": "A"
+  },
+  {
+   "entree": "S T\nS a\na b\nb T\nS c\nc T\nfin",
+   "sortie": "S c T"
+  },
+  {
+   "entree": "A D\nA C\nA B\nC D\nB D\nfin",
+   "sortie": "A B D"
+  }
+ ],
+ "ex7": [
+  {
+   "entree": "A B\nC D\nB E\nF\nfin",
+   "sortie": "3\nA B E\nC D\nF"
+  },
+  {
+   "entree": "Zoé\nfin",
+   "sortie": "1\nZoé"
+  },
+  {
+   "entree": "a b\nb c\nc a\nfin",
+   "sortie": "1\na b c"
+  },
+  {
+   "entree": "d c\nb\na c\nfin",
+   "sortie": "2\na c d\nb"
+  }
+ ]
+}

@@ -20,6 +20,7 @@ Aucune connaissance préalable n'est demandée.
 | Missions du génie et passerelle | avant la semaine 1 | 4 à 8 heures |
 | Bases avec Python | 1 à 10 | 80 à 100 heures |
 | Structures et algorithmes de base | après la semaine 10 | 8 à 12 heures |
+| Arbres et graphes (avancé, facultatif) | ensuite | 8 à 12 heures |
 | Web avec JavaScript | 11 à 16 | 48 à 60 heures |
 | Java, SQL et objets | 17 à 24, dont 19 bis | 72 à 90 heures |
 | Autres logiques | 25 à 30 | 48 à 60 heures |

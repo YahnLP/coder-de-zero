@@ -178,7 +178,7 @@ def _sceau(texte):
     return "CDZ-" + base64.b32encode(corps).decode().rstrip("=")
 
 
-if reussis and a.dossier == "exercices" and (a.semaine in ("objets", "passerelle") or a.semaine.startswith(("s", "final_", "pro", "ts", "react", "api", "algo"))):
+if reussis and a.dossier == "exercices" and (a.semaine in ("objets", "passerelle") or a.semaine.startswith(("s", "final_", "pro", "ts", "react", "api", "algo", "graphes"))):
     import time
     masque = sum(1 << (int(n[2:]) - 1) for n in reussites)
     print()
