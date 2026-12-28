@@ -474,6 +474,41 @@ def milieu(d):
     d.texte(180, 106, "on cherche 23 ; 12 est trop petit, on va à droite", "petit", large=W)
 
 
+# Enseignes dessinées (et non des caractères, que certains téléphones changent en emoji), sur 24 x 24
+ENSEIGNES = {
+    "coeur": "M12 21C6 16 2 12.5 2 8.5C2 5.4 4.4 3 7.3 3C9.3 3 11 4.1 12 5.8C13 4.1 14.7 3 16.7 3C19.6 3 22 5.4 22 8.5C22 12.500 18 16 12 21Z",
+    "carreau": "M12 2L20 12L12 22L4 12Z",
+    "pique": "M12 2C16 7 21 9.500 21 14C21 16.500 19 18.500 16.500 18.500C15 18.500 13.700 17.800 13 16.800L14.500 22H9.500L11 16.800C10.300 17.800 9 18.500 7.500 18.500C5 18.500 3 16.500 3 14C3 9.500 8 7 12 2Z",
+    "trefle": "M12 2a4.500 4.500 0 0 1 3.600 7.200a4.500 4.500 0 1 1-2.400 7.600L14.500 22H9.500L10.800 16.800a4.500 4.500 0 1 1-2.400-7.600A4.500 4.500 0 0 1 12 2Z",
+}
+
+
+def carte(d, x, y, valeur, enseigne, etat=""):
+    """Une carte à jouer : toujours blanche, même en mode sombre."""
+    encre = "#be123c" if enseigne in ("coeur", "carreau") else "#1e1b2e"
+    bord, epaisseur = {"triee": ("#15803d", 3), "bouge": ("#b45309", 3)}.get(etat, ("#8b8798", 1.2))
+    d.corps.append(f'<rect class="ombre" x="{x:g}" y="{y + 3:g}" width="42" height="58" rx="6"/>'
+                   f'<rect x="{x:g}" y="{y:g}" width="42" height="58" rx="6" fill="#ffffff" stroke="{bord}" stroke-width="{epaisseur}"/>'
+                   f'<text x="{x + 12:g}" y="{y + 19:g}" style="fill:{encre};font-size:17px;font-weight:700">{valeur}</text>'
+                   f'<path transform="translate({x + 11:g} {y + 25:g}) scale(1.15)" fill="{encre}" d="{ENSEIGNES[enseigne]}"/>')
+    d._voit(y + 66)
+
+
+def tri_cartes(d):
+    jeu = {5: "coeur", 2: "pique", 9: "carreau", 1: "trefle"}
+    etapes = [("départ", [5, 2, 9, 1], 0, ()), ("passage 1", [1, 2, 9, 5], 1, (0, 3)),
+              ("passage 2", [1, 2, 9, 5], 2, ()), ("passage 3", [1, 2, 5, 9], 4, (2, 3))]
+    notes = [("rien n'est", "trié"), ("1 et 5", "échangés"), ("2 est déjà", "à sa place"), ("5 et 9", "échangés")]
+    for r, ((nom, valeurs, triees, bouge), note) in enumerate(zip(etapes, notes)):
+        y = 22 + r * 90
+        d.texte(98, y - 8, nom, "titre")
+        for i, v in enumerate(valeurs):
+            carte(d, 8 + i * 48, y, v, jeu[v], "bouge" if i in bouge else "triee" if i < triees else "")
+        for k, ligne in enumerate(note):
+            d.texte(278, y + 26 + k * 18, ligne, "petit")
+    d.texte(180, 376, "vert : trié ; orange : vient d'être échangé", "petit accent")
+
+
 def pile(d):
     for i, (t, g) in enumerate((("C", "question"), ("B", "donnee"), ("A", "donnee"))):
         d.boite(112, 34 + i * 46, 136, 38, t, g)
@@ -668,6 +703,7 @@ FIGURES = {
 "modules/algo": [
  ("Le tableau", "L'indice donne un accès direct à la case.", lambda d: d.cases(76, 6, ["4", "17", "9", "2"], w=49)),
  ("La recherche dichotomique", "Sur des valeurs triées, on écarte la moitié à chaque regard.", milieu),
+ ("Le tri par sélection", "À chaque passage, la plus petite carte restante prend sa place.", tri_cartes),
  ("La pile", "Dernier arrivé, premier sorti, comme des assiettes.", pile),
 ],
 "modules/graphes": [
