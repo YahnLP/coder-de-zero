@@ -62,8 +62,9 @@ nav:
     - "S06. Listes, tuples et texte": semaines/s06.md
     - "S07. Dictionnaires et ensembles": semaines/s07.md
     - "S08. Fichiers et erreurs": semaines/s08.md
-    - "S08 bis. La POO en Python": modules/objets.md
-    - "S08 bis. Mission : la télécommande": genie/objets.html
+    - "S08 bis. La POO en Python":
+      - "Leçon et exercices": modules/objets.md
+      - "Mission : la télécommande": genie/objets.html
     - "S09. Tests, débogage et versions": semaines/s09.md
     - "S10. Projet de synthèse : gestionnaire de tâches": semaines/s10.md
   - "JavaScript : S11 à S16":
