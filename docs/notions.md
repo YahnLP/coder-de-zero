@@ -18,7 +18,8 @@ Tu cherches une notion ? Voici où l'apprendre.
 
 | Notion | Où |
 |---|---|
-| Fonctions, paramètres, return, portée | [S05](semaines/s05.md) |
+| Fonctions, return, portée | [S05](semaines/s05.md) |
+| Paramètres (un ou plusieurs), arguments, valeur par défaut | [S05](semaines/s05.md) |
 | Procédures et sous-programmes | [S05](semaines/s05.md) |
 | Modules et import | [S05](semaines/s05.md), [S10](semaines/s10.md) |
 | Programme ou module : `__main__` | [S09](semaines/s09.md) |
