@@ -14,6 +14,7 @@ py.runPython("import sys; sys.path.insert(0, '/atelier'); import importlib; impo
 const atelier = py.pyimport("atelier");
 let n = 0, ko = 0;
 for (const d of fs.readdirSync("exercices").sort()) {
+  if (!fs.existsSync(`exercices/${d}/tests.json`)) continue; // projets libres
   const tests = JSON.parse(fs.readFileSync(`exercices/${d}/tests.json`));
   for (const [ex, cas] of Object.entries(tests)) for (const ext of ["py", "js", "sql", "ts", "tsx", "c"]) {
     const f = `corriges/${d}/${ex}.${ext}`;

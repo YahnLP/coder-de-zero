@@ -67,6 +67,7 @@ nav:
       - "Mission : la télécommande": genie/objets.html
     - "S09. Tests, débogage et versions": semaines/s09.md
     - "S10. Projet de synthèse : gestionnaire de tâches": semaines/s10.md
+    - "Jeux à programmer": modules/jeux.md
   - "JavaScript : S11 à S16":
     - "S11. Nouvelle syntaxe, mêmes idées": semaines/s11.md
     - "S12. Tableaux et objets": semaines/s12.md
