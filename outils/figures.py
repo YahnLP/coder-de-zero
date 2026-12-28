@@ -40,11 +40,23 @@ class Dessin:
         if genre != "exclu":
             self.corps.append(f'<rect class="ombre" x="{x:g}" y="{y + 3:g}" width="{w:g}" height="{h:g}" rx="{r:g}"/>')
         self.corps.append(f'<rect class="b {genre}" x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" rx="{r:g}"/>')
-        lignes = [l for l in str(texte).split("\n") if l]
+        lignes = [l for l in str(texte).split("\n") if l.strip()]
         classe = "t mono" if genre == "code" else "t"
         cy = y + h / 2 - (len(lignes) - 1) * 9 - (7 if sous else 0)
+        # Code sur plusieurs lignes : aligné à gauche, sinon l'indentation disparaît
+        gauche = genre == "code" and len(lignes) > 1
+        if gauche:
+            taille = min(16, round((w - 16) / (max(len(l) for l in lignes) * .61), 1))
         for i, l in enumerate(lignes):
-            self.texte(x + w / 2, cy + i * 18 + 5, l, f"{classe} sur-{genre}", large=w)
+            ly = cy + i * 18 + 5
+            if not gauche:
+                self.texte(x + w / 2, ly, l, f"{classe} sur-{genre}", large=w)
+                continue
+            retrait = len(l) - len(l.lstrip(" "))
+            if retrait:
+                self.corps.append(f'<rect class="retrait" x="{x + 8:g}" y="{ly - 13:g}" '
+                                  f'width="{retrait * .6 * taille:g}" height="17" rx="2"/>')
+            self.texte(x + 8, ly, l.replace(" ", "\u00a0"), f"{classe} gauche sur-{genre}", taille=taille)
         if sous:
             self.texte(x + w / 2, y + h - 8, sous, f"petit sur-{genre}", large=w)
         self._voit(y + h + 5)
@@ -229,10 +241,21 @@ def tant_que(d):
 
 
 def appel(d):
-    d.boite(4, 30, 112, 48, "saluer()", "code", "l'appel")
-    d.boite(196, 8, 160, 92, 'def saluer():\nprint("Salut")', "code", "la définition")
-    d.fleche((120, 45), (192, 45), label="1. exécute", ly=37)
-    d.fleche((192, 66), (120, 66), label="2. revient", ly=84)
+    d.boite(4, 34, 98, 48, "saluer()", "code", "l'appel")
+    d.boite(176, 8, 180, 96, 'def saluer():\n    print("Salut")', "code", "la définition")
+    d.fleche((106, 49), (172, 49), label="1. exécute", ly=41)
+    d.fleche((172, 70), (106, 70), label="2. revient", ly=88)
+    d.texte(262, 124, "zone claire : 4 espaces", "petit accent")
+
+
+def familles(d):
+    d.boite(90, 4, 180, 50, "Sous-programme", "donnee", "le mot général")
+    d.boite(6, 108, 164, 66, "Procédure", "action", "elle agit")
+    d.boite(190, 108, 164, 66, "Fonction", "sortie", "elle renvoie")
+    d.fleche((150, 58), (88, 104))
+    d.fleche((210, 58), (272, 104))
+    d.texte(88, 196, "affiche, enregistre", "petit")
+    d.texte(272, 196, "return un résultat", "petit mono")
 
 
 def fonction(d):
@@ -529,6 +552,7 @@ FIGURES = {
  ("L'accumulateur", "Le total garde en mémoire le travail des tours précédents.", chaine("0", "1", "3", ("6", S), liens=["+1", "+2", "+3"])),
 ],
 "semaines/s05": [
+ ("Les trois mots", "Procédures et fonctions sont les deux sortes de sous-programmes.", familles),
  ("Définir et appeler", "Définir range les ordres ; appeler les exécute, puis revient.", appel),
  ("Le paramètre", "La valeur donnée à l'appel prend le nom du paramètre.", paires((('"Ada"', "donnee", "argument"), ("saluer(nom)", C, "nom vaut \"Ada\""), "entre"))),
  ("Une valeur en retour", "return rend le résultat à celui qui a appelé.", fonction),

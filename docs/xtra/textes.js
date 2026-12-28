@@ -5,7 +5,7 @@ window.SEMAINES = [
 ["Un programme doit retenir des informations pour s'en servir plus tard.","Une variable est une boîte avec une étiquette. Le type dit ce qu'il y a dedans : un nombre ou du texte.","Suis le contenu de chaque boîte sur un papier, ligne après ligne."],
 ["Un programme doit choisir quoi faire selon la situation.","Comme à un carrefour : s'il pleut, je prends le parapluie, sinon les lunettes.","Teste chaque chemin, et surtout la valeur pile à la limite."],
 ["Répéter sans recopier cent fois la même ligne.","Comme faire des tours de piste : il faut savoir quand s'arrêter.","Écris d'abord les trois premiers tours à la main."],
-["Donner un nom à une suite d'ordres pour la réutiliser.","Comme « faire la vaisselle » : un seul mot, plusieurs gestes derrière.","Décide ce qui entre dans la fonction et ce qui en sort."],
+["Donner un nom à une suite d'ordres pour la réutiliser.","Comme « faire la vaisselle » : un seul mot, plusieurs gestes derrière.","Décide ce qui entre dans le sous-programme, et s'il renvoie un résultat (fonction) ou agit seulement (procédure)."],
 ["Ranger beaucoup de valeurs dans un seul endroit.","Une liste de courses numérotée. Attention : on compte à partir de 0.","Essaie avec une liste vide, puis avec un seul élément."],
 ["Retrouver une information grâce à son nom plutôt qu'à sa position.","Un répertoire : tu cherches « Ada » et tu lis son numéro.","Demande-toi ce qui sert de clé, et que faire si elle manque."],
 ["Garder les données après la fermeture, et ne pas planter à la première erreur.","Un cahier que l'on range : il est encore là demain.","Imagine le pire : fichier absent, saisie absurde."],

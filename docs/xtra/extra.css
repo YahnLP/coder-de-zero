@@ -12,6 +12,8 @@
 
 .diagramme text { fill: var(--md-default-fg-color); font-size: 16px; text-anchor: middle; }
 .diagramme text.mono { font-family: var(--md-code-font-family, monospace); }
+.diagramme text.gauche { text-anchor: start; }
+.diagramme rect.retrait { fill: #f4f1ff; opacity: .22; }
 .diagramme text.gras { font-weight: 700; }
 .diagramme text.petit { font-size: 14px; opacity: .85; }
 .diagramme text.titre { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .65; }
