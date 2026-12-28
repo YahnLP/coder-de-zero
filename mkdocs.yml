@@ -96,6 +96,8 @@ nav:
     - "S37. Publication et documentation": semaines/s37.md
     - "S38. Épreuve finale": semaines/s38.md
     - Entraînement final: entrainement-final.md
+  - "Algorithmes de base":
+    - Structures et algorithmes: modules/algo.md
   - "Pratiques d'équipe":
     - Git en équipe: modules/pro1.md
     - Relire du code: modules/pro2.md

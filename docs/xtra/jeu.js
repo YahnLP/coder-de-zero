@@ -173,6 +173,7 @@
     poo.href = racine + suiteObjets(); z.append(poo);
     var du = aRevoir().length;
     if (du) { var rv = el("a", "jeu-cta", "Réviser : " + du + " question(s)"); rv.href = racine + "reviser/"; z.append(rv); }
+    var algo = el("a", "jeu-cta", "Structures et algorithmes : chercher, trier, pile, file"); algo.href = racine + "modules/algo/"; z.append(algo);
     var pro = el("a", "jeu-cta", "Pratiques d'équipe : Git, relecture, tickets"); pro.href = racine + "modules/pro1/"; z.append(pro);
     var web = el("a", "jeu-cta", "Développement web : pages, React, API"); web.href = racine + "modules/web/"; z.append(web);
     var att = el("a", "jeu-cta", "Mon attestation"); att.href = racine + "attestation/"; z.append(att);
@@ -346,7 +347,7 @@
     if (!z) return;
     var file = aRevoir().sort(function () { return Math.random() - .5; }).slice(0, 10), pages = {};
     function charger(id) {
-      var s = id.match(/^s(\d\d)/), p = id.match(/^(pro\d|projet|react|ts|web|api)(?=q)/), url = racine + (s ? "semaines/s" + s[1] + "/" : "modules/" + (p ? p[0] : "objets") + "/");
+      var s = id.match(/^s(\d\d)/), p = id.match(/^(pro\d|algo|projet|react|ts|web|api)(?=q)/), url = racine + (s ? "semaines/s" + s[1] + "/" : "modules/" + (p ? p[0] : "objets") + "/");
       pages[url] = pages[url] || fetch(url).then(function (r) { return r.text(); }).then(function (t) { return new DOMParser().parseFromString(t, "text/html"); });
       return pages[url].then(function (d) { return d.querySelector('.jeu-quiz[data-id="' + id + '"]'); });
     }
@@ -430,6 +431,8 @@
       return b.total[id] && k === b.total[id] && b.notes[id] >= 14;
     }).length;
     res.push(["Développement web", faitsWeb, web.length, exWeb]);
+    var exAlgo = Object.keys(b.ex).filter(function (x) { return x.split("/")[0] === "algo"; }).length;
+    res.push(["Algorithmes de base", b.total.algo && exAlgo === b.total.algo && b.notes.algo >= 14 ? 1 : 0, 1, exAlgo]);
     return res;
   }
   var jourFr = function (d) { return d ? new Date(d).toLocaleDateString("fr-FR") : "-"; };
@@ -541,7 +544,7 @@
     if (/\/passerelle(\/|\.html)/.test(location.pathname)) passerelle();
     var s = location.pathname.match(/semaines\/s(\d\d)(\/|\.html)/);
     if (s) semaine(Number(s[1]));
-    var md = location.pathname.match(/modules\/(objets|pro\d|projet|react|(?:ts|web|api)(?=\/|\.html))(\/|\.html)/);
+    var md = location.pathname.match(/modules\/(objets|pro\d|algo|projet|react|(?:ts|web|api)(?=\/|\.html))(\/|\.html)/);
     if (md) semaine(19, md[1]);
     peindre();
     tirage();

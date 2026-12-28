@@ -41,6 +41,7 @@ window.SEMAINES = [
 ["Montrer que tu sais te débrouiller dans l'inconnu.","Le permis de conduire sur une route jamais prise.","Comprends, change un détail, vérifie, recommence."]];
 // Mission : [à quoi ça sert, comment jouer, ce que tu viens d'apprendre]
 window.PRO = {
+  algo: ["Sans structures ni algorithmes, un programme reste petit et lent.","Comme une cuisine : ranger pour retrouver, et suivre une recette efficace.","Comprends chaque méthode sur papier, puis écris-la."],
   projet: ["Une vraie application relie une page, un serveur et des données.","Comme un restaurant : la salle, la cuisine et la réserve.","Une étape, une vérification, puis la suivante."],
   web: ["Une page est ce que les gens voient et touchent.","Comme une affiche qui se réorganise selon la taille du mur.","Change une règle, puis regarde l'aperçu."],
   api: ["Les données partagées vivent sur un serveur, qui doit se méfier de tout.","Comme un guichet : on vérifie qui demande avant de donner.","Pour chaque requête : qui, quoi, et quel statut répondre."],

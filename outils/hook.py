@@ -10,6 +10,8 @@ PYODIDE = ["pyodide.mjs", "pyodide.asm.mjs", "pyodide.asm.wasm", "python_stdlib.
 
 LANGAGES = {"py": "python", "js": "javascript", "ts": "typescript", "tsx": "tsx", "html": "html",
             "sql": "sql", "java": "java", "c": "c"}
+NOMS = {"py": "Python", "js": "JavaScript", "ts": "TypeScript", "tsx": "React", "html": "HTML",
+        "sql": "SQL", "java": "Java", "c": "C"}
 COMMENTAIRE = re.compile(r"\s*(#(?!include)|//|--|<!--.*-->\s*$|/\*.*\*/\s*$)")
 
 
@@ -33,7 +35,10 @@ def on_page_markdown(markdown, page, **kwargs):
         titre = re.match(r"#{2,4} Exercice (\d+)", morceau)
         if not titre:
             continue
-        blocs = "".join(programme(f) for f in sorted(dossier.glob(f"ex{titre[1]}.*")) if f.suffix[1:] in LANGAGES)
+        trouves = [(f.suffix[1:], programme(f)) for f in sorted(dossier.glob(f"ex{titre[1]}.*")) if f.suffix[1:] in LANGAGES]
+        trouves = [(e, b) for e, b in trouves if b]
+        # Quand un exercice propose plusieurs langages, on dit lequel est lequel
+        blocs = "".join((f"En {NOMS[e]} :\n\n" if len(trouves) > 1 else "") + b for e, b in trouves)
         if not blocs:
             continue
         # Avant le corrigé replié, sinon à la fin de l'énoncé
