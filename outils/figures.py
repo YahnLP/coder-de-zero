@@ -27,10 +27,11 @@ class Dessin:
 
     def texte(self, x, y, t, classe="t", taille=None, large=None):
         mono = "mono" in classe
-        base = taille or {"petit": 12, "titre": 13}.get(classe.split()[0], 14)
+        defaut = {"petit": 14, "titre": 13}.get(classe.split()[0], 16)
+        base = taille or defaut
         if large:
             base = min(base, round((large - 10) / (max(len(str(t)), 1) * (.61 if mono else .55)), 1))
-        style = f' style="font-size:{base}px"' if base != 14 or taille else ""
+        style = f' style="font-size:{base}px"' if base != defaut else ""
         self.corps.append(f'<text class="{classe}" x="{x:g}" y="{y:g}"{style}>{E(t)}</text>')
         self._voit(y + 6)
 
@@ -74,8 +75,8 @@ class Dessin:
         self._voit(y + r + 5)
 
     def numero(self, x, y, n):
-        self.corps.append(f'<circle class="numero" cx="{x:g}" cy="{y:g}" r="9"/>')
-        self.texte(x, y + 4, n, "petit sur-numero", taille=11)
+        self.corps.append(f'<circle class="numero" cx="{x:g}" cy="{y:g}" r="10"/>')
+        self.texte(x, y + 4, n, "petit sur-numero", taille=12)
 
     def cases(self, x, y, valeurs, w=48, genres=None, indices=True, h=42):
         for i, v in enumerate(valeurs):
@@ -507,7 +508,7 @@ C, S, A, Q, X, N = "code", "sortie", "action", "question", "erreur", "neutre"
 FIGURES = {
 "semaines/s01": [
  ("La séquence", "La machine exécute les ordres un par un, de haut en bas.", chaine(("ordre 1", A), ("ordre 2", A), ("ordre 3", A), numeros=True)),
- ("Du code à l'écran", "Les guillemets délimitent le texte ; ils ne s'affichent pas.", paires((('print("Bonjour")', C), ("Bonjour", S), "affiche"), entetes=("le code", "l'écran"))),
+ ("Du code à l'écran", "Les guillemets délimitent le texte ; ils ne s'affichent pas.", paires((('print("Bonjour")', C), ("Bonjour", S)), entetes=("le code", "l'écran"))),
  ("Calcul ou texte ?", "Sans guillemets, Python calcule. Avec, il recopie.", paires((("print(2 + 3)", C), ("5", S)), (('print("2 + 3")', C), ("2 + 3", S)), entetes=("le code", "l'écran"))),
 ],
 "semaines/s02": [

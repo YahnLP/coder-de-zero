@@ -1,20 +1,20 @@
 /* Schémas : charte "manuel" (générés par outils/figures.py) */
-.md-typeset figure.diagramme { display: block; width: 100%; max-width: 26rem; margin: 1.4em auto; padding: .8rem .6rem 0; box-sizing: border-box;
+.md-typeset figure.diagramme { display: block; width: 100%; max-width: 26rem; margin: 1.4em auto; padding: .8rem .3rem 0; box-sizing: border-box;
   border: 1px solid var(--md-default-fg-color--lightest); border-radius: .7rem; background: var(--md-default-bg-color);
   box-shadow: 0 .15rem .7rem rgba(30, 20, 60, .07); overflow: hidden; text-align: left; }
 .diagramme svg { display: block; width: 100%; height: auto; font-family: var(--md-text-font-family, sans-serif); }
-.md-typeset figure.diagramme figcaption { max-width: none; margin: .7rem -.6rem 0; padding: .55rem .8rem .65rem; font-style: normal; font-size: .68rem; line-height: 1.5;
+.md-typeset figure.diagramme figcaption { max-width: none; margin: .7rem -.3rem 0; padding: .55rem .8rem .65rem; font-style: normal; font-size: .72rem; line-height: 1.5;
   border-top: 1px solid var(--md-default-fg-color--lightest); background: var(--md-code-bg-color); color: var(--md-default-fg-color); }
 .diagramme figcaption strong { display: block; color: var(--donnee); letter-spacing: .01em; }
 
 .diagramme { --donnee: #7c4dbe; --action: #0f766e; --question: #b45309; --sortie: #15803d; --erreur: #be123c; --neutre: #64748b; }
 [data-md-color-scheme="slate"] .diagramme { --donnee: #b794f4; --action: #4fd1c5; --question: #f6b863; --sortie: #6ee7a0; --erreur: #fb7195; --neutre: #a3b1c6; }
 
-.diagramme text { fill: var(--md-default-fg-color); font-size: 14px; text-anchor: middle; }
+.diagramme text { fill: var(--md-default-fg-color); font-size: 16px; text-anchor: middle; }
 .diagramme text.mono { font-family: var(--md-code-font-family, monospace); }
 .diagramme text.gras { font-weight: 700; }
-.diagramme text.petit { font-size: 12px; opacity: .78; }
-.diagramme text.titre { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .65; }
+.diagramme text.petit { font-size: 14px; opacity: .85; }
+.diagramme text.titre { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .65; }
 .diagramme text.accent { fill: var(--donnee); opacity: 1; font-weight: 700; }
 .diagramme text.alerte { fill: var(--erreur); opacity: 1; font-weight: 700; }
 
@@ -47,4 +47,11 @@
 /* Grand écran : la page utilise presque toute la largeur */
 @media screen and (min-width: 76.25em) {
   .md-grid { max-width: min(96%, 80rem); }
+}
+
+/* Téléphone : texte plus grand (17 px au lieu de 16) */
+@media screen and (max-width: 44.9375em) {
+  .md-typeset { font-size: .85rem; }
+  .md-typeset figure.diagramme figcaption { font-size: .8rem; }
+  .md-typeset code, .md-typeset pre { font-size: .88em; }
 }
