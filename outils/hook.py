@@ -1,11 +1,46 @@
 """Ajoute au site ce dont l'atelier a besoin : programmes de départ, tests et bibliothèques."""
-import json, shutil, subprocess, sys
+import json, re, shutil, subprocess, sys
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
 ROUES = ["friendly-traceback==0.7.61", "stack_data==0.6.3", "executing==2.3.0",
          "asttokens==3.0.2", "pure_eval==0.2.4"]
 PYODIDE = ["pyodide.mjs", "pyodide.asm.mjs", "pyodide.asm.wasm", "python_stdlib.zip", "pyodide-lock.json", "package.json"]
+
+
+LANGAGES = {"py": "python", "js": "javascript", "ts": "typescript", "tsx": "tsx", "html": "html",
+            "sql": "sql", "java": "java", "c": "c"}
+COMMENTAIRE = re.compile(r"\s*(#(?!include)|//|--|<!--.*-->\s*$|/\*.*\*/\s*$)")
+
+
+def programme(fichier):
+    """Le programme de départ à montrer, ou rien s'il ne contient que des commentaires."""
+    code = fichier.read_text(encoding="utf-8").rstrip()
+    if not any(l.strip() and not COMMENTAIRE.match(l) for l in code.splitlines()):
+        return ""
+    cloture = "````" if "```" in code else "```"
+    return f"{cloture}{LANGAGES[fichier.suffix[1:]]}\n{code}\n{cloture}\n\n"
+
+
+def on_page_markdown(markdown, page, **kwargs):
+    """Affiche le programme de départ sous chaque énoncé, pour le lire sans rien télécharger."""
+    source = Path(page.file.src_uri)
+    dossier = RACINE / "exercices" / source.stem
+    if source.parent.name not in ("semaines", "modules") or not dossier.is_dir():
+        return markdown
+    morceaux = re.split(r"(?m)^(?=#{1,4} )", markdown)
+    for i, morceau in enumerate(morceaux):
+        titre = re.match(r"#{2,4} Exercice (\d+)", morceau)
+        if not titre:
+            continue
+        blocs = "".join(programme(f) for f in sorted(dossier.glob(f"ex{titre[1]}.*")) if f.suffix[1:] in LANGAGES)
+        if not blocs:
+            continue
+        # Avant le corrigé replié, sinon à la fin de l'énoncé
+        fin = re.search(r"(?m)^(\?\?\?|<details)", morceau)
+        place = fin.start() if fin else len(morceau)
+        morceaux[i] = morceau[:place].rstrip() + "\n\n**Le programme de départ :**\n\n" + blocs + morceau[place:]
+    return "".join(morceaux)
 
 
 def on_post_build(config):
