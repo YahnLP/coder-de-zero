@@ -69,11 +69,15 @@ On s'arrête quand la valeur est trouvée, ou quand `bas` dépasse `haut`. Sur u
 
 #### Un second exemple, pas à pas
 
-Douze valeurs triées, avec leur indice.
+Douze valeurs triées, avec leur indice. Dans les tableaux, `mil.` est le milieu et `val.` la valeur regardée.
 
-| indice | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| valeur | 3 | 7 | 11 | 15 | 18 | 24 | 31 | 39 | 45 | 52 | 60 | 72 |
+```
+indice   0  1  2  3  4  5
+valeur   3  7 11 15 18 24
+
+indice   6  7  8  9 10 11
+valeur  31 39 45 52 60 72
+```
 
 **La méthode**, à répéter tant que `bas` ne dépasse pas `haut` :
 
@@ -84,23 +88,31 @@ Douze valeurs triées, avec leur indice.
 
 **On cherche 39.** Au départ, `bas = 0` et `haut = 11`.
 
-| Regard | `bas` | `haut` | `milieu` | Valeur | Décision |
-|---|---|---|---|---|---|
-| 1 | 0 | 11 | 5 | 24 | trop petit : `bas` devient 6 |
-| 2 | 6 | 11 | 8 | 45 | trop grand : `haut` devient 7 |
-| 3 | 6 | 7 | 6 | 31 | trop petit : `bas` devient 7 |
-| 4 | 7 | 7 | 7 | 39 | **trouvé** |
+<div class="trace" markdown="1">
+
+| bas | haut | mil. | val. | suite |
+|---|---|---|---|---|
+| 0 | 11 | 5 | 24 | bas=6 |
+| 6 | 11 | 8 | 45 | haut=7 |
+| 6 | 7 | 6 | 31 | bas=7 |
+| 7 | 7 | 7 | 39 | **trouvé** |
+
+</div>
 
 Quatre regards au lieu de huit en lisant une case après l'autre.
 
 **On cherche 20, qui n'y est pas.**
 
-| Regard | `bas` | `haut` | `milieu` | Valeur | Décision |
-|---|---|---|---|---|---|
-| 1 | 0 | 11 | 5 | 24 | trop grand : `haut` devient 4 |
-| 2 | 0 | 4 | 2 | 11 | trop petit : `bas` devient 3 |
-| 3 | 3 | 4 | 3 | 15 | trop petit : `bas` devient 4 |
-| 4 | 4 | 4 | 4 | 18 | trop petit : `bas` devient 5 |
+<div class="trace" markdown="1">
+
+| bas | haut | mil. | val. | suite |
+|---|---|---|---|---|
+| 0 | 11 | 5 | 24 | haut=4 |
+| 0 | 4 | 2 | 11 | bas=3 |
+| 3 | 4 | 3 | 15 | bas=4 |
+| 4 | 4 | 4 | 18 | bas=5 |
+
+</div>
 
 Maintenant `bas` vaut 5 et `haut` vaut 4 : `bas` **dépasse** `haut`, il ne reste aucune case possible. La réponse est **absent**.
 
