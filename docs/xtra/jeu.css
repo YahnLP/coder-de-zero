@@ -98,3 +98,5 @@
 .jeu-haut>a{white-space:nowrap}
 .jeu-droite{margin-left:auto}
 @media (max-width:22em){.md-header__title{visibility:hidden;min-width:0;margin:0}}
+.jeu-onglets~section{min-height:calc(100vh - 8rem)}
+@media print{.jeu-onglets~section{min-height:0}}
