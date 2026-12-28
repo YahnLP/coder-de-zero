@@ -68,3 +68,6 @@
 /* Relecture de la charte, sous le résultat de l'exercice */
 .atelier-relecture { border-left: .2rem solid #b45309; background: var(--md-code-bg-color); border-radius: .3rem; padding: .1rem .7rem; margin-top: .5rem; }
 .atelier-relecture p { font-weight: 700; }
+
+/* Tableaux de trace : tiennent sur un téléphone */
+.md-typeset .trace table:not([class]) th, .md-typeset .trace table:not([class]) td { min-width: 0; padding: .35em .5em; white-space: nowrap; }
