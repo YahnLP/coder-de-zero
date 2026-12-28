@@ -170,7 +170,7 @@
     });
     z.append(carte);
     var poo = el("a", "jeu-cta", "La POO : programmation orientée objet" + (objetsFait() ? " (terminée)" : " (semaine 19 bis)"));
-    poo.href = racine + suiteObjets(); z.append(poo);
+    poo.href = racine + "modules/objets/"; z.append(poo);
     var du = aRevoir().length;
     if (du) { var rv = el("a", "jeu-cta", "Réviser : " + du + " question(s)"); rv.href = racine + "reviser/"; z.append(rv); }
     var algo = el("a", "jeu-cta", "Structures et algorithmes : chercher, trier, pile, file"); algo.href = racine + "modules/algo/"; z.append(algo);
