@@ -28,7 +28,7 @@ theme:
         name: Mode clair
   features: [navigation.sections, navigation.footer, content.code.copy]
 extra_css: [xtra/extra.css, xtra/jeu.css]
-extra_javascript: [xtra/textes.js, xtra/sceau.js, xtra/jeu.js, xtra/relecture.js, xtra/atelier.js]
+extra_javascript: [xtra/textes.js, xtra/sceau.js, xtra/jeu.js, xtra/relecture.js, xtra/atelier.js, xtra/lexique.js]
 hooks: [outils/hook.py]
 markdown_extensions:
   - admonition
@@ -36,6 +36,8 @@ markdown_extensions:
   - md_in_html
   - tables
   - pymdownx.details
+  - pymdownx.highlight:
+      pygments_lang_class: true
   - pymdownx.superfences
 nav:
   - Accueil: index.md
@@ -44,6 +46,7 @@ nav:
   - La charte du développeur: charte.md
   - Les jalons: jalons.md
   - "Toutes les notions": notions.md
+  - "Lexique": lexique.md
   - "Avant le code : le génie":
     - "Mission 1. La bibliothèque": genie/bibliotheque.html
     - "Mission 2. Le portier": genie/portier.html

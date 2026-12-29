@@ -48,6 +48,18 @@ def on_page_markdown(markdown, page, **kwargs):
     return "".join(morceaux)
 
 
+def lexique():
+    """Lit docs/lexique.md : une seule source pour la page et pour les bulles."""
+    mondes, monde = {}, None
+    for ligne in (RACINE / "docs" / "lexique.md").read_text(encoding="utf-8").splitlines():
+        if ligne.startswith("## "):
+            monde = ligne[3:].strip()
+        entree = re.match(r"\| `([^`]+)` \| (.+) \|$", ligne)
+        if entree and monde:
+            mondes.setdefault(monde, {})[entree[1]] = entree[2]
+    return mondes
+
+
 def on_post_build(config):
     site = Path(config["site_dir"])
     exos = site / "exos"
@@ -64,6 +76,7 @@ def on_post_build(config):
         if exercices:
             (exos / f"{dossier.name}.json").write_text(
                 json.dumps({"total": len(cas), "exercices": exercices}, ensure_ascii=False), encoding="utf-8")
+    (site / "lexique.json").write_text(json.dumps(lexique(), ensure_ascii=False), encoding="utf-8")
     shutil.copy(RACINE / "aide.py", site / "xtra" / "aide.py")
 
     vendor = site / "vendor"
