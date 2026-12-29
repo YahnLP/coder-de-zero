@@ -91,11 +91,19 @@
    "sortie": "possible"
   },
   {
-   "entree": "1\n2\n3",
+   "entree": "1\n2\n10",
    "sortie": "impossible"
   },
   {
-   "entree": "9\n2\n2",
+   "entree": "10\n1\n2",
+   "sortie": "impossible"
+  },
+  {
+   "entree": "2\n10\n1",
+   "sortie": "impossible"
+  },
+  {
+   "entree": "1\n2\n3",
    "sortie": "impossible"
   }
  ],
